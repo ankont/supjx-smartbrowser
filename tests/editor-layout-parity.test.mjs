@@ -14,7 +14,7 @@ test('all editor clients share spacing and menu/tag/user native layouts', () => 
   assert.match(resources, /'menutype', 'parent_id', 'menuordering', 'published'/);
   assert.match(resources, /loadUserById\(\$this->resourceId\)->groups/);
   assert.match(resources, /finally \{ \$input->set\('option', \$originalOption\)/);
-  assert.match(css, /\.is-aligned-editor \.col-lg-3 \.control-group \{ flex-direction: column/);
+  assert.match(css, /\.is-aligned-editor:not\(\.is-native-admin\) \.col-lg-3 \.control-group:not\(\.form-grid \.control-group\) \{ flex-direction: column/);
   assert.match(css, /\.is-aligned-editor \.options-form \{[^}]*border: 1px solid/s);
   assert.match(css, /\.is-aligned-editor \.options-form > legend \{[^}]*float: none;[^}]*width: auto;[^}]*font-size: 1rem;/s);
   assert.match(readFileSync('package/component/media/js/editor-fields.js', 'utf8'), /is-admin-resource-page/);

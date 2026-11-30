@@ -16,6 +16,9 @@ External `mountSelectionField` configurations support:
 | `informationPanelOpen` | `true` | Initial visibility only |
 | `informationPanelPosition` | `auto` | `auto`, `top`, `bottom`, `left`, `right` |
 | `selectionUseData` | `readonly` | `hidden`, `readonly`, `editable` |
+| `selectionColumns` | `[]` | Column IDs to show by default in the Selection List |
+| `selectionColumnCatalog` | built-in columns plus `selectionColumns` | `'adapter'` adds all adapter list columns, or pass an ordered array of allowed IDs |
+| `selectionVisibleColumns` | built-in defaults plus `selectionColumns` | Ordered IDs initially visible. Other allowed columns start hidden |
 | `showLabel` | `true` | Independent of full width |
 | `fullWidth` | `false` | Boolean |
 
@@ -26,6 +29,31 @@ Panel placement uses the control's width, not the viewport. Auto chooses the lef
 Grid resources use the normal Browser presentation, including its thumbnail, file badge and compact metadata. List columns default to Name, URI and Status. ID, Type, Created and Modified are available, hidden by default, with the normal header icons. Column choices and view sorting are saved at the public viewPreferenceKey's existing layout suffix. Media URI uses the same formatter as the native Joomla image field; it is never a concatenation of parent paths and URLs. The readonly Address input supports text selection and copying; changing a reference still uses Replace, not URI editing. The Picker retains its complete Information tab and initially opens its panel for profiles with visible Usage Options; closing it manually remains effective while selecting resources.
 
 ## Selection Presentation and Ordering
+
+```js
+SmartBrowser.mountCollection(container, {
+  adapter: 'articles',
+  items: matchingArticleIds,
+  selectedResources: true,
+  layout: 'details',
+  readOnly: true,
+  viewPreferenceKey: 'supjx.sources.matches',
+  selectionColumnCatalog: 'adapter',
+  selectionVisibleColumns: ['title', 'category', 'tagPaths', 'selectionPath'],
+});
+```
+
+Name is always visible and first. The visibility order precedes the remaining
+catalog columns. Saved preferences under the supplied key still apply.
+
+Pass `selectionColumns: ['hits', 'author']` in the selection field config or to
+`SmartBrowser.mountCollection(container, { selectedResources: true, ...config, selectionColumns: ['hits', 'author'] })`.
+The IDs refer to the adapter's list-column definitions. Additional columns appear
+after the built-in columns, use the adapter's label and formatting, and can be
+sorted or hidden. Saved column preferences still apply. Unknown IDs are ignored.
+In a mixed selection, use IDs with the same meaning across adapters. A column
+appears when a resolved adapter supplies its definition, and missing values
+display as empty cells.
 
 Article descriptors expose `article.displayedName` (string, maximum 255 characters). Empty/whitespace values use the resolved article title. This never changes the article record. Generic `visual.presentation` accepts `thumbnail`, `icon` or `both`; null retains the existing visual settings. It reuses `visual.thumbnailOverride` and `visual.iconOverride`. Thumbnail-only falls back to the icon when no thumbnail is available. These capabilities appear only when included in the caller's selectionProfile, for example:
 

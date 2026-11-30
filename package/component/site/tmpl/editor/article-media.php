@@ -19,8 +19,10 @@ foreach (['INVALID', 'EDIT', 'SELECT', 'CLEAR'] as $key) Text::script('PLG_FIELD
 $escape = static fn ($value) => htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 $picker = static function (array $entries, array $mapping, bool $multiple) use ($escape, $baseConfig, $form): void {
     $media = $mapping['group'] === 'images';
-    $extraAdapters = ComponentHelper::getParams('com_smartbrowser')->get('article_link_adapters', ['articles', 'menus']);
+    $extraAdapters = ComponentHelper::getParams('com_smartbrowser')->get('article_link_adapters', []);
     if (is_string($extraAdapters)) $extraAdapters = explode(',', $extraAdapters);
+    $extraAdapters = array_values(array_filter((array) $extraAdapters));
+    if (!$extraAdapters) $extraAdapters = ['articles', 'categories', 'tags', 'menus', 'media'];
     $linkAdapters = ['direct-links', ...array_values(array_intersect((array) $extraAdapters, ['articles', 'categories', 'tags', 'menus', 'media']))];
     $config = [...$baseConfig, 'pickerUrl' => Uri::base() . 'index.php?option=com_smartbrowser&view=browser',
         'adapter' => $media ? 'media' : 'direct-links', 'allowedAdapters' => $media ? ['media'] : $linkAdapters,

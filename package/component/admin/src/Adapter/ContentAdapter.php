@@ -440,7 +440,7 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
         $sortBy = (string) ($options['sortBy'] ?? '');
         $ordering = match ($sortBy) {
             'title' => 'a.title', 'alias' => 'a.alias', 'state' => 'a.state', 'author' => 'a.created_by',
-            'created' => 'a.created', 'ordering' => 'a.ordering', 'language' => 'a.language', 'id' => 'a.id',
+            'created' => 'a.created', 'ordering' => 'a.ordering', 'language' => 'a.language', 'id' => 'a.id', 'hits' => 'a.hits',
             default => 'a.modified',
         };
         $filters = $options['filters'] ?? [];
@@ -504,6 +504,21 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
             $tags[(int) $tag->article_id][] = $paths[$tagId];
         }
         return $tags;
+    }
+
+    public function enrichCollectionArticles(array $resources): array
+    {
+        $ids = [];
+        foreach ($resources as $resource) {
+            if (($resource['type'] ?? '') === 'article') $ids[] = (int) $resource['metadata']['id'];
+        }
+        $tags = $this->articleTags($ids);
+        foreach ($resources as &$resource) {
+            if (($resource['type'] ?? '') === 'article') {
+                $resource['metadata']['tagPaths'] = implode("\n", $tags[(int) $resource['metadata']['id']] ?? []);
+            }
+        }
+        return $resources;
     }
 
     protected function normalizeCategory(CategoryNode $category): array
@@ -577,7 +592,13 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
             ];
         }
         $languageKey = $this->languageKey((string) $article->title);
+        $categoryId = (int) $article->catid;
+        $categoryPathTitles = $this->categoryPathTitles($categoryId);
         $categoryTitle = $this->title((string) ($article->category_title ?? ''));
+        if ($categoryTitle === '' && $categoryId > 1) {
+            $categoryTitle = $this->title((string) $this->getCategory($categoryId)->title);
+        }
+        $categoryPath = implode(' / ', $categoryPathTitles);
         $cardSummary = $this->languageKeySummary($languageKey);
         $checkedOut = (int) ($article->checked_out ?? 0);
         $canCheckin = $checkedOut > 0 && (
@@ -596,7 +617,17 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
             'tooltipLines' => $isFeatured ? $this->publicationDates($featuredUp, $featuredDown, true) : [],
         ]];
         if ($checkedOut > 0) {
-            $overlays[] = ['id' => 'checkedOut', 'icon' => 'fas fa-lock', 'label' => Text::sprintf('COM_SMARTBROWSER_CHECKED_OUT_BY', (string) ($article->editor ?? '')), 'tone' => 'warning', 'action' => 'checkin'];
+            $checkoutTime = (string) ($article->checked_out_time ?? '');
+            $tooltipLines = [(string) ($article->editor ?? '')];
+            if ($checkoutTime !== '' && $checkoutTime !== '0000-00-00 00:00:00') {
+                $tooltipLines[] = \Joomla\CMS\HTML\HTMLHelper::_('date', $checkoutTime, Text::_('DATE_FORMAT_LC'));
+                $tooltipLines[] = \Joomla\CMS\HTML\HTMLHelper::_('date', $checkoutTime, 'H:i');
+            }
+            $overlays[] = [
+                'id' => 'checkedOut', 'icon' => 'fas fa-lock', 'label' => Text::_('JLIB_HTML_CHECKED_OUT'),
+                'actionLabel' => Text::_('JLIB_HTML_CHECKIN'), 'tooltipLines' => $tooltipLines,
+                'tone' => 'warning', 'action' => 'checkin',
+            ];
         }
 
         return [
@@ -624,9 +655,9 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
                     $cardSummary, $categoryTitle,
                 ])),
                 'category' => $categoryTitle,
-                'categoryPath' => implode(' / ', $this->categoryPathTitles((int) $article->catid)),
+                'categoryPath' => $categoryPath,
                 'location' => $categoryTitle,
-                'locationPath' => implode(' / ', $this->categoryPathTitles((int) $article->catid)),
+                'locationPath' => $categoryPath,
                 'state' => $state, 'stateLabel' => $statusPresentation['label'],
                 'access' => $article->access_level ?? $article->access ?? '',
                 'accessId' => (int) ($article->access ?? 0),
@@ -634,6 +665,7 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
                 'languageImage' => $this->languageImage((string) ($article->language_image ?? '')),
                 'author' => $article->author_name ?? $article->created_by_alias ?? '',
                 'created' => $article->created ?? null, 'modified' => $article->modified ?? null,
+                'hits' => (int) ($article->hits ?? 0),
                 'featured' => $isFeatured, 'ordering' => (int) ($article->ordering ?? 0),
                 'checkedOut' => (int) ($article->checked_out ?? 0), 'checkedOutBy' => (string) ($article->editor ?? ''),
             ],

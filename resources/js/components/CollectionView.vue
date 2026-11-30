@@ -77,7 +77,7 @@ import ResourceSortControls from './ResourceSortControls.vue';
 import ResourceActionIcon from './ResourceActionIcon.vue';
 import ResourceInfoPanel from './ResourceInfoPanel.vue';
 import ResourceBatchDialog from './ResourceBatchDialog.vue';
-import { canAddSelection, selectedPresentation, selectionPanelPosition, selectionColumns, selectionUri, selectionColumnCatalog, selectionSortFields, sortSelectionResources } from '../core/selectedPresentation.js';
+import { canAddSelection, selectedPresentation, selectionPanelPosition, selectionUri, selectionColumnsFor, selectionSortFields, sortSelectionResources } from '../core/selectedPresentation.js';
 import { previewExtensionContext } from '../core/previewExtensionContext.js';
 import { createSelectionUsage } from '../core/selectionUsage.js';
 import { lightweightImage, selectionPresentation, thumbnailCapabilities, resolveThumbnailResource } from '../core/lightweightVisual.js';
@@ -139,7 +139,11 @@ async function add() {
   catch (error) { props.config.onError?.(error); }
   finally { adding.value = false; }
 }
-state.sortBy = props.config.selectedResources && ['collectionOrder', ...selectionSortFields.map(field => field.id)].includes(preference.sortBy) ? preference.sortBy : 'collectionOrder';
+const requestedColumns = Array.isArray(props.config.selectionColumns) ? props.config.selectionColumns : [];
+const columnOptions = { catalog: props.config.selectionColumnCatalog, visible: props.config.selectionVisibleColumns };
+const savedSortField = preference.sortBy;
+const knownSortField = ['collectionOrder', ...selectionSortFields.map(field => field.id), ...requestedColumns].includes(savedSortField);
+state.sortBy = props.config.selectedResources && (knownSortField || (columnOptions.catalog && typeof savedSortField === 'string')) ? savedSortField : 'collectionOrder';
 state.sortDirection = preference.sortDirection === 'desc' ? 'desc' : 'asc';
 watch(() => state.sortBy, value => { if (props.config.allowOrdering === false && value === 'collectionOrder') state.sortBy = 'title'; }, { immediate: true, flush: 'sync' });
 state.hiddenColumns = Array.isArray(preference.hiddenColumns) ? preference.hiddenColumns : [];
@@ -216,8 +220,10 @@ async function action(command, resource) {
   try { await (command.id === 'collectionReplace' ? props.config.onReplace(resource) : hostAction(command) ? props.config.onResourceAction?.(command, resource) : driverFor(resource).execute(itemAction(command, resource), [resource])); }
   catch (error) { props.config.onError?.(error); }
 }
-const sortFields = computed(() => props.config.selectedResources ? selectionSortFields : (state.presentation.sortFields || [{ id: 'title', label: 'COM_SMARTBROWSER_NAME' }]).filter(field => !['ordering', 'collectionOrder'].includes(field.id)));
-const availableColumns = computed(() => props.config.selectedResources ? selectionColumnCatalog : state.presentation.columns || [{ id: 'title', label: 'COM_SMARTBROWSER_NAME' }]);
+const sortFields = computed(() => props.config.selectedResources ? availableColumns.value.filter(column => column.id !== 'status').map(({ id, label }) => ({ id, label })) : (state.presentation.sortFields || [{ id: 'title', label: 'COM_SMARTBROWSER_NAME' }]).filter(field => !['ordering', 'collectionOrder'].includes(field.id)));
+const availableColumns = computed(() => props.config.selectedResources
+  ? selectionColumnsFor(requestedColumns, [state.presentation, ...state.items.map(resource => resource.collectionPresentation)], columnOptions)
+  : state.presentation.columns || [{ id: 'title', label: 'COM_SMARTBROWSER_NAME' }]);
 const visibleColumns = computed(() => availableColumns.value.filter(column => column.id === 'title' || (column.defaultVisible !== false ? !state.hiddenColumns.includes(column.id) : state.shownColumns.includes(column.id))));
 const toggleColumn = id => {
   const column = availableColumns.value.find(column => column.id === id);
@@ -229,7 +235,7 @@ const collectionSort = ref(null);
 function applyCollectionSort({ payload, resolve, reject }) {
   try {
     if (!payload.sort || state.sortBy !== 'collectionOrder' || !sortFields.value.some(field => field.id === payload.sort.field) || !['asc', 'desc'].includes(payload.sort.direction)) throw new Error('Invalid collection sorting state.');
-    props.model.reorderItems(sortSelectionResources(resources.value, payload.sort.field, payload.sort.direction).map(resourceKey));
+    props.model.reorderItems(sortSelectionResources(resources.value, payload.sort.field, payload.sort.direction, availableColumns.value).map(resourceKey));
     state.sortDirection = 'asc';
     resolve();
   } catch (error) { reject(error); }
@@ -295,7 +301,7 @@ const resources = computed(() => {
     return props.config.selectedResources ? { ...selectedPresentation({ ...presented, effectiveThumbnail: thumbnailImages.value[resourceKey(resource)], effectiveThumbnailResource: thumbnailResource,
       imageCrop: thumbnailResource?.imageCrop || resource.imageCrop }, state.presentation), selectionPath: addressValues.value[resourceKey(resource)] || (addressIssues.value[resourceKey(resource)] ? props.t('COM_SMARTBROWSER_ADDRESS_UNAVAILABLE') : '') } : presented;
   });
-  return props.config.selectedResources && state.sortBy !== 'collectionOrder' ? sortSelectionResources(projected, state.sortBy, state.sortDirection) : projected;
+  return props.config.selectedResources && state.sortBy !== 'collectionOrder' ? sortSelectionResources(projected, state.sortBy, state.sortDirection, availableColumns.value) : projected;
 });
 watch(() => [props.model.resources.value, props.model.revision?.value, props.config.nativeAddress, props.config.selectionProfile, addressRevision.value], async () => {
   const generation = ++addressGeneration, values = {}, errors = {};

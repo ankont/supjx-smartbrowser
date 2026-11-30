@@ -346,6 +346,7 @@ export default class MediaActionDriver {
             destination.searchParams.set('sbReturn', window.btoa(window.location.href));
             destination.searchParams.set('return', window.btoa(window.location.href));
             nativeLink.href = destination.toString();
+            if (this.application === 'site') nativeLink.addEventListener('click', () => size.restore());
           }
           const button = iframe.contentDocument.createElement('button');
           button.type = 'button';
@@ -353,6 +354,8 @@ export default class MediaActionDriver {
           button.innerHTML = '<span class="fas fa-expand" aria-hidden="true"></span>';
           (tools || toolbar).append(button);
           size.bind(button);
+        } else if (this.application === 'site' && iframe.contentDocument?.querySelector('form#adminForm, form#item-form')) {
+          size.restore();
         }
       } catch {}
       try { iframe.contentWindow.addEventListener('beforeunload', () => { loading.hidden = false; }, { once: true }); } catch {}

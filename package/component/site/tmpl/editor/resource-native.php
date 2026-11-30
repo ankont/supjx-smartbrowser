@@ -75,6 +75,11 @@ try {
         echo '<fieldset id="fieldset-associations" class="options-form"><legend>' . Text::_('JGLOBAL_FIELDSET_ASSOCIATIONS') . '</legend>' . $form->renderFieldset('item_associations') . '</fieldset>';
         echo HTMLHelper::_('uitab.endTab');
     }
+    if ($type === 'menu-item' && $this->menuModulesHtml !== '') {
+        echo HTMLHelper::_('uitab.addTab', 'smartbrowserEditorTabs', 'modules', Text::_('COM_MENUS_ITEM_MODULE_ASSIGNMENT'));
+        echo '<fieldset class="options-form"><legend>' . Text::_('COM_MENUS_ITEM_MODULE_ASSIGNMENT') . '</legend>' . $this->menuModulesHtml . '</fieldset>';
+        echo HTMLHelper::_('uitab.endTab');
+    }
     echo HTMLHelper::_('uitab.endTabSet');
     echo '</div>';
 } finally { $input->set('option', $originalOption); }

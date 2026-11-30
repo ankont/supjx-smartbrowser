@@ -14,6 +14,7 @@ test('node browsers opt into editing leaves without removing navigation or bypas
   assert.equal(open.id, 'browseOpen');
   const menu = itemMenuActions([action], leaf, () => true, action, open);
   assert.equal(menu[0].id, 'edit');
+  assert.equal(menu[1].id, 'browseOpen');
   assert.equal(menu.find(entry => entry.id === 'browseOpen').isModified, true);
   for (const resource of [{ ...leaf, hasChildren: true }, { ...leaf, hasChildren: undefined }, { ...leaf, actionable: false }, { ...leaf, activatable: false }, { ...leaf, kind: 'root' }]) {
     assert.equal(defaultResourceAction(resource, 'manage', [action], () => true).id, 'browseOpen');

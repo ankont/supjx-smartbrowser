@@ -43,7 +43,11 @@ export default function createBrowserState({ options, api, persistence, viewRegi
   if (!Array.isArray(restored.hiddenColumns)) restored.hiddenColumns = [];
   if (!Array.isArray(restored.shownColumns)) restored.shownColumns = [];
   restored.pageSize = loading.pageSize;
-  if (options.currentNode) restored.selectedNode = options.currentNode;
+  if (options.adapter?.startsWith('flat-')) {
+    restored.selectedNode = defaults.selectedNode;
+  } else if (options.currentNode) {
+    restored.selectedNode = options.currentNode;
+  }
   if (options.defaultView) restored.activeView = options.defaultView;
   if (!viewRegistry.has(restored.activeView)) restored.activeView = 'grid';
 

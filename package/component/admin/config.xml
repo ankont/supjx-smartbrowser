@@ -70,7 +70,7 @@
                 <option value="slots">COM_SMARTBROWSER_ARTICLE_LINKS_SLOTS</option>
                 <option value="list">COM_SMARTBROWSER_ARTICLE_LINKS_LIST</option>
             </field>
-            <field name="article_link_adapters" type="list" multiple="true" default="articles,menus" label="COM_SMARTBROWSER_ARTICLE_LINK_ADAPTERS" description="COM_SMARTBROWSER_ARTICLE_LINK_ADAPTERS_DESC">
+            <field name="article_link_adapters" type="list" multiple="true" default="" label="COM_SMARTBROWSER_ARTICLE_LINK_ADAPTERS" description="COM_SMARTBROWSER_ARTICLE_LINK_ADAPTERS_DESC">
                 <option value="articles">COM_SMARTBROWSER_ADAPTER_ARTICLES</option><option value="categories">COM_SMARTBROWSER_ADAPTER_CATEGORIES</option><option value="tags">COM_SMARTBROWSER_ADAPTER_TAGS</option><option value="menus">COM_SMARTBROWSER_ADAPTER_MENUS</option><option value="media">COM_SMARTBROWSER_ADAPTER_MEDIA</option>
             </field>
         </fieldset>

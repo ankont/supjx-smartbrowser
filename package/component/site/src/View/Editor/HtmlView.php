@@ -10,6 +10,7 @@ defined('_JEXEC') or die;
 class HtmlView extends BaseHtmlView
 {
     public $editorForm = null;
+    public $menuModulesHtml = '';
     public $editorTitle = '';
     public $resourceType = '';
     public $resourceId = 0;
@@ -152,12 +153,26 @@ class HtmlView extends BaseHtmlView
             }
         }
         if ($app->isClient('administrator') && !$this->editorComplete) {
+            $toolbar = $this->getDocument()->getToolbar();
+            $toolbar->inlinehelp();
             $help = match ($this->resourceType) {
                 'article' => 'Articles:_Edit', 'category' => 'Articles:_Edit_Category',
                 'tag' => 'Tags:_New_or_Edit', 'menu-item' => 'Menus:_New_Item', 'user' => 'Users:_Edit_Profile',
                 default => null,
             };
-            if ($help) $this->getDocument()->getToolbar()->help($help);
+            if ($this->resourceType === 'menu-item') {
+                $factory = $app->bootComponent('com_menus')->getMVCFactory();
+                $model = $factory->createModel('Item', 'Administrator', ['ignore_request' => true]);
+                $model->setState('item.id', $this->resourceId);
+                $model->setState('item.client_id', (int) $this->editorForm->getValue('client_id', null, 0));
+                $model->setState('item.type', $this->editorForm->getValue('type'));
+                $item = $model->getItem($this->resourceId);
+                $model->getForm((array) $item, false);
+                $nativeHelp = $model->getHelp();
+                $toolbar->help($nativeHelp->key, $nativeHelp->local, Text::_((string) $nativeHelp->url));
+                $native = new \SuperSoft\Component\Smartbrowser\Administrator\Support\MenuModulesView(['base_path' => JPATH_ADMINISTRATOR . '/components/com_menus']);
+                $this->menuModulesHtml = $native->renderModules($model, $this->editorForm, $this->getDocument());
+            } elseif ($help) $toolbar->help($help);
         }
         Text::script('COM_SMARTBROWSER_CONFIRM_DISCARD');
         parent::display($tpl);

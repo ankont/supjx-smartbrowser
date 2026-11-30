@@ -22,9 +22,9 @@ test('administrator articles reuse native fieldset hierarchy and component conte
     assert.match(layout, /\$this->values\[\$name\] \?\? \$this->\{\$name\}/);
     const view = readFileSync('package/component/site/src/View/Editor/HtmlView.php', 'utf8');
     const css = readFileSync('package/component/media/css/editor.css', 'utf8');
-    assert.match(css, /is-aligned-editor \.options-form \.control-group \{ display: flex; flex-direction: row;/);
-    assert.match(css, /is-aligned-editor \.options-form \.control-group > \.control-label \{ flex: 0 0 240px;/);
-    assert.match(css, /is-aligned-editor \.col-lg-3 \.control-group \{ flex-direction: column;/);
+    assert.match(css, /is-aligned-editor:not\(\.is-native-admin\) \.options-form \.control-group:not\(\.form-grid \.control-group\) \{ display: flex; flex-direction: row;/);
+    assert.match(css, /is-aligned-editor:not\(\.is-native-admin\) \.options-form \.control-group:not\(\.form-grid \.control-group\) > \.control-label \{ flex: 0 0 240px;/);
+    assert.match(css, /is-aligned-editor:not\(\.is-native-admin\) \.col-lg-3 \.control-group:not\(\.form-grid \.control-group\) \{ flex-direction: column;/);
     assert.ok(view.includes("versions('com_content.article', $this->resourceId)"));
     assert.ok(view.includes("preview($url, 'JGLOBAL_PREVIEW', false)"));
     assert.ok(view.includes("'smartbrowser.cancel', 'times', '', 'JCANCEL'"));

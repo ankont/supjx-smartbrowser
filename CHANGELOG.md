@@ -1,5 +1,55 @@
 # Changelog
 
+## 6.1.12 - 2026-11-30
+
+- Restore the popup size when switching to the native frontend editor and remove the extra toolbar.
+
+## 6.1.11 - 2026-11-30
+
+- Keep a resize control in the popup when switching to the native frontend editor.
+
+## 6.1.10 - 2026-11-29
+
+- Expose Location in flat article collections.
+
+## 6.1.9 - 2026-11-29
+
+- Resolve article category titles for Selection List rows.
+
+## 6.1.8 - 2026-11-29
+
+- Configure Selection List column catalogs and default column order independently.
+
+## 6.1.7 - 2026-11-29
+
+- Allow Selection List callers to opt into additional adapter columns.
+
+## 6.1.6 - 2026-11-27
+
+- Preserve native Joomla layout and select styling in administrator editors.
+
+## 6.1.5 - 2026-11-27
+
+- Remove cleared menu request fields from component links when saving.
+
+## 6.1.4 - 2026-11-27
+
+- Add sortable article hits to list view and the information panel.
+
+## 6.1.3 - 2026-11-27
+
+- Validate the session token in JSON action requests.
+- Show the lock owner and checkout time in article check-in tooltips.
+- Initialize flat views with the current flat root instead of a saved hierarchy node.
+- Align Toggle Inline Help with the other editor tools.
+
+## 6.1.2 - 2026-11-19
+
+- Place primary and secondary context-menu actions first.
+- Add authorized menu-item check-in actions and badges.
+- Reuse native menu Help and module-assignment UI in administrator editors and add Toggle Inline Help.
+- Export the Home Page information label and treat empty additional article-link sources as all supported sources.
+
 ## 6.1.1 - 2026-11-16
 
 - Clear optional Usage selects with an explicit null value so Default persists in Collection View.

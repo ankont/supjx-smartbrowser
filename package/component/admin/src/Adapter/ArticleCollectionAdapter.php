@@ -72,6 +72,7 @@ abstract class ArticleCollectionAdapter extends ContentAdapter
             ['id' => 'state', 'label' => 'JSTATUS'], ['id' => 'author', 'label' => 'JAUTHOR'],
             ['id' => 'created', 'label' => 'COM_SMARTBROWSER_DATE_CREATED'], ['id' => 'modified', 'label' => 'COM_SMARTBROWSER_DATE_MODIFIED'],
             ['id' => 'language', 'label' => 'JFIELD_LANGUAGE_LABEL'], ['id' => 'id', 'label' => 'JGLOBAL_FIELD_ID_LABEL'],
+            ['id' => 'hits', 'label' => 'COM_SMARTBROWSER_HITS'],
         ];
         if ($includeOrdering) array_splice($sortFields, 6, 0, [[
             'id' => 'ordering', 'label' => 'JGRID_HEADING_ORDERING',
@@ -81,7 +82,8 @@ abstract class ArticleCollectionAdapter extends ContentAdapter
             ['id' => 'title', 'label' => 'COM_SMARTBROWSER_NAME', 'source' => 'title'],
             ['id' => 'alias', 'label' => 'COM_SMARTBROWSER_ALIAS_LABEL', 'source' => 'metadata.alias'],
         ];
-        if ($showCategoryColumn) $columns[] = ['id' => 'category', 'label' => 'COM_SMARTBROWSER_CATEGORY', 'source' => 'metadata.category'];
+        $columns[] = ['id' => 'category', 'label' => 'COM_SMARTBROWSER_CATEGORY', 'source' => 'metadata.category', 'defaultVisible' => $showCategoryColumn];
+        $columns[] = ['id' => 'tagPaths', 'label' => 'COM_SMARTBROWSER_TAGS', 'source' => 'metadata.tagPaths', 'defaultVisible' => false];
         array_push($columns,
             ['id' => 'status', 'label' => 'JSTATUS', 'source' => 'metadata.stateLabel', 'format' => 'status', 'overlays' => true, 'sortField' => 'state'],
             ['id' => 'author', 'label' => 'JAUTHOR', 'source' => 'metadata.author'],
@@ -90,6 +92,7 @@ abstract class ArticleCollectionAdapter extends ContentAdapter
                 ['id' => 'modified', 'label' => 'COM_SMARTBROWSER_DATE_MODIFIED', 'source' => 'metadata.modified', 'format' => 'date'],
             ]],
             ['id' => 'language', 'label' => 'JFIELD_LANGUAGE_LABEL', 'source' => 'metadata.language', 'format' => 'language', 'headerIcon' => 'fas fa-globe'],
+            ['id' => 'hits', 'label' => 'COM_SMARTBROWSER_HITS', 'source' => 'metadata.hits', 'headerIcon' => 'fas fa-eye'],
             ['id' => 'id', 'label' => 'JGLOBAL_FIELD_ID_LABEL', 'source' => 'metadata.id'],
         );
 
@@ -101,6 +104,7 @@ abstract class ArticleCollectionAdapter extends ContentAdapter
             ['label' => 'COM_SMARTBROWSER_LANGUAGE_KEY', 'source' => 'metadata.languageKey'],
             ['label' => 'JSTATUS', 'source' => 'metadata.stateLabel'],
             ['label' => 'JAUTHOR', 'source' => 'metadata.author', 'kinds' => ['item']],
+            ['label' => 'COM_SMARTBROWSER_HITS', 'source' => 'metadata.hits', 'icon' => 'fas fa-eye', 'kinds' => ['item']],
             ['label' => 'COM_SMARTBROWSER_DATE_CREATED', 'source' => 'metadata.created', 'format' => 'date'],
             ['label' => 'COM_SMARTBROWSER_DATE_MODIFIED', 'source' => 'metadata.modified', 'format' => 'date'],
             ['label' => 'JFIELD_LANGUAGE_LABEL', 'source' => 'metadata.language', 'format' => 'language'],

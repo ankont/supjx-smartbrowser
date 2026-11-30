@@ -27,6 +27,10 @@ export const itemMenuActions = (actions, resource, available, defaultAction = nu
   }
 
   if (modifiedAction && !result.some(action => action.id === modifiedAction.id) && modifiedAction.id !== defaultAction?.id) result.push(modifiedAction);
-  const entries = defaultAction ? [{ ...defaultAction, isDefault: true }, ...result.filter(action => action.id !== defaultAction.id)] : result;
+  const entries = [
+    ...(defaultAction ? [{ ...defaultAction, isDefault: true }] : []),
+    ...(modifiedAction && modifiedAction.id !== defaultAction?.id ? [modifiedAction] : []),
+    ...result.filter(action => action.id !== defaultAction?.id && action.id !== modifiedAction?.id),
+  ];
   return entries.map(action => !action.isDefault && action.id === modifiedAction?.id ? { ...action, isModified: true } : action);
 };

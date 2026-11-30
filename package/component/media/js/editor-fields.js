@@ -52,15 +52,16 @@
     const toolbar = document.getElementById('toolbar');
     const actions = form.querySelector('.smartbrowser-editor-actions');
     if (toolbar && actions) {
-      const tools = actions.querySelector('.smartbrowser-editor-tools');
+      let tools = actions.querySelector('.smartbrowser-editor-tools');
+      const helpButtons = toolbar.querySelectorAll('#toolbar-inlinehelp, #toolbar-help');
       const versions = actions.querySelector('.smartbrowser-editor-versions');
       if (versions && !document.getElementById('toolbar-versions')) toolbar.append(versions);
-      if (tools) {
-        const help = toolbar.querySelector('#toolbar-help');
-        if (help) {
-          help.classList.remove('ms-auto');
-          tools.prepend(help);
+      if (tools || helpButtons.length) {
+        if (!tools) {
+          tools = document.createElement('div');
+          tools.className = 'd-flex gap-2 smartbrowser-editor-tools';
         }
+        tools.prepend(...helpButtons);
         toolbar.append(tools);
       }
       const close = toolbar.querySelector('[task="smartbrowser.cancel"] button');

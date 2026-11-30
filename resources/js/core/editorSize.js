@@ -28,6 +28,7 @@ export function createEditorSize(dialog, button, translate, preferenceKey = stor
   return {
     toggle() { set(!maximized); return maximized; },
     isMaximized() { return maximized; },
+    restore() { set(false, false); },
     bind(next) {
       button?.removeEventListener('click', toggle);
       button = next;

@@ -111,6 +111,7 @@ final class CollectionResources
                 $resources[] = self::unavailable($id);
             }
         }
-        return $resources;
+        return $adapter instanceof \SuperSoft\Component\Smartbrowser\Administrator\Adapter\ContentAdapter
+            ? $adapter->enrichCollectionArticles($resources) : $resources;
     }
 }

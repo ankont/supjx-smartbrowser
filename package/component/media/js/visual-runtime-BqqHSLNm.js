@@ -1,4 +1,4 @@
-import { t as e } from "./visual-runtime-9kQymmoE.js?v=6.1.1";
+import { t as e } from "./visual-runtime-9kQymmoE.js?v=6.1.12";
 //#region resources/js/core/selectionIdentity.js
 function t(e) {
 	return !e || typeof e != "object" || Array.isArray(e) || typeof e.adapter != "string" || !/^[a-z][a-z0-9-]*$/.test(e.adapter) || typeof e.id != "string" || !e.id || e.id.length > 2048 ? null : {
@@ -101,6 +101,9 @@ function l(t, n, r, i = c) {
 		},
 		isMaximized() {
 			return o;
+		},
+		restore() {
+			u(!1, !1);
 		},
 		bind(e) {
 			n?.removeEventListener("click", d), n = e, u(o, !1), n?.addEventListener("click", d);

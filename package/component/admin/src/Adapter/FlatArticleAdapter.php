@@ -29,11 +29,21 @@ class FlatArticleAdapter extends ArticleCollectionAdapter
         ]];
     }
 
+    public function getCollectionPresentation(array $resources = []): array
+    {
+        $presentation = $this->articlePresentation(true, true, true);
+        array_splice($presentation['columns'], 1, 0, [[
+            'id' => 'location', 'label' => 'COM_SMARTBROWSER_LOCATION', 'source' => 'metadata.locationPath', 'headerIcon' => 'fas fa-box-open',
+        ]]);
+        $presentation['sortFields'][] = ['id' => 'location', 'label' => 'COM_SMARTBROWSER_LOCATION'];
+        return $presentation;
+    }
+
     public function getResources(string $nodeId, array $options = []): array
     {
         $stateFilter = (string) ($options['filters']['state'] ?? 'active');
         $categoryIds = $this->articleCategoryScope($nodeId, $options);
-        $presentation = $this->articlePresentation(true, true, true);
+        $presentation = $this->getCollectionPresentation();
         $presentation['filters'] = array_values(array_filter($presentation['filters'], static fn (array $filter): bool => $filter['id'] !== 'category'));
         $presentation['filters'][] = [
             'id' => 'category', 'label' => 'COM_SMARTBROWSER_CATEGORY', 'type' => 'select', 'default' => '', 'options' => $this->categoryOptions(),
@@ -41,10 +51,6 @@ class FlatArticleAdapter extends ArticleCollectionAdapter
         $presentation['filters'][] = FlatLevels::filter();
 
         $presentation['columns'] = array_values(array_filter($presentation['columns'], static fn (array $column): bool => $column['id'] !== 'category'));
-        array_splice($presentation['columns'], 1, 0, [[
-            'id' => 'location', 'label' => 'COM_SMARTBROWSER_LOCATION', 'source' => 'metadata.location', 'headerIcon' => 'fas fa-box-open',
-        ]]);
-        $presentation['sortFields'][] = ['id' => 'location', 'label' => 'COM_SMARTBROWSER_LOCATION'];
         $presentation['infoFields'] = array_values(array_filter($presentation['infoFields'], static fn (array $field): bool => $field['source'] !== 'metadata.category'));
         $items = $categoryIds === [] ? [] : ($categoryIds === null
             ? $this->getAllArticles($options + ['stateFilter' => $stateFilter])

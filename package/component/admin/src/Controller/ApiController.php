@@ -176,11 +176,13 @@ class ApiController extends BaseController
             if ($this->input->getCmd('mode') === 'readonly') {
                 throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
             }
-            if (!Session::checkToken('json')) {
+            $body = json_decode($this->input->json->getRaw(), true, 512, JSON_THROW_ON_ERROR);
+            $token = Session::getFormToken();
+            $bodyToken = is_array($body) ? ($body[$token] ?? null) : null;
+            if (!in_array($bodyToken, [1, '1'], true) && !Session::checkToken('json')) {
                 throw new \RuntimeException('Invalid token', 403);
             }
 
-            $body      = json_decode($this->input->json->getRaw(), true, 512, JSON_THROW_ON_ERROR);
             $action    = (string) ($body['action'] ?? '');
             $selection = is_array($body['selection'] ?? null) ? $body['selection'] : [];
             $payload   = is_array($body['payload'] ?? null) ? $body['payload'] : [];

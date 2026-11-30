@@ -50,8 +50,27 @@ export const selectionColumnCatalog = [
   { id: 'modified', source: 'metadata.modified', label: 'JGLOBAL_FIELD_MODIFIED_LABEL', headerIcon: 'fas fa-calendar-alt', format: 'date', defaultVisible: false },
 ];
 export const selectionSortFields = selectionColumnCatalog.filter(column => column.id !== 'status').map(column => ({ id: column.id, label: column.label }));
-export function sortSelectionResources(resources, field, direction = 'asc') {
-  const column = selectionColumnCatalog.find(column => column.id === field);
+export function selectionColumnsFor(requested, presentations, { catalog, visible } = {}) {
+  if (!requested.length && catalog === undefined && visible === undefined) return selectionColumnCatalog;
+  const available = presentations.flatMap(presentation => (presentation?.columns || [])
+    .flatMap(column => column.dateGroup ? column.fields || [] : [column]));
+  const columns = new Map(selectionColumnCatalog.map(column => [column.id, column]));
+  const ids = catalog === 'adapter' ? [...columns.keys(), ...available.map(column => column.id)]
+    : Array.isArray(catalog) ? ['title', ...catalog] : [...columns.keys(), ...requested];
+  const defaults = Array.isArray(visible) ? ['title', ...visible] : null;
+  const result = new Map();
+  for (const id of [...(defaults || []), ...ids]) {
+    if (!ids.includes(id)) continue;
+    const adapterColumn = available.find(candidate => candidate.id === id);
+    const column = catalog === undefined ? columns.get(id) || adapterColumn : adapterColumn || columns.get(id);
+    if (!column) continue;
+    result.set(id, { ...column, sortField: id, defaultVisible: defaults ? defaults.includes(id)
+      : requested.includes(id) || columns.get(id)?.defaultVisible === true });
+  }
+  return [...result.values()];
+}
+export function sortSelectionResources(resources, field, direction = 'asc', columns = selectionColumnCatalog) {
+  const column = columns.find(column => column.id === field);
   if (!column) return [...resources];
   const value = resource => valueAt(resource, column.source || column.id);
   return [...resources].sort((a, b) => {

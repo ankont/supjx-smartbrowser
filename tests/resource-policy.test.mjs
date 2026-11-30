@@ -81,7 +81,7 @@ test('FlatArticleAdapter has one flat root and reusable category-aware Article p
   assert.match(flat, /authorise\('core\.create', 'com_content'\)/);
   assert.match(flat, /task=article\.add/);
   assert.match(flat, /executeArticleAction\(\$action, \$selection, true, \$payload\)/);
-  assert.match(collection, /\['id' => 'category', 'label' => 'COM_SMARTBROWSER_CATEGORY', 'source' => 'metadata\.category'\]/);
+  assert.match(collection, /\['id' => 'category', 'label' => 'COM_SMARTBROWSER_CATEGORY', 'source' => 'metadata\.category', 'defaultVisible' => \$showCategoryColumn\]/);
   assert.match(collection, /'id' => 'category', 'label' => 'COM_SMARTBROWSER_CATEGORY', 'type' => 'select'/);
   assert.match(registry, /'flat-articles' => new FlatArticleAdapter/);
 });
@@ -913,7 +913,7 @@ test('editor dialog has one scroll surface and fixed form actions', async () => 
   const editorCss = await readFile(new URL('../package/component/media/css/editor.css', import.meta.url), 'utf8');
   const browserCss = await readFile(new URL('../package/component/media/css/smartbrowser.css', import.meta.url), 'utf8');
   assert.match(js, /dialog.className = 'smartbrowser-editor';/);
-  assert.match(js, /dialog.innerHTML = `<iframe/);
+  assert.match(js, /dialog.innerHTML = `[^\n]*<iframe/);
   assert.doesNotMatch(js, /smartbrowser-editor-toolbar/);
   assert.match(browserCss, /\.smartbrowser-editor \{[^}]*border-radius: 8px;[^}]*overflow: hidden;/s);
   assert.match(editorCss, /\.smartbrowser-editor-actions \{[^}]*position: fixed;/s);

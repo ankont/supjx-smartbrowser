@@ -184,6 +184,22 @@ final class FrontendEditorService
         $valid = $model->validate($form, $data);
         if ($valid === false) throw new \RuntimeException(implode("\n", array_map('strval', $model->getErrors())), 400);
         $valid['id'] = $id;
+        if ($type === 'menu-item' && ($valid['type'] ?? '') === 'component') {
+            $requestFields = $form->getGroup('request', true);
+            if ($requestFields) {
+                parse_str((string) parse_url((string) ($valid['link'] ?? ''), PHP_URL_QUERY), $query);
+                foreach ($requestFields as $field) {
+                    $name = $field->getAttribute('name');
+                    $value = $valid['request'][$name] ?? null;
+                    if ($value === null || $value === '' || $value === []) {
+                        unset($query[$name]);
+                    } else {
+                        $query[$name] = $value;
+                    }
+                }
+                $valid['link'] = 'index.php?' . urldecode(http_build_query($query, '', '&'));
+            }
+        }
         if ($type === 'article' && $id > 0) {
             foreach ($this->articleMediaGroups($model, $id) as $group => $stored) {
                 if (isset($valid[$group]) && is_array($valid[$group])) {

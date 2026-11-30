@@ -32,7 +32,7 @@ final class PagedArticlesModel extends ArticlesModel
         $field = match ($this->getState('smartbrowser.sort')) {
             'title' => 'a.title', 'alias' => 'a.alias', 'state' => 'a.state',
             'author' => 'ua.name', 'created' => 'a.created', 'language' => 'a.language',
-            'id' => 'a.id', 'location' => 'c.lft', 'ordering' => $this->getState('smartbrowser.featured') ? 'fp.ordering' : 'a.ordering',
+            'id' => 'a.id', 'hits' => 'a.hits', 'location' => 'c.lft', 'ordering' => $this->getState('smartbrowser.featured') ? 'fp.ordering' : 'a.ordering',
             default => 'a.modified',
         };
         $direction = $this->getState('list.direction') === 'DESC' ? 'DESC' : 'ASC';

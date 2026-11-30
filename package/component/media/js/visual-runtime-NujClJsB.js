@@ -1,4 +1,4 @@
-import { i as e, t } from "./visual-runtime-Dv5MmWZZ.js?v=6.1.1";
+import { i as e, t } from "./visual-runtime-BqqHSLNm.js?v=6.1.12";
 //#region resources/js/adapters/MediaActionDriver.js
 var n = (e) => {
 	if (!e.metadata?.url) return null;
@@ -303,11 +303,11 @@ var n = (e) => {
 					let t = e.querySelector(".smartbrowser-editor-tools"), n = t?.querySelector(".smartbrowser-editor-native");
 					if (n) {
 						let e = new URL(n.href, window.location.href);
-						e.searchParams.set("sbReturn", window.btoa(window.location.href)), e.searchParams.set("return", window.btoa(window.location.href)), n.href = e.toString();
+						e.searchParams.set("sbReturn", window.btoa(window.location.href)), e.searchParams.set("return", window.btoa(window.location.href)), n.href = e.toString(), this.application === "site" && n.addEventListener("click", () => r.restore());
 					}
 					let a = i.contentDocument.createElement("button");
 					a.type = "button", a.className = `btn btn-outline-secondary ${t ? "" : "ms-auto "}smartbrowser-editor-size`, a.innerHTML = "<span class=\"fas fa-expand\" aria-hidden=\"true\"></span>", (t || e).append(a), r.bind(a);
-				}
+				} else this.application === "site" && i.contentDocument?.querySelector("form#adminForm, form#item-form") && r.restore();
 			} catch {}
 			try {
 				i.contentWindow.addEventListener("beforeunload", () => {

@@ -441,20 +441,20 @@ html.sb-editor-modal-document .com-smartbrowser-editor:not(.is-page) .smartbrows
 .com-smartbrowser-editor.is-aligned-editor .smartbrowser-editor-actions[hidden] { display: none !important; }
 .com-smartbrowser-editor.is-aligned-editor joomla-tab[view="tabs"] > div[role="tablist"] { padding-inline: 0; }
 #toolbar > .smartbrowser-editor-tools { margin-inline-start: auto; flex: 0 0 auto; }
-#toolbar > .smartbrowser-editor-tools > #toolbar-help { margin: 0 !important; }
+#toolbar > .smartbrowser-editor-tools > :is(#toolbar-help, #toolbar-inlinehelp) { margin: 0 !important; }
 .com-smartbrowser-editor[data-resource-type="article"] .options-form { min-width: 0; }
 .com-smartbrowser-editor .control-group[hidden],
 .com-smartbrowser-editor [data-showon].hidden { display: none !important; }
 
 /* Site templates may use legacy horizontal forms with a fixed 220px controls offset. */
-.com-smartbrowser-editor.is-aligned-editor #adminForm .control-group > :is(.control-label, .controls) {
+.com-smartbrowser-editor.is-aligned-editor:not(.is-native-admin) #adminForm .control-group:not(.form-grid .control-group) > :is(.control-label, .controls) {
   float: none;
   max-inline-size: 100%;
   margin-inline: 0 !important;
   box-sizing: border-box;
 }
 
-.com-smartbrowser-editor.is-aligned-editor #adminForm .control-group > .controls {
+.com-smartbrowser-editor.is-aligned-editor:not(.is-native-admin) #adminForm .control-group:not(.form-grid .control-group) > .controls {
   min-inline-size: 0;
 }
 
@@ -463,12 +463,12 @@ html.sb-editor-modal-document .com-smartbrowser-editor:not(.is-page) .smartbrows
 }
 .com-smartbrowser-editor .smartbrowser-editor-link-row.is-link-collection { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 768px) {
-  .com-smartbrowser-editor.is-aligned-editor .options-form .control-group { display: flex; flex-direction: row; align-items: start; }
-  .com-smartbrowser-editor.is-aligned-editor .options-form .control-group > .controls { flex: 1 1 0; min-width: 0; min-inline-size: 0; }
-  .com-smartbrowser-editor.is-aligned-editor .options-form .control-group > .control-label { flex: 0 0 240px; inline-size: 240px; padding: .3rem 1rem .3rem 0; }
-  .com-smartbrowser-editor.is-aligned-editor .col-lg-3 .control-group { flex-direction: column; }
-  .com-smartbrowser-editor.is-aligned-editor .col-lg-3 .control-group > .control-label { flex: 0 0 auto; inline-size: 100%; padding: 0 0 6px; }
-  .com-smartbrowser-editor.is-aligned-editor .col-lg-3 .control-group > .controls { flex: 0 0 auto; inline-size: 100%; }
+  .com-smartbrowser-editor.is-aligned-editor:not(.is-native-admin) .options-form .control-group:not(.form-grid .control-group) { display: flex; flex-direction: row; align-items: start; }
+  .com-smartbrowser-editor.is-aligned-editor:not(.is-native-admin) .options-form .control-group:not(.form-grid .control-group) > .controls { flex: 1 1 0; min-width: 0; min-inline-size: 0; }
+  .com-smartbrowser-editor.is-aligned-editor:not(.is-native-admin) .options-form .control-group:not(.form-grid .control-group) > .control-label { flex: 0 0 240px; inline-size: 240px; padding: .3rem 1rem .3rem 0; }
+  .com-smartbrowser-editor.is-aligned-editor:not(.is-native-admin) .col-lg-3 .control-group:not(.form-grid .control-group) { flex-direction: column; }
+  .com-smartbrowser-editor.is-aligned-editor:not(.is-native-admin) .col-lg-3 .control-group:not(.form-grid .control-group) > .control-label { flex: 0 0 auto; inline-size: 100%; padding: 0 0 6px; }
+  .com-smartbrowser-editor.is-aligned-editor:not(.is-native-admin) .col-lg-3 .control-group:not(.form-grid .control-group) > .controls { flex: 0 0 auto; inline-size: 100%; }
   .com-smartbrowser-editor.is-aligned-editor .col-lg-3 .switcher { width: 9rem; max-width: 100%; }
 }
 
@@ -503,8 +503,8 @@ html.sb-editor-modal-document .com-smartbrowser-editor:not(.is-page) .smartbrows
 
 /* Only style real selects, never the hidden backing select of a Choices widget
    or the calendar's time selectors. Do not initialize a second widget. */
-.com-smartbrowser-editor .controls > select:is(.form-select, .custom-select):not([hidden]):not(.choices__input),
-.com-smartbrowser-editor .controls > joomla-field-fancy-select > select:is(.form-select, .custom-select):not([hidden]):not(.choices__input) {
+.com-smartbrowser-editor:not(.is-native-admin) .controls > select:is(.form-select, .custom-select):not([hidden]):not(.choices__input),
+.com-smartbrowser-editor:not(.is-native-admin) .controls > joomla-field-fancy-select > select:is(.form-select, .custom-select):not([hidden]):not(.choices__input) {
   display: block; box-sizing: border-box; width: min(100%, 360px); min-width: 0;
   max-width: 100%; min-height: 44px; padding: .5rem 2.8rem .5rem .85rem;
   appearance: none; color: #223548; background-color: #fff;
@@ -512,9 +512,9 @@ html.sb-editor-modal-document .com-smartbrowser-editor:not(.is-page) .smartbrows
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23223548' stroke-width='2'/%3E%3C/svg%3E");
   background-repeat: no-repeat; background-size: 16px; background-position: right .85rem center;
 }
-.com-smartbrowser-editor .controls > select:is(.form-select, .custom-select):is([multiple], [size]:not([size="1"])) { background-image: none; padding-inline: .85rem; }
-.com-smartbrowser-editor .controls > select:is(.form-select, .custom-select):disabled { background-color: #e9ecef; color: #647078; }
-.com-smartbrowser-editor .controls > select:is(.form-select, .custom-select):focus-visible { outline: 2px solid #2563a6; outline-offset: 2px; }
+.com-smartbrowser-editor:not(.is-native-admin) .controls > select:is(.form-select, .custom-select):is([multiple], [size]:not([size="1"])) { background-image: none; padding-inline: .85rem; }
+.com-smartbrowser-editor:not(.is-native-admin) .controls > select:is(.form-select, .custom-select):disabled { background-color: #e9ecef; color: #647078; }
+.com-smartbrowser-editor:not(.is-native-admin) .controls > select:is(.form-select, .custom-select):focus-visible { outline: 2px solid #2563a6; outline-offset: 2px; }
 .com-smartbrowser-editor .controls > :is(.form-text, .field-description, .help-block) {
   display: block; clear: both; width: 100%; margin-block-start: .25rem;
 }
@@ -544,8 +544,8 @@ html.sb-editor-modal-document .com-smartbrowser-editor:not(.is-page) .smartbrows
   outline: 2px solid #2563a6; outline-offset: -2px;
 }
 @media (max-width: 767px) {
-  .com-smartbrowser-editor.is-aligned-editor #adminForm .control-group { display: flex; flex-direction: column; align-items: stretch; }
-  .com-smartbrowser-editor.is-aligned-editor #adminForm .control-group > :is(.control-label, .controls) { width: 100%; }
+  .com-smartbrowser-editor.is-aligned-editor:not(.is-native-admin) #adminForm .control-group:not(.form-grid .control-group) { display: flex; flex-direction: column; align-items: stretch; }
+  .com-smartbrowser-editor.is-aligned-editor:not(.is-native-admin) #adminForm .control-group:not(.form-grid .control-group) > :is(.control-label, .controls) { width: 100%; }
 }
 .com-smartbrowser-editor .js-calendar[popover] { color: inherit; border: 0; }
 .com-smartbrowser-editor .js-calendar .calendar-container { box-sizing: border-box; width: 100%; min-width: 0; }

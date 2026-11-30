@@ -1,9 +1,9 @@
-import { A as e, B as t, C as n, D as r, E as i, F as a, I as o, L as s, M as c, N as l, O as u, P as d, R as f, S as p, T as m, V as h, a as g, b as _, c as v, d as y, f as b, g as x, h as S, i as C, j as w, k as T, l as E, m as D, n as O, o as k, p as A, r as j, s as M, u as N, v as ee, w as P, x as F, y as te, z as I } from "./visual-runtime-CJIQlqNK.js?v=6.1.1";
-import { t as L } from "./visual-runtime-9kQymmoE.js?v=6.1.1";
-import { i as ne, o as R } from "./visual-runtime-B9ytyY4i.js?v=6.1.1";
-import { a as z, i as B, n as V, r as H } from "./visual-runtime-Dv5MmWZZ.js?v=6.1.1";
-import { n as U, t as re } from "./visual-runtime-BKRW7ywW.js?v=6.1.1";
-import { t as ie } from "./visual-runtime-MIew6i3G.js?v=6.1.1";
+import { A as e, B as t, C as n, D as r, E as i, F as a, I as o, L as s, M as c, N as l, O as u, P as d, R as f, S as p, T as m, V as h, a as g, b as _, c as v, d as y, f as b, g as x, h as S, i as C, j as w, k as T, l as E, m as D, n as O, o as k, p as A, r as j, s as M, u as N, v as ee, w as P, x as F, y as te, z as I } from "./visual-runtime-CJIQlqNK.js?v=6.1.12";
+import { t as L } from "./visual-runtime-9kQymmoE.js?v=6.1.12";
+import { i as ne, o as R } from "./visual-runtime-BFbs26-l.js?v=6.1.12";
+import { a as z, i as B, n as V, r as H } from "./visual-runtime-BqqHSLNm.js?v=6.1.12";
+import { n as U, t as re } from "./visual-runtime-BjhHuehX.js?v=6.1.12";
+import { t as ie } from "./visual-runtime-NujClJsB.js?v=6.1.12";
 //#region resources/js/components/ResourceFancySelect.vue
 var W = ["placeholder"], G = ["multiple"], K = ["selected"], q = ["value", "selected"], J = {
 	__name: "ResourceFancySelect",
@@ -139,11 +139,11 @@ var W = ["placeholder"], G = ["multiple"], K = ["selected"], q = ["value", "sele
 }, dt = { value: "add" }, ft = { value: "remove" }, pt = { value: "set" }, mt = { class: "resource-batch-field" }, ht = ["open"], gt = {
 	key: 0,
 	class: "resource-batch-fields"
-}, Q = { value: "yes" }, $ = { value: "no" }, _t = { class: "resource-batch-bottom" }, vt = { class: "resource-batch-preview" }, yt = {
+}, _t = { value: "yes" }, vt = { value: "no" }, yt = { class: "resource-batch-bottom" }, bt = { class: "resource-batch-preview" }, Q = {
 	class: "resource-batch-preview-heading",
 	role: "heading",
 	"aria-level": "3"
-}, bt = {
+}, $ = {
 	key: 0,
 	class: "resource-batch-summary"
 }, xt = {
@@ -739,8 +739,8 @@ var W = ["placeholder"], G = ["multiple"], K = ["selected"], q = ["value", "sele
 				}, [y("summary", { onClick: n[33] ||= M((e) => q.resetOpen = !q.resetOpen, ["prevent"]) }, h(e.t("COM_SMARTBROWSER_BATCH_PASSWORD_RESET")), 1), q.resetOpen ? (m(), D("div", gt, [y("label", null, [S(h(e.t("COM_SMARTBROWSER_BATCH_PASSWORD_RESET")), 1), l(y("select", {
 					"onUpdate:modelValue": n[34] ||= (e) => q.reset = e,
 					class: "form-select"
-				}, [y("option", Q, h(e.t("JYES")), 1), y("option", $, h(e.t("JNO")), 1)], 512), [[j, q.reset]])])])) : A("", !0)], 8, ht)], 64)) : A("", !0)
-			]), y("div", _t, [y("div", vt, [y("div", yt, h(e.t("COM_SMARTBROWSER_BATCH_PREVIEW")), 1), Yt.value.length ? (m(), D("div", bt, [(m(!0), D(v, null, i(Yt.value, (t, n) => (m(), D("div", {
+				}, [y("option", _t, h(e.t("JYES")), 1), y("option", vt, h(e.t("JNO")), 1)], 512), [[j, q.reset]])])])) : A("", !0)], 8, ht)], 64)) : A("", !0)
+			]), y("div", yt, [y("div", bt, [y("div", Q, h(e.t("COM_SMARTBROWSER_BATCH_PREVIEW")), 1), Yt.value.length ? (m(), D("div", $, [(m(!0), D(v, null, i(Yt.value, (t, n) => (m(), D("div", {
 				key: t.id,
 				class: "resource-batch-sequence-item"
 			}, [n ? (m(), D("span", xt)) : A("", !0), y("div", St, [y("div", Ct, h(t.title), 1), t.parameters.length || t.preview ? (m(), D("div", wt, [(m(!0), D(v, null, i(t.parameters, (e) => (m(), D("span", { key: e }, h(e), 1))), 128)), t.preview ? (m(), D("button", {
@@ -1869,21 +1869,35 @@ var ir = [
 	id: e.id,
 	label: e.label
 }));
-function or(e, t, n = "asc") {
-	let r = ir.find((e) => e.id === t);
-	if (!r) return [...e];
-	let i = (e) => er(e, r.source || r.id);
+function or(e, t, { catalog: n, visible: r } = {}) {
+	if (!e.length && n === void 0 && r === void 0) return ir;
+	let i = t.flatMap((e) => (e?.columns || []).flatMap((e) => e.dateGroup ? e.fields || [] : [e])), a = new Map(ir.map((e) => [e.id, e])), o = n === "adapter" ? [...a.keys(), ...i.map((e) => e.id)] : Array.isArray(n) ? ["title", ...n] : [...a.keys(), ...e], s = Array.isArray(r) ? ["title", ...r] : null, c = /* @__PURE__ */ new Map();
+	for (let t of [...s || [], ...o]) {
+		if (!o.includes(t)) continue;
+		let r = i.find((e) => e.id === t), l = n === void 0 ? a.get(t) || r : r || a.get(t);
+		l && c.set(t, {
+			...l,
+			sortField: t,
+			defaultVisible: s ? s.includes(t) : e.includes(t) || a.get(t)?.defaultVisible === !0
+		});
+	}
+	return [...c.values()];
+}
+function sr(e, t, n = "asc", r = ir) {
+	let i = r.find((e) => e.id === t);
+	if (!i) return [...e];
+	let a = (e) => er(e, i.source || i.id);
 	return [...e].sort((e, t) => {
-		let r = i(e), a = i(t), o = r == null || r === "", s = a == null || a === "";
+		let r = a(e), i = a(t), o = r == null || r === "", s = i == null || i === "";
 		if (o || s) return Number(o) - Number(s);
-		let c = typeof r == "number" && typeof a == "number" ? r - a : String(r).localeCompare(String(a), void 0, {
+		let c = typeof r == "number" && typeof i == "number" ? r - i : String(r).localeCompare(String(i), void 0, {
 			numeric: !0,
 			sensitivity: "base"
 		});
 		return n === "desc" ? -c : c;
 	});
 }
-function sr(e, t) {
+function cr(e, t) {
 	let n = {
 		image: "COM_SMARTBROWSER_MEDIA_IMAGE",
 		document: "COM_SMARTBROWSER_MEDIA_DOCUMENT",
@@ -1893,76 +1907,76 @@ function sr(e, t) {
 	}[e?.type], r = e?.metadata?.typeLabel || e?.type || "";
 	return n ? t(n) : r ? r.charAt(0).toUpperCase() + r.slice(1) : t("COM_SMARTBROWSER_RESOURCE");
 }
-function cr(e, t) {
+function lr(e, t) {
 	return !e.readOnly && typeof e.onAdd == "function" && t < (e.multiple === !1 ? 1 : e.maxSelections || 500);
 }
-function lr(e = "auto", t = 0) {
+function ur(e = "auto", t = 0) {
 	return e === "auto" ? t >= 800 ? "right" : "bottom" : ["left", "right"].includes(e) && t < 640 ? "bottom" : e;
 }
 //#endregion
 //#region resources/js/components/ResourceInfoPanel.vue
-var ur = {
+var dr = {
 	key: 0,
 	class: "resource-info-tabs",
 	role: "tablist"
-}, dr = ["aria-selected"], fr = ["aria-selected"], pr = {
+}, fr = ["aria-selected"], pr = ["aria-selected"], mr = {
 	key: 0,
 	class: "sb-preview-selection-actions"
-}, mr = [
+}, hr = [
 	"disabled",
 	"title",
 	"aria-label"
-], hr = {
+], gr = {
 	key: 0,
 	class: "alert alert-warning",
 	role: "status"
-}, gr = [
+}, _r = [
 	"disabled",
 	"title",
 	"aria-label",
 	"onClick"
-], _r = { key: 2 }, vr = { key: 3 }, yr = {
+], vr = { key: 2 }, yr = { key: 3 }, br = {
 	key: 4,
 	class: "sb-preview-selection-actions"
-}, br = [
+}, xr = [
 	"disabled",
 	"title",
 	"aria-label",
 	"onClick"
-], xr = { class: "sb-info-details" }, Sr = {
+], Sr = { class: "sb-info-details" }, Cr = {
 	key: 0,
 	class: "resource-selection-information"
-}, Cr = { class: "resource-selection-path" }, wr = [
+}, wr = { class: "resource-selection-path" }, Tr = [
 	"value",
 	"title",
 	"aria-label"
-], Tr = ["title", "aria-label"], Er = {
+], Er = ["title", "aria-label"], Dr = {
 	class: "visually-hidden",
 	role: "status"
-}, Dr = {
+}, Or = {
 	key: 1,
 	class: "resource-selection-usage"
-}, Or = { key: 0 }, kr = {
+}, kr = { key: 0 }, Ar = {
 	key: 0,
 	class: "resource-language"
-}, Ar = ["src"], jr = {
+}, jr = ["src"], Mr = {
 	key: 1,
 	class: "resource-language-all fas fa-asterisk",
 	"aria-hidden": "true"
-}, Mr = {
+}, Nr = {
 	key: 2,
 	class: "resource-info-timezone"
-}, Nr = { key: 1 }, Pr = { key: 0 }, Fr = { key: 1 }, Ir = {
+}, Pr = { key: 1 }, Fr = { key: 0 }, Ir = { key: 1 }, Lr = {
 	key: 0,
 	class: "resource-info-timezone"
-}, Lr = { key: 2 }, Rr = {
+}, Rr = { key: 2 }, zr = {
 	key: 0,
 	class: "resource-info-timezone"
-}, zr = { key: 3 }, Br = { key: 4 }, Vr = { key: 5 }, Hr = { key: 6 }, Ur = {
+}, Br = { key: 3 }, Vr = { key: 4 }, Hr = { key: 5 }, Ur = { key: 6 }, Wr = {
 	key: 4,
 	class: "resource-info-empty",
 	role: "status"
-}, Wr = ["disabled"], Gr = {
+}, Gr = ["disabled"], Kr = {
 	__name: "ResourceInfoPanel",
 	props: {
 		resource: Object,
@@ -2082,7 +2096,7 @@ var ur = {
 				let r = t.resource?.metadata?.[e.source.split(".")[1]];
 				return !n.has(e.source) && r != null && r !== "";
 			})].map((e) => Qn(e, t.resource));
-		}), G = Vt, K = N(() => t.selectionOnly ? sr(t.resource, t.t) : t.resource?.kind === "node" ? t.t("COM_SMARTBROWSER_FOLDER") : t.resource?.type ? t.resource.type.charAt(0).toUpperCase() + t.resource.type.slice(1) : t.t("COM_SMARTBROWSER_RESOURCE")), q = (e) => {
+		}), G = Vt, K = N(() => t.selectionOnly ? cr(t.resource, t.t) : t.resource?.kind === "node" ? t.t("COM_SMARTBROWSER_FOLDER") : t.resource?.type ? t.resource.type.charAt(0).toUpperCase() + t.resource.type.slice(1) : t.t("COM_SMARTBROWSER_RESOURCE")), q = (e) => {
 			if (!e) return "";
 			let t = new Date(e), n = (e) => String(e).padStart(2, "0");
 			return `${t.getFullYear()}-${n(t.getMonth() + 1)}-${n(t.getDate())} ${n(t.getHours())}:${n(t.getMinutes())}`;
@@ -2103,17 +2117,17 @@ var ur = {
 			"showing-usage": u.value && P.value === "usage",
 			"is-empty-selection": e.selectionOnly && !e.resource,
 			"is-selection-panel": e.selectionOnly
-		}]) }, [e.resource && !e.selectionOnly && u.value ? (m(), D("div", ur, [y("button", {
+		}]) }, [e.resource && !e.selectionOnly && u.value ? (m(), D("div", dr, [y("button", {
 			type: "button",
 			role: "tab",
 			"aria-selected": P.value === "usage",
 			onClick: o[0] ||= (e) => te("usage")
-		}, h(e.t("COM_SMARTBROWSER_USAGE_OPTIONS")), 9, dr), y("button", {
+		}, h(e.t("COM_SMARTBROWSER_USAGE_OPTIONS")), 9, fr), y("button", {
 			type: "button",
 			role: "tab",
 			"aria-selected": P.value === "info",
 			onClick: o[1] ||= (e) => te("info")
-		}, h(e.t("COM_SMARTBROWSER_USAGE_INFO")), 9, fr)])) : A("", !0), x(Xn, {
+		}, h(e.t("COM_SMARTBROWSER_USAGE_INFO")), 9, pr)])) : A("", !0), x(Xn, {
 			disabled: e.selectionOnly,
 			"resource-key": f(z)(e.resource),
 			tab: P.value
@@ -2143,16 +2157,16 @@ var ur = {
 					"content-only": "",
 					t: e.t
 				}, null, 8, ["t"])) : A("", !0),
-				e.selectionOnly && !e.resource ? (m(), D(v, { key: 2 }, [y("h3", null, h(e.t(e.nativePreview ? "COM_SMARTBROWSER_NO_IMAGE_SELECTED" : "COM_SMARTBROWSER_COLLECTION_EMPTY")), 1), e.allowQuickAdd ? (m(), D("div", pr, [y("button", {
+				e.selectionOnly && !e.resource ? (m(), D(v, { key: 2 }, [y("h3", null, h(e.t(e.nativePreview ? "COM_SMARTBROWSER_NO_IMAGE_SELECTED" : "COM_SMARTBROWSER_COLLECTION_EMPTY")), 1), e.allowQuickAdd ? (m(), D("div", mr, [y("button", {
 					type: "button",
 					class: "resource-preview-add",
 					disabled: e.addDisabled,
 					title: e.t("COM_SMARTBROWSER_COLLECTION_ADD"),
 					"aria-label": e.t("COM_SMARTBROWSER_COLLECTION_ADD"),
 					onClick: o[2] ||= (e) => t.$emit("selection-add")
-				}, [...o[9] ||= [y("span", { class: "fas fa-plus" }, null, -1)]], 8, mr)])) : A("", !0)], 64)) : A("", !0),
+				}, [...o[9] ||= [y("span", { class: "fas fa-plus" }, null, -1)]], 8, hr)])) : A("", !0)], 64)) : A("", !0),
 				e.resource ? (m(), D(v, { key: 3 }, [
-					e.resource.unavailable || e.resource.metadata?.state === -2 ? (m(), D("p", hr, h(e.t("COM_SMARTBROWSER_SELECTION_UNAVAILABLE")), 1)) : A("", !0),
+					e.resource.unavailable || e.resource.metadata?.state === -2 ? (m(), D("p", gr, h(e.t("COM_SMARTBROWSER_SELECTION_UNAVAILABLE")), 1)) : A("", !0),
 					!e.resource.unavailable && e.resource.metadata?.state !== -2 ? (m(), b(wn, {
 						key: 1,
 						ref_key: "previewElement",
@@ -2181,7 +2195,7 @@ var ur = {
 						}, [y("span", {
 							class: I(t.icon || "fas fa-bolt"),
 							"aria-hidden": "true"
-						}, null, 2)], 8, gr))), 128))]),
+						}, null, 2)], 8, _r))), 128))]),
 						_: 1
 					}, 8, [
 						"overlay-context",
@@ -2196,8 +2210,8 @@ var ur = {
 						"editable",
 						"t"
 					])) : A("", !0),
-					e.selectionOnly ? (m(), D("h3", _r, h(_.value), 1)) : (m(), D("h3", vr, h(_.value), 1)),
-					e.selectionActions?.length ? (m(), D("div", yr, [(m(!0), D(v, null, i(e.selectionActions, (n) => (m(), D("button", {
+					e.selectionOnly ? (m(), D("h3", vr, h(_.value), 1)) : (m(), D("h3", yr, h(_.value), 1)),
+					e.selectionActions?.length ? (m(), D("div", br, [(m(!0), D(v, null, i(e.selectionActions, (n) => (m(), D("button", {
 						key: n.id,
 						type: "button",
 						disabled: n.disabled,
@@ -2208,12 +2222,12 @@ var ur = {
 							"resource-preview-add": n.id === "collectionAdd"
 						}),
 						onClick: (e) => t.$emit("selection-action", n)
-					}, [x(Tn, { icon: n.icon }, null, 8, ["icon"])], 10, br))), 128)), r(t.$slots, "quick-actions")])) : A("", !0),
-					y("div", xr, [
-						e.selectionOnly ? (m(), D("dl", Sr, [y("div", null, [y("dt", null, [o[10] ||= y("span", {
+					}, [x(Tn, { icon: n.icon }, null, 8, ["icon"])], 10, xr))), 128)), r(t.$slots, "quick-actions")])) : A("", !0),
+					y("div", Sr, [
+						e.selectionOnly ? (m(), D("dl", Cr, [y("div", null, [y("dt", null, [o[10] ||= y("span", {
 							class: "fas fa-link",
 							"aria-hidden": "true"
-						}, null, -1), S(h(e.t("COM_SMARTBROWSER_URI")), 1)]), y("dd", Cr, [
+						}, null, -1), S(h(e.t("COM_SMARTBROWSER_URI")), 1)]), y("dd", wr, [
 							y("input", {
 								type: "text",
 								value: n.value,
@@ -2222,7 +2236,7 @@ var ur = {
 								class: "sb-reference-readonly",
 								readonly: "",
 								"aria-readonly": "true"
-							}, null, 8, wr),
+							}, null, 8, Tr),
 							y("button", {
 								type: "button",
 								class: I({ "is-copied": T.value }),
@@ -2232,10 +2246,10 @@ var ur = {
 							}, [y("span", {
 								class: I(T.value ? "fas fa-check" : "fas fa-copy"),
 								"aria-hidden": "true"
-							}, null, 2)], 10, Tr),
-							y("span", Er, h(T.value ? e.t("COM_SMARTBROWSER_COPIED") : ""), 1)
+							}, null, 2)], 10, Er),
+							y("span", Dr, h(T.value ? e.t("COM_SMARTBROWSER_COPIED") : ""), 1)
 						])])])) : A("", !0),
-						e.selectionOnly && e.usageMode === "readonly" && e.usageDefinitions?.length ? (m(), D("dl", Dr, [(m(!0), D(v, null, i(e.usageDefinitions, (t) => (m(), D("div", { key: t.key }, [y("dt", null, [t.key === "media.decorative" ? A("", !0) : (m(), D("span", {
+						e.selectionOnly && e.usageMode === "readonly" && e.usageDefinitions?.length ? (m(), D("dl", Or, [(m(!0), D(v, null, i(e.usageDefinitions, (t) => (m(), D("div", { key: t.key }, [y("dt", null, [t.key === "media.decorative" ? A("", !0) : (m(), D("span", {
 							key: 0,
 							class: I(f(C)(t)),
 							"aria-hidden": "true"
@@ -2263,26 +2277,26 @@ var ur = {
 							"resolve-reference"
 						])) : A("", !0)
 					]),
-					!e.selectionOnly && !d.value ? (m(), D(v, { key: 5 }, [e.fields?.length ? (m(), D("dl", Or, [(m(!0), D(v, null, i(W.value, (t) => l((m(), D("div", { key: `${t.source}-${t.label}` }, [
+					!e.selectionOnly && !d.value ? (m(), D(v, { key: 5 }, [e.fields?.length ? (m(), D("dl", kr, [(m(!0), D(v, null, i(W.value, (t) => l((m(), D("div", { key: `${t.source}-${t.label}` }, [
 						y("dt", null, [y("span", {
 							class: I(f(G)(t)),
 							"aria-hidden": "true"
 						}, null, 2), S(h(e.t(t.label)), 1)]),
-						t.format === "language" ? (m(), D("dd", kr, [e.resource.metadata?.languageImage ? (m(), D("img", {
+						t.format === "language" ? (m(), D("dd", Ar, [e.resource.metadata?.languageImage ? (m(), D("img", {
 							key: 0,
 							src: e.resource.metadata.languageImage,
 							alt: "",
 							"aria-hidden": "true"
-						}, null, 8, Ar)) : Y(t) === "*" ? (m(), D("span", jr)) : A("", !0), y("span", null, h(X(t)), 1)])) : (m(), D("dd", {
+						}, null, 8, jr)) : Y(t) === "*" ? (m(), D("span", Mr)) : A("", !0), y("span", null, h(X(t)), 1)])) : (m(), D("dd", {
 							key: 1,
 							class: I({
 								"resource-info-identifier": t.source === "metadata.alias" || t.source === "metadata.username",
 								"resource-info-lines": t.source === "metadata.tagPaths"
 							})
 						}, h(X(t)), 3)),
-						t.format === "date" && Z(Y(t)) ? (m(), D("small", Mr, h(Z(Y(t))), 1)) : A("", !0)
-					])), [[g, X(t) !== "" && X(t) !== null && X(t) !== void 0]])), 128))])) : (m(), D("dl", Nr, [
-						e.resource.parentId ? (m(), D("div", Pr, [y("dt", null, [o[11] ||= y("span", {
+						t.format === "date" && Z(Y(t)) ? (m(), D("small", Nr, h(Z(Y(t))), 1)) : A("", !0)
+					])), [[g, X(t) !== "" && X(t) !== null && X(t) !== void 0]])), 128))])) : (m(), D("dl", Pr, [
+						e.resource.parentId ? (m(), D("div", Fr, [y("dt", null, [o[11] ||= y("span", {
 							class: "fas fa-folder",
 							"aria-hidden": "true"
 						}, null, -1), S(h(e.t("COM_SMARTBROWSER_FOLDER")), 1)]), y("dd", null, h(e.resource.parentId), 1)])) : A("", !0),
@@ -2290,35 +2304,35 @@ var ur = {
 							class: "fas fa-file-alt",
 							"aria-hidden": "true"
 						}, null, -1), S(h(e.t("COM_SMARTBROWSER_TYPE")), 1)]), y("dd", null, h(K.value), 1)]),
-						e.resource.metadata.created ? (m(), D("div", Fr, [
+						e.resource.metadata.created ? (m(), D("div", Ir, [
 							y("dt", null, [o[13] ||= y("span", {
 								class: "fas fa-calendar",
 								"aria-hidden": "true"
 							}, null, -1), S(h(e.t("COM_SMARTBROWSER_DATE_CREATED")), 1)]),
 							y("dd", null, h(q(e.resource.metadata.created)), 1),
-							Z(e.resource.metadata.created) ? (m(), D("small", Ir, h(Z(e.resource.metadata.created)), 1)) : A("", !0)
+							Z(e.resource.metadata.created) ? (m(), D("small", Lr, h(Z(e.resource.metadata.created)), 1)) : A("", !0)
 						])) : A("", !0),
-						e.resource.metadata.modified ? (m(), D("div", Lr, [
+						e.resource.metadata.modified ? (m(), D("div", Rr, [
 							y("dt", null, [o[14] ||= y("span", {
 								class: "fas fa-calendar",
 								"aria-hidden": "true"
 							}, null, -1), S(h(e.t("COM_SMARTBROWSER_DATE_MODIFIED")), 1)]),
 							y("dd", null, h(q(e.resource.metadata.modified)), 1),
-							Z(e.resource.metadata.modified) ? (m(), D("small", Rr, h(Z(e.resource.metadata.modified)), 1)) : A("", !0)
+							Z(e.resource.metadata.modified) ? (m(), D("small", zr, h(Z(e.resource.metadata.modified)), 1)) : A("", !0)
 						])) : A("", !0),
-						e.resource.metadata.width && e.resource.metadata.height ? (m(), D("div", zr, [y("dt", null, [o[15] ||= y("span", {
+						e.resource.metadata.width && e.resource.metadata.height ? (m(), D("div", Br, [y("dt", null, [o[15] ||= y("span", {
 							class: "fas fa-expand",
 							"aria-hidden": "true"
 						}, null, -1), S(h(e.t("COM_SMARTBROWSER_DIMENSIONS")), 1)]), y("dd", null, h(e.resource.metadata.width) + "px × " + h(e.resource.metadata.height) + "px", 1)])) : A("", !0),
-						e.resource.metadata.size ? (m(), D("div", Br, [y("dt", null, [o[16] ||= y("span", {
+						e.resource.metadata.size ? (m(), D("div", Vr, [y("dt", null, [o[16] ||= y("span", {
 							class: "fas fa-database",
 							"aria-hidden": "true"
 						}, null, -1), S(h(e.t("COM_SMARTBROWSER_SIZE")), 1)]), y("dd", null, h(J(e.resource.metadata.size)), 1)])) : A("", !0),
-						e.resource.metadata.mimeType ? (m(), D("div", Vr, [y("dt", null, [o[17] ||= y("span", {
+						e.resource.metadata.mimeType ? (m(), D("div", Hr, [y("dt", null, [o[17] ||= y("span", {
 							class: "fas fa-file-alt",
 							"aria-hidden": "true"
 						}, null, -1), S(h(e.t("COM_SMARTBROWSER_MIME_TYPE")), 1)]), y("dd", null, h(e.resource.metadata.mimeType), 1)])) : A("", !0),
-						e.resource.metadata.extension ? (m(), D("div", Hr, [y("dt", null, [o[18] ||= y("span", {
+						e.resource.metadata.extension ? (m(), D("div", Ur, [y("dt", null, [o[18] ||= y("span", {
 							class: "fas fa-file-alt",
 							"aria-hidden": "true"
 						}, null, -1), S(h(e.t("COM_SMARTBROWSER_EXTENSION")), 1)]), y("dd", null, h(e.resource.metadata.extension), 1)])) : A("", !0),
@@ -2327,14 +2341,14 @@ var ur = {
 							"aria-hidden": "true"
 						}, null, -1), S(h(e.t("JGLOBAL_FIELD_ID_LABEL")), 1)]), y("dd", null, h(e.resource.metadata.id ?? e.resource.id), 1)])
 					]))], 64)) : A("", !0)
-				], 64)) : (m(), D("div", Ur, [
+				], 64)) : (m(), D("div", Wr, [
 					e.allowAdd ? (m(), D("button", {
 						key: 0,
 						type: "button",
 						class: "btn btn-outline-secondary",
 						disabled: e.addDisabled,
 						onClick: o[8] ||= (e) => t.$emit("selection-add")
-					}, [o[20] ||= y("span", { class: "fas fa-plus" }, null, -1), S(" " + h(e.t("COM_SMARTBROWSER_SELECT_RESOURCE")), 1)], 8, Wr)) : A("", !0),
+					}, [o[20] ||= y("span", { class: "fas fa-plus" }, null, -1), S(" " + h(e.t("COM_SMARTBROWSER_SELECT_RESOURCE")), 1)], 8, Gr)) : A("", !0),
 					y("p", null, h(e.t(e.selectionOnly ? "COM_SMARTBROWSER_SELECTION_START" : "COM_SMARTBROWSER_SELECTION_INFO_EMPTY")), 1),
 					r(t.$slots, "empty-actions")
 				]))
@@ -2346,15 +2360,15 @@ var ur = {
 			"tab"
 		])], 2));
 	}
-}, Kr = { class: "resource-ordering-moves" }, qr = [
+}, qr = { class: "resource-ordering-moves" }, Jr = [
 	"disabled",
 	"title",
 	"aria-label"
-], Jr = [
+], Yr = [
 	"disabled",
 	"title",
 	"aria-label"
-], Yr = {
+], Xr = {
 	__name: "ResourceOrderingControls",
 	props: {
 		enabled: Boolean,
@@ -2362,7 +2376,7 @@ var ur = {
 	},
 	emits: ["reorder"],
 	setup(e) {
-		return (t, n) => (m(), D("span", Kr, [y("button", {
+		return (t, n) => (m(), D("span", qr, [y("button", {
 			type: "button",
 			disabled: !e.enabled,
 			title: e.t("COM_SMARTBROWSER_MOVE_UP"),
@@ -2371,7 +2385,7 @@ var ur = {
 		}, [...n[2] ||= [y("span", {
 			class: "fas fa-arrow-up",
 			"aria-hidden": "true"
-		}, null, -1)]], 8, qr), y("button", {
+		}, null, -1)]], 8, Jr), y("button", {
 			type: "button",
 			disabled: !e.enabled,
 			title: e.t("COM_SMARTBROWSER_MOVE_DOWN"),
@@ -2380,14 +2394,14 @@ var ur = {
 		}, [...n[3] ||= [y("span", {
 			class: "fas fa-arrow-down",
 			"aria-hidden": "true"
-		}, null, -1)]], 8, Jr)]));
+		}, null, -1)]], 8, Yr)]));
 	}
-}, Xr = ["popover"], Zr = [
+}, Zr = ["popover"], Qr = [
 	"title",
 	"aria-label",
 	"aria-expanded",
 	"popovertarget"
-], Qr = 0, $r = {
+], $r = 0, ei = {
 	__name: "ResourceToolbarPopover",
 	props: {
 		label: String,
@@ -2404,7 +2418,7 @@ var ur = {
 		}
 	},
 	setup(e, { expose: i }) {
-		let a = e, s = `sb-toolbar-popup-${++Qr}`, c = o(null), u = o(null), d = o(null), f = o(!1), h = o(!1), _, v, b = () => S();
+		let a = e, s = `sb-toolbar-popup-${++$r}`, c = o(null), u = o(null), d = o(null), f = o(!1), h = o(!1), _, v, b = () => S();
 		function x() {
 			if (!f.value || h.value) return;
 			let e = d.value.getBoundingClientRect();
@@ -2459,7 +2473,7 @@ var ur = {
 			class: I(["resource-toolbar-popup-panel", e.panelClass]),
 			style: t({ "--sb-toolbar-popup-width": `${e.width}px` }),
 			onToggle: w
-		}, [r(n.$slots, "default")], 46, Xr), [[g, f.value || !h.value]]), y("button", {
+		}, [r(n.$slots, "default")], 46, Zr), [[g, f.value || !h.value]]), y("button", {
 			ref_key: "button",
 			ref: d,
 			type: "button",
@@ -2473,13 +2487,13 @@ var ur = {
 		}, [y("span", {
 			class: I(e.icon),
 			"aria-hidden": "true"
-		}, null, 2)], 10, Zr)], 34));
+		}, null, 2)], 10, Qr)], 34));
 	}
-}, ei = { class: "resource-column-menu-title" }, ti = [
+}, ti = { class: "resource-column-menu-title" }, ni = [
 	"checked",
 	"disabled",
 	"onChange"
-], ni = {
+], ri = {
 	__name: "ResourceColumnPicker",
 	props: {
 		columns: Array,
@@ -2489,14 +2503,14 @@ var ur = {
 	},
 	emits: ["toggle-column"],
 	setup(e) {
-		return (t, n) => (m(), b($r, {
+		return (t, n) => (m(), b(ei, {
 			class: "resource-column-picker",
 			label: e.t("COM_SMARTBROWSER_COLUMNS"),
 			icon: "fas fa-columns",
 			"panel-class": "resource-column-menu",
 			width: 220
 		}, {
-			default: c(() => [y("div", ei, h(e.t("COM_SMARTBROWSER_COLUMNS")), 1), (m(!0), D(v, null, i(e.columns, (n) => (m(), D("label", {
+			default: c(() => [y("div", ti, h(e.t("COM_SMARTBROWSER_COLUMNS")), 1), (m(!0), D(v, null, i(e.columns, (n) => (m(), D("label", {
 				key: n.id,
 				class: "resource-column-choice"
 			}, [y("input", {
@@ -2504,15 +2518,15 @@ var ur = {
 				checked: n.defaultVisible === !1 ? e.shownColumns?.includes(n.id) : !e.hiddenColumns?.includes(n.id),
 				disabled: n.id === "title" || n.id === "name",
 				onChange: (e) => t.$emit("toggle-column", n.id)
-			}, null, 40, ti), y("span", null, h(e.t(n.label || (n.dateGroup ? "COM_SMARTBROWSER_DATE" : n.fields?.[0]?.label))), 1)]))), 128))]),
+			}, null, 40, ni), y("span", null, h(e.t(n.label || (n.dateGroup ? "COM_SMARTBROWSER_DATE" : n.fields?.[0]?.label))), 1)]))), 128))]),
 			_: 1
 		}, 8, ["label"]));
 	}
-}, ri = { class: "resource-sort-controls" }, ii = ["value", "aria-label"], ai = ["value"], oi = ["value"], si = [
+}, ii = { class: "resource-sort-controls" }, ai = ["value", "aria-label"], oi = ["value"], si = ["value"], ci = [
 	"disabled",
 	"title",
 	"aria-label"
-], ci = {
+], li = {
 	__name: "ResourceSortControls",
 	props: {
 		fields: Array,
@@ -2534,14 +2548,14 @@ var ur = {
 	},
 	emits: ["sort-by", "sort-direction-value"],
 	setup(e) {
-		return (t, n) => (m(), b($r, {
+		return (t, n) => (m(), b(ei, {
 			alignment: e.alignment,
 			label: e.t("COM_SMARTBROWSER_SORT_BY"),
 			icon: "fas fa-signal",
 			"panel-class": "resource-sort-menu",
 			width: 260
 		}, {
-			default: c(() => [y("div", ri, [y("select", {
+			default: c(() => [y("div", ii, [y("select", {
 				value: e.sortBy,
 				class: "form-select",
 				"aria-label": e.t("COM_SMARTBROWSER_SORT_BY"),
@@ -2549,10 +2563,10 @@ var ur = {
 			}, [e.defaultValue === null ? A("", !0) : (m(), D("option", {
 				key: 0,
 				value: e.defaultValue
-			}, h(e.t(e.defaultLabel)), 9, ai)), (m(!0), D(v, null, i(e.fields, (t) => (m(), D("option", {
+			}, h(e.t(e.defaultLabel)), 9, oi)), (m(!0), D(v, null, i(e.fields, (t) => (m(), D("option", {
 				key: t.id,
 				value: t.id
-			}, h(e.t(t.label)), 9, oi))), 128))], 40, ii), y("button", {
+			}, h(e.t(t.label)), 9, si))), 128))], 40, ai), y("button", {
 				type: "button",
 				class: "resource-icon-button",
 				disabled: !e.sortBy,
@@ -2562,11 +2576,11 @@ var ur = {
 			}, [y("span", {
 				class: I(e.sortDirection === "desc" ? "fas fa-sort-amount-down-alt" : "fas fa-sort-amount-up"),
 				"aria-hidden": "true"
-			}, null, 2)], 8, si)])]),
+			}, null, 2)], 8, ci)])]),
 			_: 1
 		}, 8, ["alignment", "label"]));
 	}
-}, li = "contextual", ui = (e, t) => ({
+}, ui = "contextual", di = (e, t) => ({
 	...e,
 	focusable: e.focusable ?? t.focusable,
 	selectable: e.selectable ?? t.selectable,
@@ -2574,7 +2588,7 @@ var ur = {
 	actionable: e.actionable ?? t.actionable,
 	navigable: e.navigable ?? t.navigable,
 	activatable: e.activatable ?? t.activatable
-}), di = (e) => ui({
+}), fi = (e) => di({
 	...e,
 	role: e.role || "primary"
 }, {
@@ -2584,9 +2598,9 @@ var ur = {
 	actionable: !0,
 	navigable: !1,
 	activatable: !0
-}), fi = (e) => ({
+}), pi = (e) => ({
 	...e,
-	role: li,
+	role: ui,
 	focusable: e.focusable ?? !0,
 	selectable: !1,
 	bulkSelectable: !1,
@@ -2595,26 +2609,26 @@ var ur = {
 	activatable: !1,
 	interactiveOverlays: !1,
 	capabilities: {}
-}), pi = (e) => e?.role === li, mi = (e) => e?.focusable === !0, hi = (e, t = "both") => e?.selectable === !0 && (t === "both" || e.kind === t), gi = (e, t = "both") => hi(e, t) && e?.bulkSelectable === !0, _i = (e) => e?.actionable === !0, vi = () => ({
+}), mi = (e) => e?.role === ui, hi = (e) => e?.focusable === !0, gi = (e, t = "both") => e?.selectable === !0 && (t === "both" || e.kind === t), _i = (e, t = "both") => gi(e, t) && e?.bulkSelectable === !0, vi = (e) => e?.actionable === !0, yi = () => ({
 	id: "browseOpen",
 	label: "COM_SMARTBROWSER_OPEN",
 	icon: "fas fa-folder-open",
 	local: !0
-}), yi = () => ({
+}), bi = () => ({
 	id: "pickerSelect",
 	label: "COM_SMARTBROWSER_SELECT",
 	icon: "fas fa-check",
 	local: !0
-}), bi = (e, t, n, r, i) => e?.kind !== "node" || !e.navigable || e.hasChildren !== !1 || !e.activatable ? null : t === "select" ? n.some((e) => e.defaultOnLeaf === !0) && hi(e, i) ? yi() : null : t === "manage" && _i(e) ? n.find((t) => t.defaultOnLeaf === !0 && r(t, [e])) : null, xi = (e, t, n, r) => ["manage", "select"].includes(t) && _i(e) && n.find((t) => t.id === "preview" && r(t, [e])) || null;
-function Si(e, t, n, r, i = "both") {
-	return bi(e, t, n, r, i) ? vi() : e?.kind === "node" ? t === "select" ? hi(e, i) ? yi() : null : t === "manage" && _i(e) && n.find((t) => t.id === "edit" && r(t, [e])) || null : (["manage", "select"].includes(t) && _i(e) ? n.find((t) => t.modifiedDefault === !0 && r(t, [e])) : null) || xi(e, t, n, r);
-}
+}), xi = (e, t, n, r, i) => e?.kind !== "node" || !e.navigable || e.hasChildren !== !1 || !e.activatable ? null : t === "select" ? n.some((e) => e.defaultOnLeaf === !0) && gi(e, i) ? bi() : null : t === "manage" && vi(e) ? n.find((t) => t.defaultOnLeaf === !0 && r(t, [e])) : null, Si = (e, t, n, r) => ["manage", "select"].includes(t) && vi(e) && n.find((t) => t.id === "preview" && r(t, [e])) || null;
 function Ci(e, t, n, r, i = "both") {
-	return bi(e, t, n, r, i) || (e?.navigable ? vi() : e?.activatable ? t === "select" ? hi(e, i) ? yi() : null : _i(e) && n.find((n) => n.id === (t === "manage" ? "edit" : "preview") && r(n, [e])) || null : null);
+	return xi(e, t, n, r, i) ? yi() : e?.kind === "node" ? t === "select" ? gi(e, i) ? bi() : null : t === "manage" && vi(e) && n.find((t) => t.id === "edit" && r(t, [e])) || null : (["manage", "select"].includes(t) && vi(e) ? n.find((t) => t.modifiedDefault === !0 && r(t, [e])) : null) || Si(e, t, n, r);
+}
+function wi(e, t, n, r, i = "both") {
+	return xi(e, t, n, r, i) || (e?.navigable ? yi() : e?.activatable ? t === "select" ? gi(e, i) ? bi() : null : vi(e) && n.find((n) => n.id === (t === "manage" ? "edit" : "preview") && r(n, [e])) || null : null);
 }
 //#endregion
 //#region resources/js/core/previewExtensionContext.js
-function wi(e) {
+function Ti(e) {
 	let t = () => {
 		if (e.isReadOnly || e.isCurrent?.() === !1) throw Error("This preview is read-only or no longer active.");
 	}, n = () => {
@@ -2665,8 +2679,8 @@ function wi(e) {
 }
 //#endregion
 //#region resources/js/core/overlayTooltip.js
-function Ti(e, t, n) {
-	let r = [e.label, ...e.tooltipLines || []];
+function Ei(e, t, n) {
+	let r = [t && e.actionLabel || e.label, ...e.tooltipLines || []];
 	if (t) {
 		let e = {
 			publish: "JLIB_HTML_PUBLISH_ITEM",
@@ -2682,7 +2696,7 @@ function Ti(e, t, n) {
 }
 //#endregion
 //#region resources/js/core/itemMenuActions.js
-var Ei = (e, t, n, r = null, i = null) => {
+var Di = (e, t, n, r = null, i = null) => {
 	if (!t?.actionable) return r ? [{
 		...r,
 		isDefault: !0
@@ -2699,17 +2713,21 @@ var Ei = (e, t, n, r = null, i = null) => {
 		let i = e.filter((e) => e.requiresSelection && e.exclusiveGroup === r.exclusiveGroup && (e.id !== "trash" || t.status !== -2)), c = i.find((e) => n(e, a)), l = t.overlays?.find((e) => i.some((t) => t.id === e.action))?.action;
 		o.push(c || i.find((e) => e.id === l) || i[0]);
 	}
-	return i && !o.some((e) => e.id === i.id) && i.id !== r?.id && o.push(i), (r ? [{
-		...r,
-		isDefault: !0
-	}, ...o.filter((e) => e.id !== r.id)] : o).map((e) => !e.isDefault && e.id === i?.id ? {
+	return i && !o.some((e) => e.id === i.id) && i.id !== r?.id && o.push(i), [
+		...r ? [{
+			...r,
+			isDefault: !0
+		}] : [],
+		...i && i.id !== r?.id ? [i] : [],
+		...o.filter((e) => e.id !== r?.id && e.id !== i?.id)
+	].map((e) => !e.isDefault && e.id === i?.id ? {
 		...e,
 		isModified: !0
 	} : e);
 };
 //#endregion
 //#region resources/js/core/resourceClickGuard.js
-function Di() {
+function Oi() {
 	let e;
 	return {
 		click(t, n) {
@@ -2722,7 +2740,7 @@ function Di() {
 }
 //#endregion
 //#region resources/js/components/ResourceGrid.vue
-var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
+var ki = ["title"], Ai = ["checked", "aria-label"], ji = [
 	"data-sb-resource-key",
 	"role",
 	"tabindex",
@@ -2730,22 +2748,22 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 	"onClick",
 	"onDblclick",
 	"onKeydown"
-], ji = [
+], Mi = [
 	"checked",
 	"aria-label",
 	"onChange"
-], Mi = [
+], Ni = [
 	"aria-expanded",
 	"title",
 	"onClick"
-], Ni = [
+], Pi = [
 	"title",
 	"disabled",
 	"onClick"
-], Pi = { class: "resource-item-visual" }, Fi = {
+], Fi = { class: "resource-item-visual" }, Ii = {
 	key: 0,
 	class: "resource-item-overlays"
-}, Ii = ["title", "onClick"], Li = ["src"], Ri = ["title"], zi = ["src"], Bi = ["title"], Vi = ["title"], Hi = { class: "resource-item-metadata-text" }, Ui = {
+}, Li = ["title", "onClick"], Ri = ["src"], zi = ["title"], Bi = ["src"], Vi = ["title"], Hi = ["title"], Ui = { class: "resource-item-metadata-text" }, Wi = {
 	__name: "ResourceGrid",
 	props: {
 		defaultAction: Function,
@@ -2774,7 +2792,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 		"action"
 	],
 	setup(e, { emit: a }) {
-		let s = e, c = Di(), l = a, u = (e, t) => {
+		let s = e, c = Oi(), l = a, u = (e, t) => {
 			if (c.accepts(z(e), t)) {
 				if ((t?.ctrlKey || t?.metaKey) && (s.modifiedAction || s.previewAction)) {
 					let t = s.modifiedAction ? s.modifiedAction(e) : s.previewAction(e);
@@ -2797,7 +2815,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 			if (g.value = !1, _.value = r ? Math.max(0, Math.min(360, r.clientWidth - 8, window.innerWidth - 20)) : 0, d.value = e, await F(), d.value !== e || !r) return;
 			let i = n.querySelector(".resource-item-menu");
 			g.value = i?.getBoundingClientRect().left < r.getBoundingClientRect().left + 4;
-		}, C = (e) => Ei(s.actions, e, s.actionAvailable, s.defaultAction?.(e), (s.modifiedAction || s.previewAction)?.(e)), w = (e, t) => _i(t) && t.interactiveOverlays !== !1 ? s.actions.find((n) => n.id === e.action && s.actionAvailable(n, [t])) : void 0, T = () => {
+		}, C = (e) => Di(s.actions, e, s.actionAvailable, s.defaultAction?.(e), (s.modifiedAction || s.previewAction)?.(e)), w = (e, t) => vi(t) && t.interactiveOverlays !== !1 ? s.actions.find((n) => n.id === e.action && s.actionAvailable(n, [t])) : void 0, T = () => {
 			d.value = null;
 		}, E = (e, t) => String(t || "").split(".").reduce((e, t) => e?.[t], e), O = (e) => {
 			if (!e) return "";
@@ -2829,7 +2847,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 				checked: e.allSelected,
 				"aria-label": e.t("COM_SMARTBROWSER_SELECT_ALL"),
 				onChange: a[0] ||= (e) => n.$emit("select-all")
-			}, null, 40, ki)], 8, Oi)], 2)) : A("", !0),
+			}, null, 40, Ai)], 8, ki)], 2)) : A("", !0),
 			(m(!0), D(v, null, i(e.resources, (r) => (m(), D("div", {
 				key: f(z)(r),
 				"data-sb-resource-key": f(z)(r),
@@ -2837,11 +2855,11 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 					selected: e.selectedIds.includes(f(z)(r)),
 					focused: e.focusedId === f(z)(r),
 					active: d.value === f(z)(r),
-					contextual: f(pi)(r)
+					contextual: f(mi)(r)
 				}]),
-				role: f(mi)(r) ? "button" : void 0,
-				tabindex: f(mi)(r) ? 0 : void 0,
-				"aria-pressed": f(hi)(r) ? e.selectedIds.includes(f(z)(r)) : void 0,
+				role: f(hi)(r) ? "button" : void 0,
+				tabindex: f(hi)(r) ? 0 : void 0,
+				"aria-pressed": f(gi)(r) ? e.selectedIds.includes(f(z)(r)) : void 0,
 				onClick: M((e) => {
 					f(c).click(f(z)(r), e), d.value = null, n.$emit("select", r, e.ctrlKey || e.metaKey);
 				}, ["stop"]),
@@ -2849,7 +2867,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 				onKeydown: k(M((e) => u(r), ["prevent"]), ["enter"]),
 				onMouseleave: a[3] ||= (e) => d.value = null
 			}, [
-				e.selectionControls && f(hi)(r) ? (m(), D("label", {
+				e.selectionControls && f(gi)(r) ? (m(), D("label", {
 					key: 0,
 					class: I(["resource-item-select", { checked: e.selectedIds.includes(f(z)(r)) }]),
 					onClick: a[1] ||= M(() => {}, ["stop"])
@@ -2858,7 +2876,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 					checked: e.selectedIds.includes(f(z)(r)),
 					"aria-label": r.title,
 					onChange: (e) => n.$emit("select", r, !0)
-				}, null, 40, ji)], 2)) : A("", !0),
+				}, null, 40, Mi)], 2)) : A("", !0),
 				C(r).length ? (m(), D("button", {
 					key: 1,
 					type: "button",
@@ -2871,7 +2889,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 				}, [...a[4] ||= [y("span", {
 					class: "fas fa-ellipsis-h",
 					"aria-hidden": "true"
-				}, null, -1)]], 8, Mi)) : A("", !0),
+				}, null, -1)]], 8, Ni)) : A("", !0),
 				d.value === f(z)(r) ? (m(), D("div", {
 					key: 2,
 					class: I(["resource-item-menu", { "align-start": g.value }]),
@@ -2889,12 +2907,12 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 					onClick: (e) => {
 						d.value = null, n.$emit("action", t, r);
 					}
-				}, [x(Tn, { icon: t.icon }, null, 8, ["icon"]), S(" " + h(e.t(t.label)), 1)], 10, Ni))), 128))], 6)) : A("", !0),
-				y("span", Pi, [x(re, { resource: r }, null, 8, ["resource"]), r.overlays?.length ? (m(), D("span", Fi, [(m(!0), D(v, null, i(r.overlays, (t) => (m(), D(v, { key: t.id }, [w(t, r) ? (m(), D("button", {
+				}, [x(Tn, { icon: t.icon }, null, 8, ["icon"]), S(" " + h(e.t(t.label)), 1)], 10, Pi))), 128))], 6)) : A("", !0),
+				y("span", Fi, [x(re, { resource: r }, null, 8, ["resource"]), r.overlays?.length ? (m(), D("span", Ii, [(m(!0), D(v, null, i(r.overlays, (t) => (m(), D(v, { key: t.id }, [w(t, r) ? (m(), D("button", {
 					key: 0,
 					type: "button",
 					class: I(["resource-overlay", [`overlay-${t.id}`, `tone-${t.tone || "neutral"}`]]),
-					title: f(Ti)(t, w(t, r), e.t),
+					title: f(Ei)(t, w(t, r), e.t),
 					onClick: M((e) => {
 						n.$emit("focus", r), n.$emit("action", w(t, r), r);
 					}, ["stop"])
@@ -2903,28 +2921,28 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 					src: t.image,
 					alt: "",
 					"aria-hidden": "true"
-				}, null, 8, Li)) : (m(), D("span", {
+				}, null, 8, Ri)) : (m(), D("span", {
 					key: 1,
 					class: I(t.icon),
 					"aria-hidden": "true"
-				}, null, 2))], 10, Ii)) : (m(), D("span", {
+				}, null, 2))], 10, Li)) : (m(), D("span", {
 					key: 1,
 					class: I(["resource-overlay", [`overlay-${t.id}`, `tone-${t.tone || "neutral"}`]]),
-					title: f(Ti)(t, w(t, r), e.t)
+					title: f(Ei)(t, w(t, r), e.t)
 				}, [t.image ? (m(), D("img", {
 					key: 0,
 					src: t.image,
 					alt: "",
 					"aria-hidden": "true"
-				}, null, 8, zi)) : (m(), D("span", {
+				}, null, 8, Bi)) : (m(), D("span", {
 					key: 1,
 					class: I(t.icon),
 					"aria-hidden": "true"
-				}, null, 2))], 10, Ri))], 64))), 128))])) : A("", !0)]),
+				}, null, 2))], 10, zi))], 64))), 128))])) : A("", !0)]),
 				y("span", {
 					class: "resource-item-title",
 					title: `${e.t("COM_SMARTBROWSER_NAME")}: ${r.title}`
-				}, h(r.title), 9, Bi),
+				}, h(r.title), 9, Vi),
 				(m(!0), D(v, null, i(j(r), (t) => (m(), D("span", {
 					key: t.label,
 					class: I(["resource-item-metadata", { "resource-item-identifier": t.identifier }]),
@@ -2932,61 +2950,61 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 				}, [y("span", {
 					class: I(t.icon),
 					"aria-hidden": "true"
-				}, null, 2), y("span", Hi, h(t.value), 1)], 10, Vi))), 128))
-			], 42, Ai))), 128)),
+				}, null, 2), y("span", Ui, h(t.value), 1)], 10, Hi))), 128))
+			], 42, ji))), 128)),
 			r(n.$slots, "end")
 		], 2));
 	}
-}, Wi = { class: "table-responsive resource-details-view" }, Gi = { class: "table table-hover" }, Ki = {
+}, Gi = { class: "table-responsive resource-details-view" }, Ki = { class: "table table-hover" }, qi = {
 	class: "resource-type-column resource-details-select-column",
 	scope: "col"
-}, qi = { class: "resource-details-select-controls" }, Ji = ["title"], Yi = [
+}, Ji = { class: "resource-details-select-controls" }, Yi = ["title"], Xi = [
 	"checked",
 	"title",
 	"aria-label"
-], Xi = ["title", "aria-label"], Zi = [
+], Zi = ["title", "aria-label"], Qi = [
 	"title",
 	"aria-label",
 	"onClick"
-], Qi = ["title"], $i = [
+], $i = ["title"], ea = [
 	"data-sb-resource-key",
 	"tabindex",
 	"aria-current",
 	"onClick",
 	"onDblclick",
 	"onKeydown"
-], ea = { class: "resource-type-column" }, ta = [
+], ta = { class: "resource-type-column" }, na = [
 	"checked",
 	"aria-label",
 	"onChange"
-], na = ["title"], ra = { class: "resource-cell-ellipsis" }, ia = ["title"], aa = ["title", "onClick"], oa = { class: "visually-hidden" }, sa = ["title"], ca = { class: "visually-hidden" }, la = {
+], ra = ["title"], ia = { class: "resource-cell-ellipsis" }, aa = ["title"], oa = ["title", "onClick"], sa = { class: "visually-hidden" }, ca = ["title"], la = { class: "visually-hidden" }, ua = {
 	key: 1,
 	class: "resource-language"
-}, ua = ["src"], da = {
+}, da = ["src"], fa = {
 	key: 1,
 	class: "resource-language-all fas fa-asterisk",
 	"aria-hidden": "true"
-}, fa = { class: "resource-language-name" }, pa = {
+}, pa = { class: "resource-language-name" }, ma = {
 	key: 2,
 	class: "resource-location-path"
-}, ma = {
+}, ha = {
 	key: 0,
 	class: "resource-location-parents"
-}, ha = { class: "resource-location-current" }, ga = {
+}, ga = { class: "resource-location-current" }, _a = {
 	key: 3,
 	class: "resource-cell-ellipsis"
-}, _a = {
+}, va = {
 	key: 4,
 	class: "resource-row-overlays"
-}, va = ["title", "onClick"], ya = ["src"], ba = ["title"], xa = ["src"], Sa = { class: "resource-row-actions" }, Ca = [
+}, ya = ["title", "onClick"], ba = ["src"], xa = ["title"], Sa = ["src"], Ca = { class: "resource-row-actions" }, wa = [
 	"aria-expanded",
 	"title",
 	"onClick"
-], wa = [
+], Ta = [
 	"title",
 	"disabled",
 	"onClick"
-], Ta = {
+], Ea = {
 	__name: "ResourceDetails",
 	props: {
 		defaultAction: Function,
@@ -3020,7 +3038,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 		"action"
 	],
 	setup(e, { emit: a }) {
-		let s = Di(), c = e, l = a, u = (e, t) => {
+		let s = Oi(), c = e, l = a, u = (e, t) => {
 			if (s.accepts(z(e), t)) {
 				if ((t?.ctrlKey || t?.metaKey) && (c.modifiedAction || c.previewAction)) {
 					let t = c.modifiedAction ? c.modifiedAction(e) : c.previewAction(e);
@@ -3100,11 +3118,11 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 			class: `status-${e.statusPresentation?.tone || "neutral"}`
 		}), U = (e) => e.overlays?.find((e) => e.id === "status") || {}, ie = o(null), W = (e) => {
 			ie.value = ie.value === e ? null : e;
-		}, G = (e) => Ei(c.actions, e, c.actionAvailable, c.defaultAction?.(e), (c.modifiedAction || c.previewAction)?.(e)), K = (e, t) => _i(t) && t.interactiveOverlays !== !1 ? c.actions.find((n) => n.id === e.action && c.actionAvailable(n, [t])) : void 0, q = () => {
+		}, G = (e) => Di(c.actions, e, c.actionAvailable, c.defaultAction?.(e), (c.modifiedAction || c.previewAction)?.(e)), K = (e, t) => vi(t) && t.interactiveOverlays !== !1 ? c.actions.find((n) => n.id === e.action && c.actionAvailable(n, [t])) : void 0, q = () => {
 			ie.value = null;
 		};
-		return n(() => document.addEventListener("click", q)), p(() => document.removeEventListener("click", q)), (n, a) => (m(), D("div", Wi, [y("table", Gi, [y("thead", null, [y("tr", null, [
-			y("th", Ki, [y("span", qi, [e.selectionControls ? (m(), D("label", {
+		return n(() => document.addEventListener("click", q)), p(() => document.removeEventListener("click", q)), (n, a) => (m(), D("div", Gi, [y("table", Ki, [y("thead", null, [y("tr", null, [
+			y("th", qi, [y("span", Ji, [e.selectionControls ? (m(), D("label", {
 				key: 0,
 				class: "resource-details-select-all",
 				title: e.t("COM_SMARTBROWSER_SELECT_ALL")
@@ -3114,7 +3132,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 				title: e.t("COM_SMARTBROWSER_SELECT_ALL"),
 				"aria-label": e.t("COM_SMARTBROWSER_SELECT_ALL"),
 				onChange: a[0] ||= (e) => n.$emit("select-all")
-			}, null, 40, Yi)], 8, Ji)) : A("", !0), e.orderingField ? (m(), D("button", {
+			}, null, 40, Xi)], 8, Yi)) : A("", !0), e.orderingField ? (m(), D("button", {
 				key: 1,
 				type: "button",
 				class: "resource-ordering-sort",
@@ -3124,7 +3142,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 			}, [y("span", {
 				class: I(P(e.orderingField)),
 				"aria-hidden": "true"
-			}, null, 2)], 8, Xi)) : A("", !0)])]),
+			}, null, 2)], 8, Zi)) : A("", !0)])]),
 			(m(!0), D(v, null, i(b.value, (r) => (m(), D("th", {
 				key: r.id,
 				class: I(`resource-column-${r.id}`),
@@ -3148,7 +3166,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 					class: I(P(O(r))),
 					"aria-hidden": "true"
 				}, null, 2)
-			], 8, Zi)) : (m(), D("span", {
+			], 8, Qi)) : (m(), D("span", {
 				key: 1,
 				class: "resource-column-label",
 				title: j(r)
@@ -3156,7 +3174,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 				key: 0,
 				class: I(E(r)),
 				"aria-hidden": "true"
-			}, null, 2)) : A("", !0), y("span", { class: I(["resource-header-text", { "resource-header-primary": ["title", "name"].includes(r.id) }]) }, h(r.shortLabel ? e.t(r.shortLabel) : j(r)), 3)], 8, Qi))], 6))), 128)),
+			}, null, 2)) : A("", !0), y("span", { class: I(["resource-header-text", { "resource-header-primary": ["title", "name"].includes(r.id) }]) }, h(r.shortLabel ? e.t(r.shortLabel) : j(r)), 3)], 8, $i))], 6))), 128)),
 			a[4] ||= y("th", {
 				class: "resource-row-actions",
 				scope: "col"
@@ -3167,10 +3185,10 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 			class: I({
 				selected: e.selectedIds.includes(f(z)(r)),
 				focused: e.focusedId === f(z)(r),
-				focusable: f(mi)(r),
-				contextual: f(pi)(r)
+				focusable: f(hi)(r),
+				contextual: f(mi)(r)
 			}),
-			tabindex: f(mi)(r) ? 0 : void 0,
+			tabindex: f(hi)(r) ? 0 : void 0,
 			"aria-current": e.focusedId === f(z)(r) ? "true" : void 0,
 			onClick: M((e) => {
 				f(s).click(f(z)(r), e), ie.value = null, n.$emit("select", r, e.ctrlKey || e.metaKey);
@@ -3178,11 +3196,11 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 			onDblclick: M((e) => u(r, e), ["stop"]),
 			onKeydown: k(M((e) => u(r), ["prevent"]), ["enter"])
 		}, [
-			y("td", ea, [x(re, {
+			y("td", ta, [x(re, {
 				resource: r,
 				variant: "compact",
 				"allow-image": e.options.detailsThumbnails
-			}, null, 8, ["resource", "allow-image"]), e.selectionControls && f(hi)(r) ? (m(), D("label", {
+			}, null, 8, ["resource", "allow-image"]), e.selectionControls && f(gi)(r) ? (m(), D("label", {
 				key: 0,
 				class: I(["resource-row-select", { checked: e.selectedIds.includes(f(z)(r)) }]),
 				onClick: a[2] ||= M(() => {}, ["stop"])
@@ -3191,12 +3209,12 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 				checked: e.selectedIds.includes(f(z)(r)),
 				"aria-label": r.title,
 				onChange: (e) => n.$emit("select", r, !0)
-			}, null, 40, ta)], 2)) : A("", !0)]),
+			}, null, 40, na)], 2)) : A("", !0)]),
 			y("th", {
 				class: "resource-title-cell",
 				scope: "row",
 				title: r.title
-			}, [y("span", ra, h(r.title), 1)], 8, na),
+			}, [y("span", ia, h(r.title), 1)], 8, ra),
 			(m(!0), D(v, null, i(b.value.slice(1), (a) => (m(), D("td", {
 				key: a.id,
 				class: I(`resource-column-${a.id}`),
@@ -3206,7 +3224,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 				key: 0,
 				type: "button",
 				class: I(["resource-status-icon", H(r).class]),
-				title: f(Ti)({
+				title: f(Ei)({
 					...U(r),
 					label: H(r).label
 				}, K(U(r), r), e.t),
@@ -3216,25 +3234,25 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 			}, [y("span", {
 				class: I(H(r).icon),
 				"aria-hidden": "true"
-			}, null, 2), y("span", oa, h(H(r).label), 1)], 10, aa)) : (m(), D("span", {
+			}, null, 2), y("span", sa, h(H(r).label), 1)], 10, oa)) : (m(), D("span", {
 				key: 1,
 				class: I(["resource-status-icon", H(r).class]),
-				title: f(Ti)({
+				title: f(Ei)({
 					...U(r),
 					label: H(r).label
 				}, K(U(r), r), e.t)
 			}, [y("span", {
 				class: I(H(r).icon),
 				"aria-hidden": "true"
-			}, null, 2), y("span", ca, h(H(r).label), 1)], 10, sa))], 64)) : a.format === "language" ? (m(), D("span", la, [r.metadata.languageImage ? (m(), D("img", {
+			}, null, 2), y("span", la, h(H(r).label), 1)], 10, ca))], 64)) : a.format === "language" ? (m(), D("span", ua, [r.metadata.languageImage ? (m(), D("img", {
 				key: 0,
 				src: r.metadata.languageImage,
 				alt: ""
-			}, null, 8, ua)) : r.metadata.language === "*" ? (m(), D("span", da)) : A("", !0), y("span", fa, h(R(r, a)), 1)])) : a.id === "location" ? (m(), D("span", pa, [V(r, a).parent ? (m(), D("span", ma, h(V(r, a).parent), 1)) : A("", !0), y("span", ha, h(V(r, a).leaf), 1)])) : (m(), D("span", ga, h(R(r, a)), 1)), a.overlays && r.overlays?.length ? (m(), D("span", _a, [(m(!0), D(v, null, i(r.overlays.filter((e) => e.id !== "status"), (t) => (m(), D(v, { key: t.id }, [K(t, r) ? (m(), D("button", {
+			}, null, 8, da)) : r.metadata.language === "*" ? (m(), D("span", fa)) : A("", !0), y("span", pa, h(R(r, a)), 1)])) : a.id === "location" ? (m(), D("span", ma, [V(r, a).parent ? (m(), D("span", ha, h(V(r, a).parent), 1)) : A("", !0), y("span", ga, h(V(r, a).leaf), 1)])) : (m(), D("span", _a, h(R(r, a)), 1)), a.overlays && r.overlays?.length ? (m(), D("span", va, [(m(!0), D(v, null, i(r.overlays.filter((e) => e.id !== "status"), (t) => (m(), D(v, { key: t.id }, [K(t, r) ? (m(), D("button", {
 				key: 0,
 				type: "button",
 				class: I(["resource-overlay", [`overlay-${t.id}`, `tone-${t.tone || "neutral"}`]]),
-				title: f(Ti)(t, K(t, r), e.t),
+				title: f(Ei)(t, K(t, r), e.t),
 				onClick: M((e) => {
 					n.$emit("focus", r), n.$emit("action", K(t, r), r);
 				}, ["stop"])
@@ -3243,25 +3261,25 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 				src: t.image,
 				alt: "",
 				"aria-hidden": "true"
-			}, null, 8, ya)) : (m(), D("span", {
+			}, null, 8, ba)) : (m(), D("span", {
 				key: 1,
 				class: I(t.icon),
 				"aria-hidden": "true"
-			}, null, 2))], 10, va)) : (m(), D("span", {
+			}, null, 2))], 10, ya)) : (m(), D("span", {
 				key: 1,
 				class: I(["resource-overlay", [`overlay-${t.id}`, `tone-${t.tone || "neutral"}`]]),
-				title: f(Ti)(t, K(t, r), e.t)
+				title: f(Ei)(t, K(t, r), e.t)
 			}, [t.image ? (m(), D("img", {
 				key: 0,
 				src: t.image,
 				alt: "",
 				"aria-hidden": "true"
-			}, null, 8, xa)) : (m(), D("span", {
+			}, null, 8, Sa)) : (m(), D("span", {
 				key: 1,
 				class: I(t.icon),
 				"aria-hidden": "true"
-			}, null, 2))], 10, ba))], 64))), 128))])) : A("", !0)], 2)], 14, ia))), 128)),
-			y("td", Sa, [G(r).length ? (m(), D("button", {
+			}, null, 2))], 10, xa))], 64))), 128))])) : A("", !0)], 2)], 14, aa))), 128)),
+			y("td", Ca, [G(r).length ? (m(), D("button", {
 				key: 0,
 				type: "button",
 				class: "resource-row-menu-toggle",
@@ -3273,7 +3291,7 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 			}, [...a[5] ||= [y("span", {
 				class: "fas fa-ellipsis-h",
 				"aria-hidden": "true"
-			}, null, -1)]], 8, Ca)) : A("", !0), ie.value === f(z)(r) ? (m(), D("div", {
+			}, null, -1)]], 8, wa)) : A("", !0), ie.value === f(z)(r) ? (m(), D("div", {
 				key: 1,
 				class: "resource-item-menu resource-row-menu",
 				onClick: a[3] ||= M(() => {}, ["stop"])
@@ -3289,17 +3307,17 @@ var Oi = ["title"], ki = ["checked", "aria-label"], Ai = [
 				onClick: (e) => {
 					ie.value = null, n.$emit("action", t, r);
 				}
-			}, [x(Tn, { icon: t.icon }, null, 8, ["icon"]), S(" " + h(e.t(t.label)), 1)], 10, wa))), 128))])) : A("", !0)])
-		], 42, $i))), 128))])]), r(n.$slots, "end")]));
+			}, [x(Tn, { icon: t.icon }, null, 8, ["icon"]), S(" " + h(e.t(t.label)), 1)], 10, Ta))), 128))])) : A("", !0)])
+		], 42, ea))), 128))])]), r(n.$slots, "end")]));
 	}
 };
 //#endregion
 //#region resources/js/services/ResourceApi.js
-function Ea(e, t = 0, n = (e) => e) {
+function Da(e, t = 0, n = (e) => e) {
 	let r = e?.messages && typeof e.messages == "object" ? Object.values(e.messages).flat() : [], i = [...new Set([e?.message, ...r].filter((e) => typeof e == "string" && e.trim()).map((e) => e.trim()))];
 	return i.length ? i.join("; ") : t === 413 ? n("COM_SMARTBROWSER_ERROR_REQUEST_TOO_LARGE") : t ? n("COM_SMARTBROWSER_ERROR_REQUEST_HTTP").replace("%s", String(t)) : n("COM_SMARTBROWSER_ERROR_REQUEST_NETWORK");
 }
-var Da = class {
+var Oa = class {
 	constructor(e) {
 		this.options = e, this.pending = /* @__PURE__ */ new Map();
 	}
@@ -3355,7 +3373,7 @@ var Da = class {
 					}
 					if (t.data?.authenticationRequired) this.redirectToLogin(t.data.loginUrl), i(Error(t.message));
 					else if (t.success === !1) {
-						let e = Error(Ea(t, Number(t.code) || 0, (e) => Joomla.Text?._(e, e) || e));
+						let e = Error(Da(t, Number(t.code) || 0, (e) => Joomla.Text?._(e, e) || e));
 						e.status = Number(t.code) || 0, i(e);
 					} else r(t.data);
 				},
@@ -3366,7 +3384,7 @@ var Da = class {
 					} catch {
 						e.status === 401 && this.redirectToLogin();
 					}
-					let n = Ea(t, Number(e.status) || 0, (e) => Joomla.Text?._(e, e) || e), r = Error(n);
+					let n = Da(t, Number(e.status) || 0, (e) => Joomla.Text?._(e, e) || e), r = Error(n);
 					r.status = Number(e.status) || 0, i(r);
 				}
 			}), n && this.pending.set(n, i);
@@ -3380,13 +3398,13 @@ var Da = class {
 		let t = e || this.options.loginUrl;
 		t && window.top.location.assign(t);
 	}
-}, Oa = /^[a-zA-Z][a-zA-Z0-9_.-]*$/, ka = (e, t) => Object.prototype.hasOwnProperty.call(e, t), Aa = (e, t) => e === t || !!(e && t && typeof e == "object" && typeof t == "object" && Array.isArray(e) === Array.isArray(t) && Object.keys(e).length === Object.keys(t).length && Object.keys(e).every((n) => ka(t, n) && Aa(e[n], t[n]))), ja = /* @__PURE__ */ new Set(["ext.selectionAddress"]), Ma = (e) => encodeURIComponent(String(e)).replace(/[!'()*]/g, (e) => `%${e.charCodeAt(0).toString(16).toUpperCase()}`), Na = (e) => e.map(([e, t]) => `${Ma(e)}=${Ma(t)}`).join("&"), Pa = (e) => {
+}, ka = /^[a-zA-Z][a-zA-Z0-9_.-]*$/, Aa = (e, t) => Object.prototype.hasOwnProperty.call(e, t), ja = (e, t) => e === t || !!(e && t && typeof e == "object" && typeof t == "object" && Array.isArray(e) === Array.isArray(t) && Object.keys(e).length === Object.keys(t).length && Object.keys(e).every((n) => Aa(t, n) && ja(e[n], t[n]))), Ma = /* @__PURE__ */ new Set(["ext.selectionAddress"]), Na = (e) => encodeURIComponent(String(e)).replace(/[!'()*]/g, (e) => `%${e.charCodeAt(0).toString(16).toUpperCase()}`), Pa = (e) => e.map(([e, t]) => `${Na(e)}=${Na(t)}`).join("&"), Fa = (e) => {
 	if (/%(?![a-fA-F0-9]{2})/.test(e)) throw TypeError("Invalid address percent encoding.");
 	let t = [...new URLSearchParams(e)];
 	if (t.some(([e]) => !e || /[\u0000-\u001f\u007f]/.test(e))) throw TypeError("Invalid address properties.");
 	return t;
 };
-function Fa(e, t = !1) {
+function Ia(e, t = !1) {
 	if (typeof e != "string" || !t && !e || /[\u0000-\u0020\u007f<>"\\]/.test(e) || /%(?![a-fA-F0-9]{2})/.test(e) || /[\u0000-\u001f\u007f]/.test(decodeURIComponent(e)) || /^[^/?#]*:/.test(e) && !/^(?:https?:\/\/|mailto:|tel:)/i.test(e) || e.startsWith("//")) throw TypeError("Unsafe resource URL.");
 	if (/^https?:/i.test(e)) {
 		let t = new URL(e);
@@ -3394,7 +3412,7 @@ function Fa(e, t = !1) {
 	}
 	return e;
 }
-function Ia(e) {
+function La(e) {
 	let t = e.indexOf("/"), n = e.slice(0, t), r = decodeURIComponent(e.slice(t)), i = r;
 	try {
 		i = decodeURIComponent(r);
@@ -3405,13 +3423,13 @@ function Ia(e) {
 		id: `${n}:${r}`
 	};
 }
-function La(e) {
+function Ra(e) {
 	let t = /^([a-zA-Z0-9_.-]+):(\/.*)$/.exec(e.id || "");
 	if (!t) throw TypeError("Invalid media reference.");
-	let n = t[1] + t[2].split("/").map(Ma).join("/");
-	return Ia(n), n;
+	let n = t[1] + t[2].split("/").map(Na).join("/");
+	return La(n), n;
 }
-function Ra() {
+function za() {
 	let e = /* @__PURE__ */ new Map(), t = /* @__PURE__ */ new Map(), n = /* @__PURE__ */ new Map(), r = /* @__PURE__ */ new Set(), i = () => {
 		for (let e of r) try {
 			e();
@@ -3429,7 +3447,7 @@ function Ra() {
 		"menu-item": ["menus"],
 		user: ["users"]
 	})), o = (e, t, n) => {
-		if (!Oa.test(t) || e.has(t)) throw TypeError(`Address registration conflict: ${t}`);
+		if (!ka.test(t) || e.has(t)) throw TypeError(`Address registration conflict: ${t}`);
 		return e.set(t, n), i(), () => {
 			e.get(t) === n && (e.delete(t), i());
 		};
@@ -3467,19 +3485,19 @@ function Ra() {
 				if (r.length) throw TypeError(`Unsupported address format: ${r[0][1]}`);
 				return {
 					format: "joomlaLink",
-					url: Fa(n),
+					url: Ia(n),
 					locator: "",
 					properties: [],
 					plain: !0
 				};
 			}
-			let a = Fa(n.slice(0, i.index), !0), o = n.slice(i.index + i[0].length), s = o.indexOf("?"), c = s < 0 ? o : o.slice(0, s);
+			let a = Ia(n.slice(0, i.index), !0), o = n.slice(i.index + i[0].length), s = o.indexOf("?"), c = s < 0 ? o : o.slice(0, s);
 			if (/[#\s\\]/.test(c) || /%(?![a-fA-F0-9]{2})/.test(c)) throw TypeError("Invalid address locator.");
 			return {
 				format: i[1],
 				url: a,
 				locator: c,
-				properties: s < 0 ? [] : Pa(o.slice(s + 1))
+				properties: s < 0 ? [] : Fa(o.slice(s + 1))
 			};
 		},
 		parseLines(e) {
@@ -3500,8 +3518,8 @@ function Ra() {
 		},
 		serialize({ format: t, url: n = "", locator: r = "", properties: i = [] }) {
 			if (!e.has(t)) throw TypeError(`Unsupported address format: ${t}`);
-			Fa(n, t !== "joomlaLink");
-			let a = `${n}#${t}://${r}${i.length ? `?${Na(i)}` : ""}`;
+			Ia(n, t !== "joomlaLink");
+			let a = `${n}#${t}://${r}${i.length ? `?${Pa(i)}` : ""}`;
 			return s.parse(a), t === "joomlaLink" && !r && !i.length ? n : a;
 		},
 		reference(t, n = {}) {
@@ -3512,7 +3530,7 @@ function Ra() {
 			if (e.get(t.format)?.validate?.(n, t) === !1) throw TypeError("Resource does not support this address format.");
 		},
 		describe(t, { format: n, nativeAddress: r } = {}) {
-			let i = t.selectionAddress || e.get(n || Ha(t))?.describe?.(t);
+			let i = t.selectionAddress || e.get(n || Ua(t))?.describe?.(t);
 			if (!i) throw TypeError("This resource has no address provider.");
 			if (i = {
 				...i,
@@ -3525,36 +3543,36 @@ function Ra() {
 					...i,
 					url: e.url
 				};
-				if (e.format !== "joomlaImage" || Ia(e.locator).id !== t.id) throw TypeError("Native image identity does not match selection.");
+				if (e.format !== "joomlaImage" || La(e.locator).id !== t.id) throw TypeError("Native image identity does not match selection.");
 				i = e;
 			}
 			return i;
 		},
-		descriptors(t, r = {}, i = Ha(t)) {
+		descriptors(t, r = {}, i = Ua(t)) {
 			let a = [], o = /* @__PURE__ */ new Set(), s = /* @__PURE__ */ new Set(), c = e.get(i)?.propertyNames || [];
 			for (let e of [...t.selectionCapabilities || [], ...n.values()]) {
-				if (r[e.key] === !1 || !ka(r, e.key) && !e.key?.startsWith("ext.")) continue;
+				if (r[e.key] === !1 || !Aa(r, e.key) && !e.key?.startsWith("ext.")) continue;
 				let t = typeof r[e.key] == "object" ? r[e.key] : {}, n = {
 					...e.address,
 					...t?.address
 				}, i = n.name || e.key;
-				if (!Oa.test(i) || o.has(i) || s.has(e.key) || c.includes(i)) throw TypeError(`Address property conflict: ${i}`);
+				if (!ka.test(i) || o.has(i) || s.has(e.key) || c.includes(i)) throw TypeError(`Address property conflict: ${i}`);
 				o.add(i), s.add(e.key), a.push({
 					...e,
 					...n,
 					name: i,
-					default: ka(t, "default") ? t.default : e.default
+					default: Aa(t, "default") ? t.default : e.default
 				});
 			}
 			return a;
 		},
 		async encodeProperties(e, n, r, i = {}) {
 			let a = s.descriptors(e, n, i.format).filter((e) => !(i.addressConsumed && e.key === "ext.address")), o = r["ext.selectionAddress"] || {}, c = [...o.properties || []], l = /* @__PURE__ */ new Set([...a.flatMap((e) => [e.name, e.name.split(".")[0]]), ...c.map(([e]) => e.split(".")[0])]);
-			for (let e of Object.keys(r)) if (!(ja.has(e) || i.addressConsumed && e === "ext.address" || a.some((t) => t.key === e) || r[e] == null)) {
+			for (let e of Object.keys(r)) if (!(Ma.has(e) || i.addressConsumed && e === "ext.address" || a.some((t) => t.key === e) || r[e] == null)) {
 				if (typeof r[e] == "object") throw TypeError(`No address codec for property: ${e}`);
 				if (!e.startsWith("ext.")) throw TypeError(`Unsupported address property: ${e}`);
 				if (l.has(e)) throw TypeError(`Address property conflict: ${e}`);
-				l.add(e), c.push([e, Ba(r[e])]);
+				l.add(e), c.push([e, Va(r[e])]);
 			}
 			for (let e of a) {
 				let n = r[e.key];
@@ -3566,11 +3584,11 @@ function Ra() {
 						"number",
 						"boolean"
 					].includes(e.type) && typeof n !== e.type) throw TypeError(`Invalid address property type: ${e.name}`);
-					if (Aa(n, e.default)) continue;
-					c.push([e.name, e.values?.[String(n)] ?? Ba(n)]);
+					if (ja(n, e.default)) continue;
+					c.push([e.name, e.values?.[String(n)] ?? Va(n)]);
 					continue;
 				}
-				if (Aa(n, e.default)) continue;
+				if (ja(n, e.default)) continue;
 				let a = t.get(e.codec);
 				if (!a) throw TypeError(`Unsupported address codec: ${e.codec}`);
 				let s = /^[a-z]$/i.test(e.alias || "") ? e.alias : e.name[0].toLowerCase(), u = s, d = 1;
@@ -3594,7 +3612,7 @@ function Ra() {
 				if (r.length > 1) throw TypeError(`Duplicate address property: ${n.name}`);
 				let s = r[0], d = e.properties[s][1];
 				if (c.add(s), !n.codec) {
-					o[n.key] = Va(d, n);
+					o[n.key] = Ha(d, n);
 					continue;
 				}
 				let f = t.get(n.codec);
@@ -3618,14 +3636,14 @@ function Ra() {
 		}
 	}, c = (e) => ({
 		propertyNames: e === "joomlaImage" ? ["width", "height"] : e === "joomlaMedia" ? ["mediaType"] : [],
-		reference: (e) => Ia(e.locator),
+		reference: (e) => La(e.locator),
 		validate: (t, n) => e === "joomlaImage" ? t.type === "image" : e === "joomlaFolder" ? t.kind === "node" : e === "joomlaFile" ? t.kind === "item" : ["audio", "video"].includes(t.type) && n.properties.filter(([e]) => e === "mediaType").length <= 1 && !n.properties.some(([e, n]) => e === "mediaType" && n !== t.type),
 		describe(t) {
 			let n = t.metadata || {}, r = [];
 			if (e === "joomlaImage") for (let e of ["width", "height"]) Number(n[e]) > 0 && r.push([e, String(n[e])]);
 			return e === "joomlaMedia" && r.push(["mediaType", t.type]), {
 				format: e,
-				locator: La(t.selection || t),
+				locator: Ra(t.selection || t),
 				url: e === "joomlaFolder" ? n.publicUrl || "" : n.relativePath || n.url || "",
 				properties: r
 			};
@@ -3664,7 +3682,7 @@ function Ra() {
 			if (e.locator) throw TypeError("A link address must have an empty locator.");
 			if (e.properties.filter(([e]) => e === "name").length > 1) throw TypeError("Duplicate link name.");
 			if (!t.linkReference) throw TypeError("No link reference provider.");
-			return t.linkReference(Fa(e.url));
+			return t.linkReference(Ia(e.url));
 		},
 		describe: (e) => ({
 			format: "joomlaLink",
@@ -3684,16 +3702,16 @@ function Ra() {
 	}), s.registerCodec("joomlaImage", {
 		async encode(e, t) {
 			let n;
-			if (typeof e == "string" ? n = s.parse(e) : t.preserved && (n = s.parse(t.preserved), Ia(n.locator).id !== e.id && (n = null)), !n) {
+			if (typeof e == "string" ? n = s.parse(e) : t.preserved && (n = s.parse(t.preserved), La(n.locator).id !== e.id && (n = null)), !n) {
 				let r = await t.resolveReference(e, t.definition.picker || {});
 				if (!r || r.unavailable || r.selectable === !1 || r.type !== "image") throw TypeError("Unavailable compound image.");
 				n = s.describe(r, { format: "joomlaImage" });
 			}
 			if (n.format !== "joomlaImage" || !n.url) throw TypeError("A Joomla image requires src and media components.");
-			return Ia(n.locator), [
+			return La(n.locator), [
 				["src", n.url],
 				["media", n.locator],
-				...n.properties.map(([e, t]) => [za.has(e) ? e : `param.${e}`, t])
+				...n.properties.map(([e, t]) => [Ba.has(e) ? e : `param.${e}`, t])
 			];
 		},
 		async decode(e, t) {
@@ -3701,11 +3719,11 @@ function Ra() {
 			for (let [t, i] of e) if (["src", "media"].includes(t)) {
 				if (n.has(t)) throw TypeError("Duplicate compound image component.");
 				n.set(t, i);
-			} else if (za.has(t)) r.push([t, i]);
+			} else if (Ba.has(t)) r.push([t, i]);
 			else if (t.startsWith("param.") && t.length > 6) r.push([t.slice(6), i]);
 			else throw TypeError(`Unknown image component: ${t}`);
 			if (!n.get("src") || !n.get("media")) throw TypeError("Missing compound image src or media.");
-			let i = Ia(n.get("media")), a = s.serialize({
+			let i = La(n.get("media")), a = s.serialize({
 				format: "joomlaImage",
 				url: n.get("src"),
 				locator: n.get("media"),
@@ -3718,16 +3736,16 @@ function Ra() {
 		}
 	}), s;
 }
-var za = /* @__PURE__ */ new Set([
+var Ba = /* @__PURE__ */ new Set([
 	"width",
 	"height",
 	"crop",
 	"ratio",
 	"zoom"
-]), Ba = (e) => {
+]), Va = (e) => {
 	if (typeof e == "string" || typeof e == "boolean" || typeof e == "number" && Number.isFinite(e)) return String(e);
 	throw TypeError("A structured property requires a registered address codec.");
-}, Va = (e, t) => {
+}, Ha = (e, t) => {
 	if (t.values) {
 		let n = Object.entries(t.values).find(([, t]) => t === e);
 		if (!n) throw TypeError(`Unsupported value for ${t.name}`);
@@ -3743,10 +3761,10 @@ var za = /* @__PURE__ */ new Set([
 	}
 	if (!["string", void 0].includes(t.type)) throw TypeError("A structured property requires an address codec.");
 	return e;
-}, Ha = (e) => e.type === "image" ? "joomlaImage" : e.type === "folder" ? "joomlaFolder" : ["audio", "video"].includes(e.type) ? "joomlaMedia" : e.adapter === "media" || e.type === "document" ? "joomlaFile" : e.type === "uri" || e.adapter === "direct-links" ? "joomlaLink" : e.type === "gallery" ? "joomlaGallery" : "joomlaItem", Ua = Ra();
+}, Ua = (e) => e.type === "image" ? "joomlaImage" : e.type === "folder" ? "joomlaFolder" : ["audio", "video"].includes(e.type) ? "joomlaMedia" : e.adapter === "media" || e.type === "document" ? "joomlaFile" : e.type === "uri" || e.adapter === "direct-links" ? "joomlaLink" : e.type === "gallery" ? "joomlaGallery" : "joomlaItem", Wa = za();
 //#endregion
 //#region resources/js/services/SelectionAddressService.js
-function Wa({ model: e, api: t, config: n, service: r, isDisposed: i = () => !1 }) {
+function Ga({ model: e, api: t, config: n, service: r, isDisposed: i = () => !1 }) {
 	return {
 		async exportAddresses({ selectionIds: t, ...i } = {}) {
 			await e.refresh();
@@ -3776,9 +3794,9 @@ function Wa({ model: e, api: t, config: n, service: r, isDisposed: i = () => !1 
 		}
 	};
 }
-function Ga({ api: e, config: t, contract: n = t.addressContract || Ua }) {
+function Ka({ api: e, config: t, contract: n = t.addressContract || Wa }) {
 	let r = !e;
-	e ||= new Da({
+	e ||= new Oa({
 		...t,
 		mode: "select"
 	});
@@ -3788,7 +3806,7 @@ function Ga({ api: e, config: t, contract: n = t.addressContract || Ua }) {
 		maxSelections: t.multiple === !1 ? 1 : t.maxSelections || 500
 	}, s = (e, n = {}) => {
 		let r = n.browseRoot ?? (e.adapter === t.adapter ? t.browseRoot : ""), a = JSON.stringify([e.adapter, r]);
-		return i.has(a) || i.set(a, new Da({
+		return i.has(a) || i.set(a, new Oa({
 			...t,
 			adapter: e.adapter,
 			mode: "select",
@@ -3932,18 +3950,14 @@ function Ga({ api: e, config: t, contract: n = t.addressContract || Ua }) {
 }
 //#endregion
 //#region resources/js/components/CollectionView.vue
-var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
+var qa = ["aria-label", "aria-busy"], Ja = { class: "resource-browser" }, Ya = {
 	key: 0,
 	class: "alert alert-danger",
 	role: "alert"
-}, Ya = {
+}, Xa = {
 	key: 0,
 	class: "sb-collection-count"
-}, Xa = ["aria-expanded"], Za = { class: "sb-selected-list" }, Qa = { class: "resource-toolbar sb-collection-toolbar" }, $a = ["disabled", "aria-label"], eo = [
-	"disabled",
-	"title",
-	"aria-label"
-], to = [
+}, Za = ["aria-expanded"], Qa = { class: "sb-selected-list" }, $a = { class: "resource-toolbar sb-collection-toolbar" }, eo = ["disabled", "aria-label"], to = [
 	"disabled",
 	"title",
 	"aria-label"
@@ -3964,46 +3978,50 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 	"title",
 	"aria-label"
 ], oo = [
+	"disabled",
+	"title",
+	"aria-label"
+], so = [
 	"title",
 	"aria-label",
 	"aria-pressed",
 	"onClick"
-], so = [
+], co = [
 	"data-info-state",
 	"aria-pressed",
 	"title",
 	"aria-label"
-], co = ["disabled", "aria-label"], lo = { class: "sb-selected-content" }, uo = {
+], lo = ["disabled", "aria-label"], uo = { class: "sb-selected-content" }, fo = {
 	key: 0,
 	class: "resource-empty-state sb-selection-empty",
 	role: "status"
-}, fo = ["disabled"], po = {
+}, po = ["disabled"], mo = {
 	key: 0,
 	class: "sb-selected-panel"
-}, mo = {
+}, ho = {
 	key: 0,
 	class: "sb-selection-gallery-nav"
-}, ho = ["disabled", "aria-label"], go = {
+}, go = ["disabled", "aria-label"], _o = {
 	key: 0,
 	"aria-hidden": "true"
-}, _o = ["disabled", "aria-label"], vo = {
+}, vo = ["disabled", "aria-label"], yo = {
 	key: 0,
 	"aria-hidden": "true"
-}, yo = ["aria-label", "aria-valuenow"], bo = {
+}, bo = ["aria-label", "aria-valuenow"], xo = {
 	key: 3,
 	class: "text-danger sb-address-error",
 	role: "alert"
-}, xo = {
+}, So = {
 	key: 1,
 	class: "sb-collection-count"
-}, So = ["aria-label"], Co = { class: "sb-address-dialog-body" }, wo = ["disabled"], To = {
+}, Co = ["aria-label"], wo = { class: "sb-address-dialog-body" }, To = ["disabled"], Eo = {
 	key: 0,
 	class: "sb-address-append"
-}, Eo = ["disabled"], Do = {
+}, Do = ["disabled"], Oo = {
 	key: 1,
 	class: "text-danger sb-address-error",
 	role: "alert"
-}, Oo = { class: "sb-address-dialog-actions" }, ko = ["disabled"], Ao = ["disabled"], jo = {
+}, ko = { class: "sb-address-dialog-actions" }, Ao = ["disabled"], jo = ["disabled"], Mo = {
 	__name: "CollectionView",
 	props: {
 		model: Object,
@@ -4012,10 +4030,10 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 		t: Function
 	},
 	setup(e) {
-		let r = e, a = r.model.browser.state, s = !1, d = 0, _ = r.config.addressService || Ga({
+		let r = e, a = r.model.browser.state, s = !1, d = 0, _ = r.config.addressService || Ka({
 			api: r.api,
 			config: r.config
-		}), j = r.config.importAddresses ? r.config : Wa({
+		}), j = r.config.importAddresses ? r.config : Ga({
 			model: r.model,
 			api: r.api,
 			config: r.config,
@@ -4039,7 +4057,7 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 				}
 			}
 		}
-		async function K(e = yt.value) {
+		async function K(e = Ct.value) {
 			if (e.length) try {
 				await navigator.clipboard.writeText(await j.exportAddresses({ selectionIds: [...e] }));
 			} catch (e) {
@@ -4093,7 +4111,7 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 				}));
 			} catch {}
 		}, { deep: !0 });
-		let se = N(() => !r.config.readOnly && typeof r.config.onAdd == "function"), ce = o(!1), le = N(() => (r.model.revision?.value, cr(r.config, r.model.getItems().length) && !ce.value && !a.loading && !a.busy));
+		let se = N(() => !r.config.readOnly && typeof r.config.onAdd == "function"), ce = o(!1), le = N(() => (r.model.revision?.value, lr(r.config, r.model.getItems().length) && !ce.value && !a.loading && !a.busy));
 		async function ue() {
 			if (le.value) {
 				ce.value = !0;
@@ -4106,27 +4124,35 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 				}
 			}
 		}
-		a.sortBy = r.config.selectedResources && ["collectionOrder", ...ar.map((e) => e.id)].includes(Y.sortBy) ? Y.sortBy : "collectionOrder", a.sortDirection = Y.sortDirection === "desc" ? "desc" : "asc", w(() => a.sortBy, (e) => {
+		let de = Array.isArray(r.config.selectionColumns) ? r.config.selectionColumns : [], fe = {
+			catalog: r.config.selectionColumnCatalog,
+			visible: r.config.selectionVisibleColumns
+		}, pe = Y.sortBy, me = [
+			"collectionOrder",
+			...ar.map((e) => e.id),
+			...de
+		].includes(pe);
+		a.sortBy = r.config.selectedResources && (me || fe.catalog && typeof pe == "string") ? pe : "collectionOrder", a.sortDirection = Y.sortDirection === "desc" ? "desc" : "asc", w(() => a.sortBy, (e) => {
 			r.config.allowOrdering === !1 && e === "collectionOrder" && (a.sortBy = "title");
 		}, {
 			immediate: !0,
 			flush: "sync"
 		}), a.hiddenColumns = Array.isArray(Y.hiddenColumns) ? Y.hiddenColumns : [], a.shownColumns = Array.isArray(Y.shownColumns) ? Y.shownColumns : [], a.viewOptions.gridSize = r.config.gridSize || "md", a.viewOptions.detailsThumbnails = r.config.thumbnails !== !1;
-		let de = new ie(r.api, a, () => r.model.refresh(), r.t, r.config.editorMode || "modal", r.config.application), fe = /* @__PURE__ */ new Map(), pe = (e) => {
-			if (!e.adapter) return de;
-			if (!fe.has(e.adapter)) {
-				let t = new Da({
+		let he = new ie(r.api, a, () => r.model.refresh(), r.t, r.config.editorMode || "modal", r.config.application), ge = /* @__PURE__ */ new Map(), _e = (e) => {
+			if (!e.adapter) return he;
+			if (!ge.has(e.adapter)) {
+				let t = new Oa({
 					...r.config,
 					adapter: e.adapter,
 					mode: r.config.readOnly ? "readonly" : "manage"
 				});
-				fe.set(e.adapter, {
+				ge.set(e.adapter, {
 					api: t,
 					driver: new ie(t, a, () => r.model.refresh(), r.t, r.config.editorMode || "modal", r.config.application)
 				});
 			}
-			return fe.get(e.adapter).driver;
-		}, me = [
+			return ge.get(e.adapter).driver;
+		}, ve = [
 			"edit",
 			"preview",
 			"download",
@@ -4140,7 +4166,7 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 			"feature",
 			"unfeature",
 			"share"
-		], he = N(() => r.config.selectedResources && r.config.multiple !== !1 && r.model.canOrder && a.sortBy === "collectionOrder" ? [
+		], ye = N(() => r.config.selectedResources && r.config.multiple !== !1 && r.model.canOrder && a.sortBy === "collectionOrder" ? [
 			{
 				id: "collectionMoveUp",
 				label: "COM_SMARTBROWSER_MOVE_UP",
@@ -4162,7 +4188,7 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 				requiresSelection: !0,
 				collectionCommand: !0
 			}
-		] : []), ge = N(() => [
+		] : []), be = N(() => [
 			...r.model.canRemove ? [{
 				id: "collectionRemove",
 				label: "COM_SMARTBROWSER_COLLECTION_REMOVE",
@@ -4177,7 +4203,7 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 				requiresSelection: !0,
 				collectionCommand: !0
 			}] : [],
-			...he.value.filter((e) => e.id !== "collectionSort").map((e) => ({
+			...ye.value.filter((e) => e.id !== "collectionSort").map((e) => ({
 				...e,
 				label: e.id === "collectionMoveUp" ? "COM_SMARTBROWSER_ITEM_MOVE_UP" : "COM_SMARTBROWSER_ITEM_MOVE_DOWN"
 			})),
@@ -4192,23 +4218,23 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 				...e,
 				collectionCommand: !0
 			})),
-			...r.config.contextActions === !0 && !r.config.readOnly ? a.actions.filter((e) => (r.config.contextActionIds || me).includes(e.id)) : []
-		]), _e = N(() => ge.value.find((e) => e.id === "collectionReplace")), ve = N(() => !q.value || X.value ? [] : [
+			...r.config.contextActions === !0 && !r.config.readOnly ? a.actions.filter((e) => (r.config.contextActionIds || ve).includes(e.id)) : []
+		]), xe = N(() => be.value.find((e) => e.id === "collectionReplace")), Se = N(() => !q.value || X.value ? [] : [
 			...se.value ? [{
 				id: "collectionAdd",
 				label: "COM_SMARTBROWSER_COLLECTION_ADD",
 				icon: "fas fa-plus",
 				disabled: !le.value
 			}] : [],
-			...ge.value.filter((e) => ["collectionRemove", "collectionReplace"].includes(e.id)).map((e) => ({
+			...be.value.filter((e) => ["collectionRemove", "collectionReplace"].includes(e.id)).map((e) => ({
 				...e,
-				disabled: !$.value || !Ce(e, [$.value])
+				disabled: !$.value || !De(e, [$.value])
 			})),
-			...he.value.map((e) => ({
+			...ye.value.map((e) => ({
 				...e,
-				disabled: !$.value || !Ce(e, [$.value])
+				disabled: !$.value || !De(e, [$.value])
 			}))
-		]), ye = N(() => $.value?.collectionActions?.find((e) => e.id === "preview" && pe($.value).available(e, [$.value])) || Te($.value)), be = (e) => e.id === "collectionReplace" || (r.config.resourceActions || []).some((t) => t.id === e.id), xe = (e, t) => t.collectionActions?.find((t) => t.id === e.id) || e, Se = (e) => yt.value.includes(z(e)) ? yt.value : [z(e)], Ce = (e, t) => {
+		]), Ce = N(() => $.value?.collectionActions?.find((e) => e.id === "preview" && _e($.value).available(e, [$.value])) || ke($.value)), we = (e) => e.id === "collectionReplace" || (r.config.resourceActions || []).some((t) => t.id === e.id), Te = (e, t) => t.collectionActions?.find((t) => t.id === e.id) || e, Ee = (e) => Ct.value.includes(z(e)) ? Ct.value : [z(e)], De = (e, t) => {
 			if (a.loading || a.busy) return !1;
 			if (e.id === "collectionAdd") return le.value;
 			if (e.id === "collectionCopy") return t.length > 0;
@@ -4218,18 +4244,18 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 				"collectionMoveDown",
 				"collectionSort"
 			].includes(e.id)) {
-				if (!he.value.some((t) => t.id === e.id)) return !1;
+				if (!ye.value.some((t) => t.id === e.id)) return !1;
 				if (e.id === "collectionSort") return Q.value.length > 1;
 				if (!t[0]) return !1;
-				let n = new Set(Se(t[0])), r = e.id === "collectionMoveUp" ? -1 : 1;
+				let n = new Set(Ee(t[0])), r = e.id === "collectionMoveUp" ? -1 : 1;
 				return Q.value.some((e, t) => n.has(z(e)) && Q.value[t + r] && !n.has(z(Q.value[t + r])));
 			}
-			return e.id === "collectionRemove" ? r.model.canRemove : be(e) ? !r.config.readOnly : !t.some((e) => e.unavailable) && t.every((t) => (!t.collectionActions || t.collectionActions.some((t) => t.id === e.id)) && pe(t).available(xe(e, t), [t]));
-		}, we = (e) => ge.value.find((t) => t.id === r.config.defaultResourceActionId && Ce(t, [e])) || (r.config.contextActions === !0 && !r.config.readOnly ? Ci({
+			return e.id === "collectionRemove" ? r.model.canRemove : we(e) ? !r.config.readOnly : !t.some((e) => e.unavailable) && t.every((t) => (!t.collectionActions || t.collectionActions.some((t) => t.id === e.id)) && _e(t).available(Te(e, t), [t]));
+		}, Oe = (e) => be.value.find((t) => t.id === r.config.defaultResourceActionId && De(t, [e])) || (r.config.contextActions === !0 && !r.config.readOnly ? wi({
 			...e,
 			activatable: !e.unavailable
-		}, "manage", ge.value, Ce) : null), Te = (e) => r.config.contextActions === !0 && !r.config.readOnly ? xi(e, "manage", ge.value, Ce) : null;
-		async function Ee(e, t) {
+		}, "manage", be.value, De) : null), ke = (e) => r.config.contextActions === !0 && !r.config.readOnly ? Si(e, "manage", be.value, De) : null;
+		async function Ae(e, t) {
 			if (![
 				"collectionSort",
 				"collectionAdd",
@@ -4237,48 +4263,51 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 				"collectionImport",
 				"collectionMoveUp",
 				"collectionMoveDown"
-			].includes(e?.id) || Ce(e, t ? [t] : [])) {
+			].includes(e?.id) || De(e, t ? [t] : [])) {
 				if (e?.id === "collectionSort") {
-					e.disabled || je.value?.open();
+					e.disabled || Fe.value?.open();
 					return;
 				}
 				if (e?.id === "collectionAdd") return ue();
-				if (e?.id === "collectionCopy") return K(Se(t));
+				if (e?.id === "collectionCopy") return K(Ee(t));
 				if (e?.id === "collectionImport") return W();
-				if (["collectionMoveUp", "collectionMoveDown"].includes(e?.id)) return !t || e.disabled ? void 0 : r.model.move(e.id === "collectionMoveUp" ? "up" : "down", Se(t));
-				if (t && Ce(e, [t])) {
-					if (e.id === "collectionRemove") return r.model.remove(yt.value.includes(z(t)) ? yt.value : [z(t)]);
+				if (["collectionMoveUp", "collectionMoveDown"].includes(e?.id)) return !t || e.disabled ? void 0 : r.model.move(e.id === "collectionMoveUp" ? "up" : "down", Ee(t));
+				if (t && De(e, [t])) {
+					if (e.id === "collectionRemove") return r.model.remove(Ct.value.includes(z(t)) ? Ct.value : [z(t)]);
 					try {
-						await (e.id === "collectionReplace" ? r.config.onReplace(t) : be(e) ? r.config.onResourceAction?.(e, t) : pe(t).execute(xe(e, t), [t]));
+						await (e.id === "collectionReplace" ? r.config.onReplace(t) : we(e) ? r.config.onResourceAction?.(e, t) : _e(t).execute(Te(e, t), [t]));
 					} catch (e) {
 						r.config.onError?.(e);
 					}
 				}
 			}
 		}
-		let De = N(() => r.config.selectedResources ? ar : (a.presentation.sortFields || [{
+		let je = N(() => r.config.selectedResources ? Me.value.filter((e) => e.id !== "status").map(({ id: e, label: t }) => ({
+			id: e,
+			label: t
+		})) : (a.presentation.sortFields || [{
 			id: "title",
 			label: "COM_SMARTBROWSER_NAME"
-		}]).filter((e) => !["ordering", "collectionOrder"].includes(e.id))), Oe = N(() => r.config.selectedResources ? ir : a.presentation.columns || [{
+		}]).filter((e) => !["ordering", "collectionOrder"].includes(e.id))), Me = N(() => r.config.selectedResources ? or(de, [a.presentation, ...a.items.map((e) => e.collectionPresentation)], fe) : a.presentation.columns || [{
 			id: "title",
 			label: "COM_SMARTBROWSER_NAME"
-		}]), ke = N(() => Oe.value.filter((e) => e.id === "title" || (e.defaultVisible === !1 ? a.shownColumns.includes(e.id) : !a.hiddenColumns.includes(e.id)))), Ae = (e) => {
-			let t = Oe.value.find((t) => t.id === e);
+		}]), Ne = N(() => Me.value.filter((e) => e.id === "title" || (e.defaultVisible === !1 ? a.shownColumns.includes(e.id) : !a.hiddenColumns.includes(e.id)))), Pe = (e) => {
+			let t = Me.value.find((t) => t.id === e);
 			if (!t || e === "title") return;
 			let n = t.defaultVisible === !1 ? "shownColumns" : "hiddenColumns";
 			a[n] = a[n].includes(e) ? a[n].filter((t) => t !== e) : [...a[n], e];
-		}, je = o(null);
-		function Me({ payload: e, resolve: t, reject: n }) {
+		}, Fe = o(null);
+		function Ie({ payload: e, resolve: t, reject: n }) {
 			try {
-				if (!e.sort || a.sortBy !== "collectionOrder" || !De.value.some((t) => t.id === e.sort.field) || !["asc", "desc"].includes(e.sort.direction)) throw Error("Invalid collection sorting state.");
-				r.model.reorderItems(or(Q.value, e.sort.field, e.sort.direction).map(z)), a.sortDirection = "asc", t();
+				if (!e.sort || a.sortBy !== "collectionOrder" || !je.value.some((t) => t.id === e.sort.field) || !["asc", "desc"].includes(e.sort.direction)) throw Error("Invalid collection sorting state.");
+				r.model.reorderItems(sr(Q.value, e.sort.field, e.sort.direction, Me.value).map(z)), a.sortDirection = "asc", t();
 			} catch (e) {
 				n(e);
 			}
 		}
-		let Ne = (e) => {
+		let Le = (e) => {
 			a.sortBy === e ? a.sortDirection = a.sortDirection === "asc" ? "desc" : "asc" : (a.sortBy = e, a.sortDirection = "asc");
-		}, Pe = [{
+		}, Re = [{
 			id: "grid",
 			label: "COM_SMARTBROWSER_GRID",
 			icon: "fas fa-th"
@@ -4286,72 +4315,72 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 			id: "details",
 			label: "COM_SMARTBROWSER_DETAILS",
 			icon: "fas fa-list"
-		}], Fe = N(() => r.model.browser.bulkSelectableResources.value.length > 0 && r.model.browser.bulkSelectableResources.value.every((e) => a.selectedIds.includes(z(e)))), Ie = o(null), Le = o(0), Re = o(null), ze = o(!1), Be = o(!1), Ve = o(!1), He = o(null), Ue = o(null), We = o(null), Ge = N(() => Je.value && Qe.value && !$.value && Ue.value ? Ue.value : !X.value && We.value ? We.value : He.value);
-		function Ke() {
-			let e = Re.value;
-			e && (ze.value = e.scrollWidth > e.clientWidth + 2, Be.value = e.scrollLeft > 1, Ve.value = e.scrollLeft + e.clientWidth < e.scrollWidth - 1);
+		}], ze = N(() => r.model.browser.bulkSelectableResources.value.length > 0 && r.model.browser.bulkSelectableResources.value.every((e) => a.selectedIds.includes(z(e)))), Be = o(null), Ve = o(0), He = o(null), Ue = o(!1), We = o(!1), Ge = o(!1), Ke = o(null), qe = o(null), Je = o(null), Ye = N(() => Qe.value && nt.value && !$.value && qe.value ? qe.value : !X.value && Je.value ? Je.value : Ke.value);
+		function Xe() {
+			let e = He.value;
+			e && (Ue.value = e.scrollWidth > e.clientWidth + 2, We.value = e.scrollLeft > 1, Ge.value = e.scrollLeft + e.clientWidth < e.scrollWidth - 1);
 		}
-		function qe(e) {
-			Re.value.scrollBy({
+		function Ze(e) {
+			He.value.scrollBy({
 				left: e * 260,
 				behavior: "smooth"
 			});
 		}
-		let Je = N(() => q.value && !X.value || Z.value !== "hidden"), Ye = N(() => r.config.informationPanelVerticalPosition || (["top", "bottom"].includes(r.config.informationPanelPosition) ? r.config.informationPanelPosition : "top")), Xe = N(() => r.config.informationPanelHorizontalPosition || (["left", "right"].includes(r.config.informationPanelPosition) ? r.config.informationPanelPosition : "right")), Ze = N(() => q.value ? X.value ? Z.value === "side" && Le.value >= 640 ? Xe.value : Ye.value : "top" : lr(r.config.informationPanelPosition, Le.value)), Qe = N(() => ["top", "bottom"].includes(Ze.value)), $e = o(0), et = N(() => $e.value && Je.value && ["left", "right"].includes(Ze.value) ? { gridTemplateColumns: Ze.value === "left" ? `${tt($e.value)}px minmax(0, 1fr)` : `minmax(0, 1fr) ${tt($e.value)}px` } : void 0), tt = (e) => Math.max(200, Math.min(e, Le.value - 200)), nt;
-		function rt(e) {
-			e.button === 0 && (e.preventDefault(), nt = {
+		let Qe = N(() => q.value && !X.value || Z.value !== "hidden"), $e = N(() => r.config.informationPanelVerticalPosition || (["top", "bottom"].includes(r.config.informationPanelPosition) ? r.config.informationPanelPosition : "top")), et = N(() => r.config.informationPanelHorizontalPosition || (["left", "right"].includes(r.config.informationPanelPosition) ? r.config.informationPanelPosition : "right")), tt = N(() => q.value ? X.value ? Z.value === "side" && Ve.value >= 640 ? et.value : $e.value : "top" : ur(r.config.informationPanelPosition, Ve.value)), nt = N(() => ["top", "bottom"].includes(tt.value)), rt = o(0), it = N(() => rt.value && Qe.value && ["left", "right"].includes(tt.value) ? { gridTemplateColumns: tt.value === "left" ? `${at(rt.value)}px minmax(0, 1fr)` : `minmax(0, 1fr) ${at(rt.value)}px` } : void 0), at = (e) => Math.max(200, Math.min(e, Ve.value - 200)), ot;
+		function st(e) {
+			e.button === 0 && (e.preventDefault(), ot = {
 				x: e.clientX,
 				width: e.currentTarget.parentElement.getBoundingClientRect().width
 			}, e.currentTarget.setPointerCapture(e.pointerId));
 		}
-		function it(e) {
-			nt && ($e.value = tt(nt.width + (e.clientX - nt.x) * (Ze.value === "left" ? 1 : -1)));
+		function ct(e) {
+			ot && (rt.value = at(ot.width + (e.clientX - ot.x) * (tt.value === "left" ? 1 : -1)));
 		}
-		function at() {
-			nt = null;
+		function lt() {
+			ot = null;
 		}
-		function ot(e) {
-			$e.value = tt(($e.value || Le.value * .32) + e * (Ze.value === "left" ? 1 : -1));
+		function ut(e) {
+			rt.value = at((rt.value || Ve.value * .32) + e * (tt.value === "left" ? 1 : -1));
 		}
-		let st = N(() => r.config.readOnly ? "readonly" : r.config.selectionUseData || "readonly"), ct = window.SmartBrowserPicker?.extensions?.() || {
+		let dt = N(() => r.config.readOnly ? "readonly" : r.config.selectionUseData || "readonly"), ft = window.SmartBrowserPicker?.extensions?.() || {
 			editors: {},
 			previewActions: []
-		}, lt = o(ct.previewActions), ut = window.SmartBrowserPicker?.subscribePreviewActions?.((e) => {
-			lt.value = e;
+		}, pt = o(ft.previewActions), mt = window.SmartBrowserPicker?.subscribePreviewActions?.((e) => {
+			pt.value = e;
 		});
-		p(() => ut?.());
-		let dt = /* @__PURE__ */ new Map();
-		async function ft(e, t = {}) {
+		p(() => mt?.());
+		let ht = /* @__PURE__ */ new Map();
+		async function gt(e, t = {}) {
 			let n = JSON.stringify([e.adapter, t.browseRoot || ""]);
-			return dt.has(n) || dt.set(n, new Da({
+			return ht.has(n) || ht.set(n, new Oa({
 				...r.config,
 				adapter: e.adapter,
 				mode: "select",
 				browseRoot: t.browseRoot || null,
 				flatScope: null
-			})), (await dt.get(n).collection([e.id])).resources[0];
+			})), (await ht.get(n).collection([e.id])).resources[0];
 		}
-		let pt = (e) => (r.model.revision?.value, r.model.getItems().find((t) => t.selection && B(t.selection) === z(e))?.usage || {}), mt = N(() => (r.model.revision?.value, fn({
+		let _t = (e) => (r.model.revision?.value, r.model.getItems().find((t) => t.selection && B(t.selection) === z(e))?.usage || {}), vt = N(() => (r.model.revision?.value, fn({
 			consumer: r.config.consumer,
 			usageCapabilities: r.config.usageCapabilities,
 			profile: r.config.selectionProfile || {},
-			initialUsage: Object.fromEntries(r.model.resources.value.map((e) => [z(e), pt(e)])),
-			editors: ct.editors,
-			resolveReference: ft
-		}))), ht = o({}), gt = o({}), Q = N(() => {
+			initialUsage: Object.fromEntries(r.model.resources.value.map((e) => [z(e), _t(e)])),
+			editors: ft.editors,
+			resolveReference: gt
+		}))), yt = o({}), bt = o({}), Q = N(() => {
 			let e = r.model.resources.value.map((e) => {
-				let t = Gt(e, pt(e)), n = gt.value[z(e)];
+				let t = Gt(e, _t(e)), n = bt.value[z(e)];
 				return r.config.selectedResources ? {
 					...tr({
 						...t,
-						effectiveThumbnail: ht.value[z(e)],
+						effectiveThumbnail: yt.value[z(e)],
 						effectiveThumbnailResource: n,
 						imageCrop: n?.imageCrop || e.imageCrop
 					}, a.presentation),
 					selectionPath: ee.value[z(e)] || (P.value[z(e)] ? r.t("COM_SMARTBROWSER_ADDRESS_UNAVAILABLE") : "")
 				} : t;
 			});
-			return r.config.selectedResources && a.sortBy !== "collectionOrder" ? or(e, a.sortBy, a.sortDirection) : e;
+			return r.config.selectedResources && a.sortBy !== "collectionOrder" ? sr(e, a.sortBy, a.sortDirection, Me.value) : e;
 		});
 		w(() => [
 			r.model.resources.value,
@@ -4380,124 +4409,124 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 			immediate: !0,
 			deep: !0
 		});
-		let $ = N(() => Q.value.find((e) => z(e) === a.focusedId) || Q.value[0] || null), _t = N(() => Q.value.findIndex((e) => z(e) === z($.value)));
-		function vt(e) {
-			let t = Q.value[_t.value + e];
+		let $ = N(() => Q.value.find((e) => z(e) === a.focusedId) || Q.value[0] || null), xt = N(() => Q.value.findIndex((e) => z(e) === z($.value)));
+		function St(e) {
+			let t = Q.value[xt.value + e];
 			t && r.model.browser.focus(t);
 		}
-		let yt = N(() => a.selectedIds), bt = N(() => r.config.multiple === !1 ? Q.value.map(z) : yt.value);
+		let Ct = N(() => a.selectedIds), wt = N(() => r.config.multiple === !1 ? Q.value.map(z) : Ct.value);
 		w(() => r.config.multiple === !1 ? z(Q.value[0]) : null, (e) => {
 			e && (a.selectedIds = [e]);
 		}, { immediate: !0 });
-		let xt = N(() => st.value === "hidden" ? [] : mt.value.definitions($.value).filter((e) => e.presentation !== "hidden")), St = o(0), Ct = 0, wt = N(() => (St.value, {
-			...pt($.value),
-			...mt.value.get($.value)
-		})), Tt = o({});
-		function Et(e, t) {
+		let Tt = N(() => dt.value === "hidden" ? [] : vt.value.definitions($.value).filter((e) => e.presentation !== "hidden")), Et = o(0), Dt = 0, Ot = N(() => (Et.value, {
+			..._t($.value),
+			...vt.value.get($.value)
+		})), kt = o({});
+		function At(e, t) {
 			r.model.browser.toggle(e, t);
 		}
-		async function Dt(e, t) {
+		async function jt(e, t) {
 			let n = $.value;
-			if (!n || st.value !== "editable") return;
-			let i = mt.value, a = ++Ct;
-			i.set(n, e, t), St.value++;
+			if (!n || dt.value !== "editable") return;
+			let i = vt.value, a = ++Dt;
+			i.set(n, e, t), Et.value++;
 			let o = {
-				...pt(n),
+				..._t(n),
 				...i.get(n)
 			}, s = await i.validate([n]);
-			a === Ct && i === mt.value && (z($.value) === z(n) && (Tt.value = s.errors[z(n)] || {}), s.valid && r.model.setUsage(n, o));
+			a === Dt && i === vt.value && (z($.value) === z(n) && (kt.value = s.errors[z(n)] || {}), s.valid && r.model.setUsage(n, o));
 		}
-		let Ot = N(() => {
+		let Mt = N(() => {
 			let e = $.value, t = () => nr(e);
-			return wi({
+			return Ti({
 				resource: e,
-				isReadOnly: st.value !== "editable",
-				fieldElement: Ie.value?.closest(".sb-selection-field") || null,
+				isReadOnly: dt.value !== "editable",
+				fieldElement: Be.value?.closest(".sb-selection-field") || null,
 				profile: r.config.selectionProfile || {},
-				values: wt.value,
+				values: Ot.value,
 				getValues: () => ({
-					...pt(e),
-					...mt.value.get(e)
+					..._t(e),
+					...vt.value.get(e)
 				}),
-				getAddress: () => (r.config.nativeImage || r.config.nativePreview ? r.config.nativeAddress : void 0) ?? pt(e)["ext.address"] ?? nr(e),
+				getAddress: () => (r.config.nativeImage || r.config.nativePreview ? r.config.nativeAddress : void 0) ?? _t(e)["ext.address"] ?? nr(e),
 				getSelectionAddress: () => ee.value[z(e)] || "",
 				getDefaultAddress: t,
 				resetAddress: () => {
-					if (z($.value) === z(e)) return r.config.nativeImage || r.config.nativePreview ? (r.config.nativeAddress = t(), Dt("ext.address", r.config.nativeAddress)) : Dt("ext.address", null);
+					if (z($.value) === z(e)) return r.config.nativeImage || r.config.nativePreview ? (r.config.nativeAddress = t(), jt("ext.address", r.config.nativeAddress)) : jt("ext.address", null);
 				},
 				setAddress: (t) => {
-					if (z($.value) === z(e)) return r.config.nativeAddress = String(t || ""), Dt("ext.address", r.config.nativeAddress);
+					if (z($.value) === z(e)) return r.config.nativeAddress = String(t || ""), jt("ext.address", r.config.nativeAddress);
 				},
 				isCurrent: () => z($.value) === z(e),
 				setValue: (t, n) => {
-					if (z($.value) === z(e)) return Dt(t, n);
+					if (z($.value) === z(e)) return jt(t, n);
 				},
 				refresh: () => r.model.refresh(),
 				selectResource: (e) => window.SmartBrowserPicker.open(e)
 			});
-		}), kt = N(() => lt.value.filter((e) => {
+		}), Nt = N(() => pt.value.filter((e) => {
 			try {
-				return $.value && (st.value === "editable" || e.allowReadOnly === !0) && (!e.applies || e.applies(Ot.value));
+				return $.value && (dt.value === "editable" || e.allowReadOnly === !0) && (!e.applies || e.applies(Mt.value));
 			} catch {
 				return !1;
 			}
-		})), At, jt = 0;
+		})), Pt, Ft = 0;
 		return w(() => [r.model.resources.value, r.model.revision?.value], async () => {
-			let e = ++jt, t = {}, n = {};
+			let e = ++Ft, t = {}, n = {};
 			for (let e of r.model.resources.value) {
-				let r = pt(e), i = Wt(mt.value.definitions(e)).find((e) => r[e.key]);
+				let r = _t(e), i = Wt(vt.value.definitions(e)).find((e) => r[e.key]);
 				if (i) try {
-					n[z(e)] = await Zt(i, r[i.key], ft), t[z(e)] = qt(n[z(e)]);
+					n[z(e)] = await Zt(i, r[i.key], gt), t[z(e)] = qt(n[z(e)]);
 				} catch {}
 			}
-			e === jt && (ht.value = t, gt.value = n);
+			e === Ft && (yt.value = t, bt.value = n);
 		}, { immediate: !0 }), n(() => {
-			At = new ResizeObserver(() => {
-				Le.value = Ie.value.getBoundingClientRect().width, Ke();
-			}), At.observe(Ie.value), At.observe(Re.value);
+			Pt = new ResizeObserver(() => {
+				Ve.value = Be.value.getBoundingClientRect().width, Xe();
+			}), Pt.observe(Be.value), Pt.observe(He.value);
 		}), p(() => {
-			At?.disconnect(), jt++, dt.forEach((e) => e.destroy());
+			Pt?.disconnect(), Ft++, ht.forEach((e) => e.destroy());
 		}), p(() => {
-			de.destroy(), fe.forEach(({ driver: e, api: t }) => {
+			he.destroy(), ge.forEach(({ driver: e, api: t }) => {
 				e.destroy(), t.destroy();
 			});
 		}), (n, r) => (m(), D("section", {
 			ref_key: "control",
-			ref: Ie,
+			ref: Be,
 			class: I(["smartbrowser smartbrowser-collection", {
 				"is-compact": e.config.layout === "compact",
 				"is-selected-resources": e.config.selectedResources,
-				"is-single-selection": q.value && ["top", "bottom"].includes(Ze.value)
+				"is-single-selection": q.value && ["top", "bottom"].includes(tt.value)
 			}]),
 			"aria-label": e.t("COM_SMARTBROWSER_COLLECTION_TITLE"),
 			"aria-busy": f(a).loading || f(a).busy
 		}, [
-			y("div", qa, [
-				f(a).error ? (m(), D("p", Ja, h(f(a).error), 1)) : A("", !0),
+			y("div", Ja, [
+				f(a).error ? (m(), D("p", Ya, h(f(a).error), 1)) : A("", !0),
 				y("div", {
-					class: I(["sb-selected-layout", [`panel-${Ze.value}`, {
-						"panel-open": Je.value && e.config.informationPanel !== !1,
+					class: I(["sb-selected-layout", [`panel-${tt.value}`, {
+						"panel-open": Qe.value && e.config.informationPanel !== !1,
 						"is-collapsed": q.value && !X.value
 					}]]),
-					style: t(X.value ? et.value : void 0)
-				}, [y("div", { class: I(["sb-selected-items", `view-${f(a).activeView}`]) }, [q.value ? (m(), D("div", Ya, [y("button", {
+					style: t(X.value ? it.value : void 0)
+				}, [y("div", { class: I(["sb-selected-items", `view-${f(a).activeView}`]) }, [q.value ? (m(), D("div", Xa, [y("button", {
 					type: "button",
 					class: "sb-collection-count-toggle",
 					"aria-expanded": X.value,
 					onClick: oe
-				}, [y("span", { class: I(X.value ? "fas fa-chevron-up" : "fas fa-chevron-down") }, null, 2), S(h(e.t("COM_SMARTBROWSER_COLLECTION_TITLE")) + ": " + h(e.model.getItems().length), 1)], 8, Xa)])) : A("", !0), l(y("div", Za, [y("header", Qa, [
+				}, [y("span", { class: I(X.value ? "fas fa-chevron-up" : "fas fa-chevron-down") }, null, 2), S(h(e.t("COM_SMARTBROWSER_COLLECTION_TITLE")) + ": " + h(e.model.getItems().length), 1)], 8, Za)])) : A("", !0), l(y("div", Qa, [y("header", $a, [
 					l(y("button", {
 						class: "resource-icon-button sb-toolbar-scroll",
 						type: "button",
-						disabled: !Be.value,
+						disabled: !We.value,
 						"aria-label": e.t("COM_SMARTBROWSER_SCROLL_BACK"),
-						onClick: r[0] ||= (e) => qe(-1)
-					}, [...r[19] ||= [y("span", { class: "fas fa-chevron-left" }, null, -1)]], 8, $a), [[g, ze.value]]),
+						onClick: r[0] ||= (e) => Ze(-1)
+					}, [...r[19] ||= [y("span", { class: "fas fa-chevron-left" }, null, -1)]], 8, eo), [[g, Ue.value]]),
 					y("div", {
 						ref_key: "toolbar",
-						ref: Re,
+						ref: He,
 						class: "resource-view-controls",
-						onScroll: Ke
+						onScroll: Xe
 					}, [
 						se.value ? (m(), D("button", {
 							key: 0,
@@ -4510,29 +4539,29 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 						}, [...r[20] ||= [y("span", {
 							class: "fas fa-plus",
 							"aria-hidden": "true"
-						}, null, -1)]], 8, eo)) : A("", !0),
+						}, null, -1)]], 8, to)) : A("", !0),
 						e.model.canRemove ? (m(), D("button", {
 							key: 1,
 							class: "resource-icon-button",
 							type: "button",
-							disabled: !bt.value.length || f(a).loading || f(a).busy,
+							disabled: !wt.value.length || f(a).loading || f(a).busy,
 							title: e.t("COM_SMARTBROWSER_COLLECTION_REMOVE"),
 							"aria-label": e.t("COM_SMARTBROWSER_COLLECTION_REMOVE"),
-							onClick: r[1] ||= (t) => e.model.remove(bt.value)
+							onClick: r[1] ||= (t) => e.model.remove(wt.value)
 						}, [...r[21] ||= [y("span", {
 							class: "fas fa-minus",
 							"aria-hidden": "true"
-						}, null, -1)]], 8, to)) : A("", !0),
-						_e.value ? (m(), D("button", {
+						}, null, -1)]], 8, no)) : A("", !0),
+						xe.value ? (m(), D("button", {
 							key: 2,
 							class: "resource-icon-button",
 							type: "button",
-							disabled: !$.value || !Ce(_e.value, [$.value]),
-							title: e.t(_e.value.label),
-							"aria-label": e.t(_e.value.label),
-							onClick: r[2] ||= (e) => Ee(_e.value, $.value)
-						}, [x(Tn, { icon: _e.value.icon }, null, 8, ["icon"])], 8, no)) : A("", !0),
-						e.model.canOrder && f(a).sortBy === "collectionOrder" ? (m(), b(Yr, {
+							disabled: !$.value || !De(xe.value, [$.value]),
+							title: e.t(xe.value.label),
+							"aria-label": e.t(xe.value.label),
+							onClick: r[2] ||= (e) => Ae(xe.value, $.value)
+						}, [x(Tn, { icon: xe.value.icon }, null, 8, ["icon"])], 8, ro)) : A("", !0),
+						e.model.canOrder && f(a).sortBy === "collectionOrder" ? (m(), b(Xr, {
 							key: 3,
 							enabled: !f(a).loading && !f(a).busy && f(a).selectedIds.length > 0,
 							t: e.t,
@@ -4549,21 +4578,21 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 							disabled: Q.value.length < 2 || f(a).busy || f(a).loading,
 							title: e.t("COM_SMARTBROWSER_COLLECTION_SORT"),
 							"aria-label": e.t("COM_SMARTBROWSER_COLLECTION_SORT"),
-							onClick: r[3] ||= (e) => je.value.open()
-						}, [...r[22] ||= [y("span", { class: "fas fa-sort" }, null, -1)]], 8, ro)) : A("", !0),
+							onClick: r[3] ||= (e) => Fe.value.open()
+						}, [...r[22] ||= [y("span", { class: "fas fa-sort" }, null, -1)]], 8, io)) : A("", !0),
 						y("span", {
 							ref_key: "toolbarExtraHost",
-							ref: He
+							ref: Ke
 						}, null, 512),
 						e.config.selectedResources ? (m(), D("button", {
 							key: 5,
 							type: "button",
 							class: "resource-icon-button",
-							disabled: !yt.value.length || f(a).loading || f(a).busy,
+							disabled: !Ct.value.length || f(a).loading || f(a).busy,
 							title: e.t("COM_SMARTBROWSER_COPY_ADDRESSES"),
 							"aria-label": e.t("COM_SMARTBROWSER_COPY_ADDRESSES"),
 							onClick: r[4] ||= (e) => K()
-						}, [...r[23] ||= [y("span", { class: "fas fa-copy" }, null, -1)]], 8, io)) : A("", !0),
+						}, [...r[23] ||= [y("span", { class: "fas fa-copy" }, null, -1)]], 8, ao)) : A("", !0),
 						e.config.selectedResources && e.model.referenceItems && !e.config.readOnly ? (m(), D("button", {
 							key: 6,
 							type: "button",
@@ -4572,11 +4601,11 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 							title: e.t("COM_SMARTBROWSER_IMPORT_ADDRESSES"),
 							"aria-label": e.t("COM_SMARTBROWSER_IMPORT_ADDRESSES"),
 							onClick: W
-						}, [...r[24] ||= [y("span", { class: "fas fa-paste" }, null, -1)]], 8, ao)) : A("", !0),
-						f(a).activeView === "grid" && (e.config.selectedResources || e.config.layout !== "compact") ? (m(), b(ci, {
+						}, [...r[24] ||= [y("span", { class: "fas fa-paste" }, null, -1)]], 8, oo)) : A("", !0),
+						f(a).activeView === "grid" && (e.config.selectedResources || e.config.layout !== "compact") ? (m(), b(li, {
 							key: 7,
 							alignment: "start",
-							fields: De.value,
+							fields: je.value,
 							"sort-by": f(a).sortBy,
 							"sort-direction": f(a).sortDirection,
 							"default-value": e.config.allowOrdering === !1 ? null : "collectionOrder",
@@ -4593,20 +4622,20 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 							"default-value",
 							"t"
 						])) : A("", !0),
-						e.config.selectedResources && f(a).activeView === "details" ? (m(), b(ni, {
+						e.config.selectedResources && f(a).activeView === "details" ? (m(), b(ri, {
 							key: 8,
-							columns: Oe.value,
+							columns: Me.value,
 							"hidden-columns": f(a).hiddenColumns,
 							"shown-columns": f(a).shownColumns,
 							t: e.t,
-							onToggleColumn: Ae
+							onToggleColumn: Pe
 						}, null, 8, [
 							"columns",
 							"hidden-columns",
 							"shown-columns",
 							"t"
 						])) : A("", !0),
-						(m(), D(v, null, i(Pe, (t) => y("button", {
+						(m(), D(v, null, i(Re, (t) => y("button", {
 							key: t.id,
 							class: I(["resource-icon-button", { active: f(a).activeView === t.id }]),
 							type: "button",
@@ -4617,7 +4646,7 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 						}, [y("span", {
 							class: I(t.icon),
 							"aria-hidden": "true"
-						}, null, 2)], 10, oo)), 64)),
+						}, null, 2)], 10, so)), 64)),
 						e.config.informationPanel !== !1 && e.config.selectedResources ? (m(), D("button", {
 							key: 9,
 							class: I(["resource-icon-button", {
@@ -4626,46 +4655,46 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 							}]),
 							type: "button",
 							"data-info-state": Z.value,
-							"aria-pressed": Je.value,
+							"aria-pressed": Qe.value,
 							title: e.t("COM_SMARTBROWSER_USAGE_INFO"),
 							"aria-label": e.t("COM_SMARTBROWSER_USAGE_INFO"),
 							onClick: ae
 						}, [...r[25] ||= [y("span", {
 							class: "fas fa-info-circle",
 							"aria-hidden": "true"
-						}, null, -1)]], 10, so)) : A("", !0)
+						}, null, -1)]], 10, co)) : A("", !0)
 					], 544),
 					l(y("button", {
 						class: "resource-icon-button sb-toolbar-scroll",
 						type: "button",
-						disabled: !Ve.value,
+						disabled: !Ge.value,
 						"aria-label": e.t("COM_SMARTBROWSER_SCROLL_FORWARD"),
-						onClick: r[7] ||= (e) => qe(1)
-					}, [...r[26] ||= [y("span", { class: "fas fa-chevron-right" }, null, -1)]], 8, co), [[g, ze.value]])
-				]), y("div", lo, [e.model.resources.value.length ? (m(), b(u(f(a).activeView === "details" ? Ta : Ui), {
+						onClick: r[7] ||= (e) => Ze(1)
+					}, [...r[26] ||= [y("span", { class: "fas fa-chevron-right" }, null, -1)]], 8, lo), [[g, Ue.value]])
+				]), y("div", uo, [e.model.resources.value.length ? (m(), b(u(f(a).activeView === "details" ? Ea : Wi), {
 					key: 1,
 					resources: Q.value,
-					"selected-ids": yt.value,
+					"selected-ids": Ct.value,
 					"focused-id": f(a).focusedId,
-					"all-selected": Fe.value,
+					"all-selected": ze.value,
 					"selection-controls": e.config.multiple !== !1,
 					options: f(a).viewOptions,
-					actions: ge.value,
-					"action-available": Ce,
-					"default-action": we,
-					"preview-action": Te,
-					"grid-fields": e.config.selectedResources ? [...f(a).presentation.gridFields || [], ...ke.value.filter((e) => e.defaultVisible === !1)] : f(a).presentation.gridFields || [],
-					columns: ke.value,
+					actions: be.value,
+					"action-available": De,
+					"default-action": Oe,
+					"preview-action": ke,
+					"grid-fields": e.config.selectedResources ? [...f(a).presentation.gridFields || [], ...Ne.value.filter((e) => e.defaultVisible === !1)] : f(a).presentation.gridFields || [],
+					columns: Ne.value,
 					"sort-by": f(a).sortBy,
 					"sort-direction": f(a).sortDirection,
-					"sort-fields": De.value,
+					"sort-fields": je.value,
 					"ordering-field": e.config.allowOrdering === !1 ? void 0 : "collectionOrder",
 					t: e.t,
-					onSelect: Et,
+					onSelect: At,
 					onSelectAll: e.model.browser.selectAll,
 					onFocus: e.model.browser.focus,
-					onAction: Ee,
-					onSort: Ne
+					onAction: Ae,
+					onSort: Le
 				}, null, 40, [
 					"resources",
 					"selected-ids",
@@ -4683,75 +4712,75 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 					"t",
 					"onSelectAll",
 					"onFocus"
-				])) : (m(), D("div", uo, [y("span", null, h(e.t(f(a).loading ? "COM_SMARTBROWSER_LOADING" : "COM_SMARTBROWSER_COLLECTION_EMPTY")), 1), se.value && (!Je.value || !Qe.value) ? (m(), D("button", {
+				])) : (m(), D("div", fo, [y("span", null, h(e.t(f(a).loading ? "COM_SMARTBROWSER_LOADING" : "COM_SMARTBROWSER_COLLECTION_EMPTY")), 1), se.value && (!Qe.value || !nt.value) ? (m(), D("button", {
 					key: 0,
 					type: "button",
 					class: "btn btn-outline-secondary",
 					disabled: !le.value,
 					onClick: ue
-				}, [r[27] ||= y("span", { class: "fas fa-plus" }, null, -1), S(" " + h(e.t("COM_SMARTBROWSER_SELECT_RESOURCE")), 1)], 8, fo)) : A("", !0)]))])], 512), [[g, !q.value || X.value]])], 2), e.config.selectedResources && e.config.informationPanel !== !1 ? l((m(), D("div", po, [
-					e.config.multiple !== !1 && ["top", "bottom"].includes(Ze.value) && Q.value.length > 1 ? (m(), D("div", mo, [y("button", {
+				}, [r[27] ||= y("span", { class: "fas fa-plus" }, null, -1), S(" " + h(e.t("COM_SMARTBROWSER_SELECT_RESOURCE")), 1)], 8, po)) : A("", !0)]))])], 512), [[g, !q.value || X.value]])], 2), e.config.selectedResources && e.config.informationPanel !== !1 ? l((m(), D("div", mo, [
+					e.config.multiple !== !1 && ["top", "bottom"].includes(tt.value) && Q.value.length > 1 ? (m(), D("div", ho, [y("button", {
 						type: "button",
 						class: "resource-icon-button",
-						disabled: _t.value <= 0,
+						disabled: xt.value <= 0,
 						"aria-label": e.t("COM_SMARTBROWSER_PREVIOUS_RESOURCE"),
-						onClick: r[8] ||= (e) => vt(-1)
-					}, [r[28] ||= y("span", { class: "fas fa-chevron-left" }, null, -1), _t.value > 0 ? (m(), D("small", go, h(_t.value), 1)) : A("", !0)], 8, ho), y("button", {
+						onClick: r[8] ||= (e) => St(-1)
+					}, [r[28] ||= y("span", { class: "fas fa-chevron-left" }, null, -1), xt.value > 0 ? (m(), D("small", _o, h(xt.value), 1)) : A("", !0)], 8, go), y("button", {
 						type: "button",
 						class: "resource-icon-button",
-						disabled: _t.value >= Q.value.length - 1,
+						disabled: xt.value >= Q.value.length - 1,
 						"aria-label": e.t("COM_SMARTBROWSER_NEXT_RESOURCE"),
-						onClick: r[9] ||= (e) => vt(1)
-					}, [_t.value < Q.value.length - 1 ? (m(), D("small", vo, h(_t.value + 2), 1)) : A("", !0), r[29] ||= y("span", { class: "fas fa-chevron-right" }, null, -1)], 8, _o)])) : A("", !0),
-					X.value && ["left", "right"].includes(Ze.value) ? (m(), D("div", {
+						onClick: r[9] ||= (e) => St(1)
+					}, [xt.value < Q.value.length - 1 ? (m(), D("small", yo, h(xt.value + 2), 1)) : A("", !0), r[29] ||= y("span", { class: "fas fa-chevron-right" }, null, -1)], 8, vo)])) : A("", !0),
+					X.value && ["left", "right"].includes(tt.value) ? (m(), D("div", {
 						key: 1,
 						class: "sb-panel-resize",
 						role: "separator",
 						tabindex: "0",
 						"aria-orientation": "vertical",
 						"aria-label": e.t("COM_SMARTBROWSER_RESIZE_INFO"),
-						"aria-valuenow": Math.round($e.value || Le.value * .32),
-						onPointerdown: rt,
-						onPointermove: it,
-						onPointerup: at,
-						onPointercancel: at,
-						onKeydown: [r[10] ||= k(M((e) => ot(-16), ["prevent"]), ["left"]), r[11] ||= k(M((e) => ot(16), ["prevent"]), ["right"])],
-						onDblclick: r[12] ||= (e) => $e.value = 0
-					}, null, 40, yo)) : A("", !0),
-					e.config.selectedResources && e.config.informationPanel !== !1 ? l((m(), b(Gr, {
+						"aria-valuenow": Math.round(rt.value || Ve.value * .32),
+						onPointerdown: st,
+						onPointermove: ct,
+						onPointerup: lt,
+						onPointercancel: lt,
+						onKeydown: [r[10] ||= k(M((e) => ut(-16), ["prevent"]), ["left"]), r[11] ||= k(M((e) => ut(16), ["prevent"]), ["right"])],
+						onDblclick: r[12] ||= (e) => rt.value = 0
+					}, null, 40, bo)) : A("", !0),
+					e.config.selectedResources && e.config.informationPanel !== !1 ? l((m(), b(Kr, {
 						key: 2,
 						"selection-only": "",
 						resource: $.value,
 						fields: f(a).presentation.infoFields,
 						t: e.t,
 						address: ee.value[f(z)($.value)] || "",
-						"usage-mode": st.value,
-						"usage-definitions": xt.value,
-						"usage-values": wt.value,
-						"usage-errors": Tt.value,
-						"usage-editors": f(ct).editors,
-						"resolve-reference": ft,
-						"preview-actions": kt.value,
-						"selection-actions": ve.value,
-						"allow-add": se.value && Qe.value,
-						"allow-quick-add": se.value && Qe.value && !X.value,
+						"usage-mode": dt.value,
+						"usage-definitions": Tt.value,
+						"usage-values": Ot.value,
+						"usage-errors": kt.value,
+						"usage-editors": f(ft).editors,
+						"resolve-reference": gt,
+						"preview-actions": Nt.value,
+						"selection-actions": Se.value,
+						"allow-add": se.value && nt.value,
+						"allow-quick-add": se.value && nt.value && !X.value,
 						"add-disabled": !le.value,
-						"can-preview": !!ye.value,
-						"preview-context": Ot.value,
+						"can-preview": !!Ce.value,
+						"preview-context": Mt.value,
 						"native-preview": e.config.nativePreview,
 						onSelectionAdd: ue,
-						onSelectionAction: r[13] ||= (e) => Ee(e, $.value),
-						onPreview: r[14] ||= (e) => Ee(ye.value, $.value),
-						onUsageChange: Dt
+						onSelectionAction: r[13] ||= (e) => Ae(e, $.value),
+						onPreview: r[14] ||= (e) => Ae(Ce.value, $.value),
+						onUsageChange: jt
 					}, {
 						"empty-actions": c(() => [y("span", {
 							ref_key: "emptyExtraHost",
-							ref: Ue,
+							ref: qe,
 							class: "sb-preview-host-actions"
 						}, null, 512)]),
 						"quick-actions": c(() => [y("span", {
 							ref_key: "quickExtraHost",
-							ref: We,
+							ref: Je,
 							class: "sb-preview-host-actions"
 						}, null, 512)]),
 						_: 1
@@ -4773,26 +4802,26 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 						"can-preview",
 						"preview-context",
 						"native-preview"
-					])), [[g, Je.value]]) : A("", !0),
-					$.value && P.value[f(z)($.value)] ? (m(), D("p", bo, h(P.value[f(z)($.value)]), 1)) : A("", !0)
-				], 512)), [[g, Je.value]]) : A("", !0)], 6),
-				e.config.showCount !== !1 && !q.value ? (m(), D("footer", xo, h(e.t("COM_SMARTBROWSER_COLLECTION_TITLE")) + ": " + h(e.model.getItems().length), 1)) : A("", !0),
+					])), [[g, Qe.value]]) : A("", !0),
+					$.value && P.value[f(z)($.value)] ? (m(), D("p", xo, h(P.value[f(z)($.value)]), 1)) : A("", !0)
+				], 512)), [[g, Qe.value]]) : A("", !0)], 6),
+				e.config.showCount !== !1 && !q.value ? (m(), D("footer", So, h(e.t("COM_SMARTBROWSER_COLLECTION_TITLE")) + ": " + h(e.model.getItems().length), 1)) : A("", !0),
 				(m(), b(E, {
-					to: Ge.value || "body",
-					disabled: !Ge.value
+					to: Ye.value || "body",
+					disabled: !Ye.value
 				}, [r[30] ||= y("span", { class: "sb-collection-extra-buttons" }, null, -1)], 8, ["to", "disabled"]))
 			]),
 			e.config.selectedResources && e.model.canOrder && e.config.multiple !== !1 ? (m(), b(zt, {
 				key: 0,
 				ref_key: "collectionSort",
-				ref: je,
+				ref: Fe,
 				"collection-only": "",
 				selection: Q.value,
 				adapter: e.config.adapter || "mixed",
-				"sort-fields": De.value,
+				"sort-fields": je.value,
 				"ordering-available": "",
 				t: e.t,
-				onApply: Me
+				onApply: Ie
 			}, null, 8, [
 				"selection",
 				"adapter",
@@ -4805,7 +4834,7 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 				class: "resource-batch-preview-dialog sb-address-dialog",
 				"aria-label": e.t("COM_SMARTBROWSER_IMPORT_ADDRESSES"),
 				onCancel: r[18] ||= M((e) => !U.value && R.value.close(), ["prevent"])
-			}, [y("div", Co, [
+			}, [y("div", wo, [
 				y("label", {
 					for: ne,
 					class: "form-label"
@@ -4817,28 +4846,28 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 					rows: "7",
 					maxlength: "4194304",
 					disabled: U.value
-				}, null, 8, wo), [[C, V.value]]),
-				e.config.multiple === !1 ? A("", !0) : (m(), D("label", To, [l(y("input", {
+				}, null, 8, To), [[C, V.value]]),
+				e.config.multiple === !1 ? A("", !0) : (m(), D("label", Eo, [l(y("input", {
 					"onUpdate:modelValue": r[16] ||= (e) => re.value = e,
 					type: "checkbox",
 					disabled: U.value
-				}, null, 8, Eo), [[O, re.value]]), S(" " + h(e.t("COM_SMARTBROWSER_ADDRESS_APPEND")), 1)])),
-				H.value ? (m(), D("p", Do, h(H.value), 1)) : A("", !0),
-				y("div", Oo, [y("button", {
+				}, null, 8, Do), [[O, re.value]]), S(" " + h(e.t("COM_SMARTBROWSER_ADDRESS_APPEND")), 1)])),
+				H.value ? (m(), D("p", Oo, h(H.value), 1)) : A("", !0),
+				y("div", ko, [y("button", {
 					type: "button",
 					class: "btn btn-primary",
 					disabled: U.value,
 					onClick: G
-				}, h(e.t("COM_SMARTBROWSER_IMPORT")), 9, ko), y("button", {
+				}, h(e.t("COM_SMARTBROWSER_IMPORT")), 9, Ao), y("button", {
 					type: "button",
 					class: "btn btn-secondary",
 					disabled: U.value,
 					onClick: r[17] ||= (e) => R.value.close()
-				}, h(e.t("JCANCEL")), 9, Ao)])
-			])], 40, So)
-		], 10, Ka));
+				}, h(e.t("JCANCEL")), 9, jo)])
+			])], 40, Co)
+		], 10, qa));
 	}
-}, Mo = (e, t) => (n, r) => {
+}, No = (e, t) => (n, r) => {
 	if (e === "ordering" && n.type === "article" && r.type === "article" && n.parentId !== r.parentId && n.metadata?.locationPath && r.metadata?.locationPath) {
 		let e = n.metadata.locationPath.localeCompare(r.metadata.locationPath);
 		if (e) return t === "asc" ? e : -e;
@@ -4848,7 +4877,7 @@ var Ka = ["aria-label", "aria-busy"], qa = { class: "resource-browser" }, Ja = {
 };
 //#endregion
 //#region resources/js/core/createBrowserState.js
-function No({ options: e, api: t, persistence: n, viewRegistry: r }) {
+function Po({ options: e, api: t, persistence: n, viewRegistry: r }) {
 	let i = e.pickerContext || e.selectionHost, o = !!i?.collectionMode, s = (o || e.mode === "select") && e.multiple === !1 ? 1 : i?.maxSelections ?? e.maxSelections ?? 500, c = o ? i.getCollectionSnapshot() : null, l = {
 		loadingMode: "inherit",
 		pageSize: null
@@ -4890,7 +4919,7 @@ function No({ options: e, api: t, persistence: n, viewRegistry: r }) {
 	x.filters = {
 		...x.filters || {},
 		...e.initialFilters || {}
-	}, Array.isArray(x.hiddenColumns) || (x.hiddenColumns = []), Array.isArray(x.shownColumns) || (x.shownColumns = []), x.pageSize = u.pageSize, e.currentNode && (x.selectedNode = e.currentNode), e.defaultView && (x.activeView = e.defaultView), r.has(x.activeView) || (x.activeView = "grid");
+	}, Array.isArray(x.hiddenColumns) || (x.hiddenColumns = []), Array.isArray(x.shownColumns) || (x.shownColumns = []), x.pageSize = u.pageSize, e.adapter?.startsWith("flat-") ? x.selectedNode = b.selectedNode : e.currentNode && (x.selectedNode = e.currentNode), e.defaultView && (x.activeView = e.defaultView), r.has(x.activeView) || (x.activeView = "grid");
 	let S = a({
 		...x,
 		roots: e.roots,
@@ -4922,22 +4951,22 @@ function No({ options: e, api: t, persistence: n, viewRegistry: r }) {
 			e.title,
 			e.subtitle,
 			e.metadata?.alias
-		].some((e) => String(e || "").toLocaleLowerCase().includes(t)), r = (S.presentation.navigationOnlyNodes ? [] : S.nodes).map(g).map(di).map(y).filter(n), i = (S.presentation.selectionScoped && e.selectionState && !f ? Object.values(S.virtualResources).filter((e) => e && (e.selection?.adapter || e.adapter || h) === h && e.parentId === S.selectedNode) : S.items).map(g).map(di).map(y).filter(n), a = S.contextItems.map(fi);
+		].some((e) => String(e || "").toLocaleLowerCase().includes(t)), r = (S.presentation.navigationOnlyNodes ? [] : S.nodes).map(g).map(fi).map(y).filter(n), i = (S.presentation.selectionScoped && e.selectionState && !f ? Object.values(S.virtualResources).filter((e) => e && (e.selection?.adapter || e.adapter || h) === h && e.parentId === S.selectedNode) : S.items).map(g).map(fi).map(y).filter(n), a = S.contextItems.map(pi);
 		return f || !S.sortBy ? [
 			...r,
 			...i,
 			...a
 		] : [
-			...r.sort(Mo(S.sortBy, S.sortDirection)),
-			...i.sort(Mo(S.sortBy, S.sortDirection)),
+			...r.sort(No(S.sortBy, S.sortDirection)),
+			...i.sort(No(S.sortBy, S.sortDirection)),
 			...a
 		];
 	}), T = N(() => {
 		let t = e.selectionTarget || "both";
-		return C.value.filter((e) => hi(e, t));
+		return C.value.filter((e) => gi(e, t));
 	}), E = N(() => {
 		let t = e.selectionTarget || "both";
-		return C.value.filter((e) => gi(e, t));
+		return C.value.filter((e) => _i(e, t));
 	}), D = N(() => m ? S.selectedIds.map((e) => C.value.find((t) => z(t) === e) || S.selectedResources[e]).filter(Boolean) : C.value.filter((e) => S.selectedIds.includes(z(e)))), O = N(() => C.value.find((e) => z(e) === S.focusedId) || (m ? S.selectedResources[S.focusedId] : null) || null), k = 0, A = "", j = !1, M = () => JSON.stringify([
 		d,
 		S.search,
@@ -4984,11 +5013,11 @@ function No({ options: e, api: t, persistence: n, viewRegistry: r }) {
 			let i = (e, t) => [...new Map([...e, ...t].map((e) => [z(g(e)), e])).values()];
 			if (S.nodes = s ? i(S.nodes, r.nodes) : r.nodes, S.items = s ? i(S.items, r.items) : r.items, r.presentation?.selectionScoped) for (let e of r.items) {
 				let t = g(e);
-				S.virtualResources[z(t)] = di(t);
+				S.virtualResources[z(t)] = fi(t);
 			}
 			if (m) for (let e of [...r.nodes, ...r.items]) {
 				let t = g(e);
-				S.selectedIds.includes(z(t)) && (S.selectedResources[z(t)] = y(di(t)));
+				S.selectedIds.includes(z(t)) && (S.selectedResources[z(t)] = y(fi(t)));
 			}
 			S.contextItems = s ? i(S.contextItems, r.contextItems || []) : r.contextItems || [], S.loadedCount = (r.presentation?.navigationOnlyNodes ? 0 : S.nodes.length) + S.items.length + S.contextItems.length, S.breadcrumb = r.breadcrumb, S.actions = e.mode === "readonly" ? [] : r.actions, S.presentation = r.presentation || S.presentation, S.sortBy && !(S.presentation.sortFields || []).some((e) => e.id === S.sortBy) && (S.sortBy = "", S.sortDirection = ""), (S.presentation.filters || []).forEach((e) => {
 				S.filters[e.id] === void 0 && (S.filters[e.id] = e.default);
@@ -5029,14 +5058,14 @@ function No({ options: e, api: t, persistence: n, viewRegistry: r }) {
 		return a === !1 && (d = i.mode, S.loadingMode = d, f = i.paged, m = f || p, S.pageSize = i.size), await F(), j = !1, a;
 	}
 	function I(t, n = !0) {
-		if (L(t), !hi(t, e.selectionTarget || "both") || _(t)) return;
+		if (L(t), !gi(t, e.selectionTarget || "both") || _(t)) return;
 		let r = z(t);
 		m && (S.selectedResources[r] = t);
 		let i = S.selectedIds.includes(r);
 		!i && e.multiple && n && S.selectedIds.length >= s || (!e.multiple || !n ? S.selectedIds = i ? [] : [r] : S.selectedIds = i ? S.selectedIds.filter((e) => e !== r) : [...S.selectedIds, r]);
 	}
 	function L(e) {
-		mi(e) && (S.focusedId = z(e));
+		hi(e) && (S.focusedId = z(e));
 	}
 	function V() {
 		m && E.value.forEach((e) => {
@@ -5094,7 +5123,7 @@ function No({ options: e, api: t, persistence: n, viewRegistry: r }) {
 			if (i?.adapter === r && (i.id === t.uniquenessId || i.id.startsWith(t.uniquenessId + "."))) throw Error("COM_SMARTBROWSER_LINK_DUPLICATE");
 		}
 		if (!n && !re(t.type)) throw Error("COM_SMARTBROWSER_LINK_SELECTION_FULL");
-		let l = di({
+		let l = fi({
 			...t,
 			adapter: r,
 			...o ? {
@@ -5142,7 +5171,7 @@ function No({ options: e, api: t, persistence: n, viewRegistry: r }) {
 }
 //#endregion
 //#region resources/js/core/viewRegistry.js
-var Po = () => {
+var Fo = () => {
 	let e = /* @__PURE__ */ new Map();
 	return {
 		register(t) {
@@ -5164,14 +5193,14 @@ var Po = () => {
 			return e.has(t);
 		}
 	};
-}, Fo = (e) => {
+}, Io = (e) => {
 	if (!Array.isArray(e)) throw TypeError("Collection items must be an array.");
 	let t = e.map((e) => e && typeof e == "object" ? e.id : e);
 	if (t.some((e) => !["string", "number"].includes(typeof e) || String(e) === "")) throw TypeError("Invalid collection identifier.");
 	return [...new Set(t.map(String))];
 };
-function Io({ config: e, api: t, notify: n, translate: r }) {
-	let i = e.referenceItems === !0 || !e.adapter || (e.items || []).some((e) => e?.selection || e?.adapter), s = (t) => i ? V(t, e) : Fo(t), c = (e) => i ? B(e.selection) : e, l = () => i ? JSON.parse(JSON.stringify(y)) : [...y], u = d(), f = e.viewPreferenceKey || "supjx.smartbrowser.collection.view", p;
+function Lo({ config: e, api: t, notify: n, translate: r }) {
+	let i = e.referenceItems === !0 || !e.adapter || (e.items || []).some((e) => e?.selection || e?.adapter), s = (t) => i ? V(t, e) : Io(t), c = (e) => i ? B(e.selection) : e, l = () => i ? JSON.parse(JSON.stringify(y)) : [...y], u = d(), f = e.viewPreferenceKey || "supjx.smartbrowser.collection.view", p;
 	try {
 		p = L().getItem(f);
 	} catch {}
@@ -5191,11 +5220,11 @@ function Io({ config: e, api: t, notify: n, translate: r }) {
 				L().setItem(f, e.activeView);
 			} catch {}
 		}
-	}, _ = u.run(() => No({
+	}, _ = u.run(() => Po({
 		options: h,
 		api: t,
 		persistence: g,
-		viewRegistry: Po().register({
+		viewRegistry: Fo().register({
 			id: "grid",
 			component: {}
 		}).register({
@@ -5343,4 +5372,4 @@ function Io({ config: e, api: t, notify: n, translate: r }) {
 	};
 }
 //#endregion
-export { fn as C, nr as S, zt as T, ci as _, Ga as a, Yr as b, Da as c, wi as d, Ci as f, hi as g, di as h, jo as i, Ta as l, xi as m, Po as n, Wa as o, Si as p, No as r, Ua as s, Io as t, Ui as u, ni as v, en as w, Gr as x, $r as y };
+export { fn as C, nr as S, zt as T, li as _, Ka as a, Xr as b, Oa as c, Ti as d, wi as f, gi as g, fi as h, Mo as i, Ea as l, Si as m, Fo as n, Ga as o, Ci as p, Po as r, Wa as s, Lo as t, Wi as u, ri as v, en as w, Kr as x, ei as y };

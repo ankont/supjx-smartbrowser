@@ -202,6 +202,7 @@ final class MenuAdapter implements ResourceAdapterInterface, BrowseRootAwareInte
             [...$this->action('edit', 'JACTION_EDIT', 'fas fa-edit', 'resource', false, true, true), 'defaultOnLeaf' => true],
             $this->action('openLink', 'COM_SMARTBROWSER_OPEN_LINK', 'fas fa-external-link-alt', 'resource', false, true, true),
             $this->action('copyLink', 'COM_SMARTBROWSER_COPY_LINK', 'fas fa-copy', 'resource', false, true, true),
+            $this->action('checkin', 'JTOOLBAR_CHECKIN', 'fas fa-unlock', 'node', false, true),
             $this->action('publish', 'JTOOLBAR_PUBLISH', 'fas fa-check', 'node', false, true, false, false, false, 'publication'),
             $this->action('unpublish', 'COM_SMARTBROWSER_ACTION_UNPUBLISH', 'fas fa-times', 'node', false, true, false, false, false, 'publication'),
             $this->action('trash', 'COM_SMARTBROWSER_ACTION_TRASH', 'fas fa-trash', 'node', false, true, false, false, false, 'trashState'),
@@ -214,6 +215,16 @@ final class MenuAdapter implements ResourceAdapterInterface, BrowseRootAwareInte
     {
         if ($action === 'reorder') return (new OrderingService($this->app))->move($this, $selection, (string) ($payload['direction'] ?? ''), ['menu-item']);
         if ($action === 'batch') return (new BatchRunner($this->app))->run($this, 'menus', $selection, $payload);
+        if ($action === 'checkin') {
+            $ids = [];
+            foreach ($selection as $resourceId) {
+                $resource = $this->getResource((string) $resourceId);
+                if (empty($resource['capabilities']['checkin'])) throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+                $ids[] = $this->itemId((string) $resourceId);
+            }
+            if (!$ids || $this->menuModel('Item')->checkin($ids) === false) throw new \RuntimeException(Text::_('JERROR_AN_ERROR_HAS_OCCURRED'), 500);
+            return ['updated' => array_values($selection)];
+        }
         if ($action === 'createChild') {
             $nodeId = (string) ($payload['nodeId'] ?? '');
             $parentId = str_starts_with($nodeId, 'menu-item:') ? $this->itemId($nodeId) : 1;
@@ -337,7 +348,7 @@ final class MenuAdapter implements ResourceAdapterInterface, BrowseRootAwareInte
             'label' => $homeLabel, 'tone' => 'info',
         ];
         if ($aliasTarget) $overlays[] = ['id' => 'shortcut', 'icon' => 'fas fa-external-link-alt', 'label' => Text::_('COM_SMARTBROWSER_MENU_ITEM_ALIAS'), 'tone' => 'info'];
-        if ((int) ($item->checked_out ?? 0) > 0) $overlays[] = ['id' => 'checkedOut', 'icon' => 'fas fa-lock', 'label' => Text::_('COM_SMARTBROWSER_CHECKED_OUT'), 'tone' => 'warning'];
+        if ((int) ($item->checked_out ?? 0) > 0) $overlays[] = ['id' => 'checkedOut', 'icon' => 'fas fa-lock', 'label' => Text::_('COM_SMARTBROWSER_CHECKED_OUT'), 'tone' => 'warning', 'action' => 'checkin'];
         $typeLabel = $this->typeLabel($item);
         $isStatic = in_array((string) $item->type, ['separator', 'heading'], true);
         $hasChildren = $this->hasChildren((int) $item->id, (string) $item->menutype);
@@ -401,6 +412,7 @@ final class MenuAdapter implements ResourceAdapterInterface, BrowseRootAwareInte
         $state = (int) $item->published;
         return [
             'open' => true, 'edit' => $identity->authorise('core.edit', $asset), 'reorder' => $identity->authorise('core.edit.state', $asset),
+            'checkin' => (int) ($item->checked_out ?? 0) > 0 && ((int) $item->checked_out === (int) $identity->id || $identity->authorise('core.manage', 'com_checkin')),
             'publish' => $state !== 1 && $identity->authorise('core.edit.state', $asset),
             'unpublish' => $state === 1 && $identity->authorise('core.edit.state', $asset),
             'createChild' => $identity->authorise('core.create', $asset),

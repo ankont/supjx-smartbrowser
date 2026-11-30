@@ -27,7 +27,7 @@ if ($articleSaveMenu) HTMLHelper::_('bootstrap.dropdown', '.sb-editor-save-toggl
 if ($administrator && !$input->getBool('sbpage') && class_exists(\Joomla\CMS\Help\Help::class)) {
     $helpKey = match ($this->resourceType) {
         'article' => 'Articles:_Edit', 'category' => 'Articles:_Edit_Category', 'tag' => 'Tags:_New_or_Edit',
-        'menu-item' => 'Menus:_New_Item', 'user' => 'Users:_Edit_Profile', default => null,
+        'menu-item' => 'Menu_Item:_New_Item', 'user' => 'Users:_Edit_Profile', default => null,
     };
     if ($helpKey) $helpUrl = \Joomla\CMS\Help\Help::createUrl($helpKey);
 }
@@ -130,7 +130,7 @@ $menuItemTypeTitleKey = match ($menuItemType) {
     default => null,
 };
 ?>
-<div class="com-smartbrowser-editor container-fluid py-3 is-aligned-editor<?php echo $input->getBool('sbpage') ? ' is-page' : ''; ?><?php echo $administrator && $input->getBool('sbpage') && $this->resourceType === 'article' ? ' is-admin-article-page' : ''; ?><?php echo $administrator && $input->getBool('sbpage') && $this->resourceType === 'category' ? ' is-admin-category-page' : ''; ?><?php echo $administrator && $input->getBool('sbpage') && in_array($this->resourceType, ['tag', 'menu-item', 'user'], true) ? ' is-admin-resource-page' : ''; ?>" data-resource-type="<?php echo $this->escape($this->resourceType); ?>">
+<div class="com-smartbrowser-editor container-fluid py-3 is-aligned-editor<?php echo $administrator ? ' is-native-admin' : ''; ?><?php echo $input->getBool('sbpage') ? ' is-page' : ''; ?><?php echo $administrator && $input->getBool('sbpage') && $this->resourceType === 'article' ? ' is-admin-article-page' : ''; ?><?php echo $administrator && $input->getBool('sbpage') && $this->resourceType === 'category' ? ' is-admin-category-page' : ''; ?><?php echo $administrator && $input->getBool('sbpage') && in_array($this->resourceType, ['tag', 'menu-item', 'user'], true) ? ' is-admin-resource-page' : ''; ?>" data-resource-type="<?php echo $this->escape($this->resourceType); ?>">
     <div class="smartbrowser-editor-busy" role="status" aria-live="polite" hidden><span class="spinner-border" aria-hidden="true"></span><span><?php echo Text::_('COM_SMARTBROWSER_WORKING'); ?></span></div>
     <?php if ($this->editorError !== '') : ?><div class="alert alert-danger smartbrowser-editor-error" role="alert"><?php echo nl2br($this->escape($this->editorError)); ?></div><?php endif; ?>
     <form action="<?php echo $editorLink('index.php?option=com_smartbrowser&task=editor.save'); ?>" method="post" enctype="multipart/form-data" id="adminForm" class="form-validate form-vertical" data-reload-url="<?php echo $this->escape($editorLink('index.php?option=com_smartbrowser&task=editor.reload')); ?>" data-browser-url="<?php echo $this->escape(Route::_('index.php?option=com_smartbrowser&view=browser&tmpl=component&Itemid=0', false)); ?>" data-editor-url="<?php echo $this->escape(Route::_('index.php?option=com_smartbrowser&view=editor&layout=modal&tmpl=component&Itemid=0', false)); ?>"<?php if ($menuItemType !== '') : ?> data-menu-item-type="<?php echo $this->escape($menuItemType); ?>"<?php endif; ?><?php if ($menuItemTypeTitleKey !== null) : ?> data-menu-item-type-title="<?php echo $this->escape(Text::_($menuItemTypeTitleKey)); ?>"<?php endif; ?>>
