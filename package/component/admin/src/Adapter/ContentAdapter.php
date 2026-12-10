@@ -193,10 +193,10 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
     {
         if ($this->browseRoot && $this->browseRootKind() === 'category') {
             $scopeIds = $this->categoryBrowseScopeIds();
-            $selectedCategory = (int) ($options['filters']['category'] ?? 0);
-            if ($selectedCategory > 0) {
-                if (!in_array($selectedCategory, $scopeIds, true)) return [];
-                $scopeIds = [$selectedCategory];
+            $selectedCategories = $this->articleFilterIds($options['filters']['category'] ?? null);
+            if ($selectedCategories) {
+                $scopeIds = array_values(array_intersect($scopeIds, $selectedCategories));
+                if (!$scopeIds) return [];
             }
             return $this->queryArticles($options, $scopeIds);
         }
@@ -205,9 +205,20 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
 
     protected function getArticlesByTag(int $tagId, array $options): array
     {
-        $options['filters']['tag'] = (string) $tagId;
+        $options['nodeTag'] = $tagId;
 
         return $this->queryArticles($options);
+    }
+
+    protected function additionalTagFilter(int $tagId): array
+    {
+        $options = $this->tagFilterOptions();
+        return [
+            'id' => 'additionalTag', 'label' => 'COM_SMARTBROWSER_TAGS', 'type' => 'select',
+            'multiple' => true, 'default' => [], 'placeholder' => 'COM_SMARTBROWSER_SELECT_TAG',
+            'options' => array_values(array_filter($options, static fn (array $option): bool =>
+                $option['value'] === '' || (int) $option['value'] !== $tagId)),
+        ];
     }
 
     protected function contextualArticles(array $articles): array
@@ -342,9 +353,9 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
             'parentId' => $this->browseRoot === 'tag:' . $id ? null : ((int) $tag->parent_id === $this->tagRootId() ? static::ROOT_ID : 'tag:' . (int) $tag->parent_id),
             'kind' => 'node', 'type' => 'tag', 'icon' => 'fas fa-tag', 'image' => $this->tagImage($tag),
             'status' => $state, 'statusPresentation' => $this->statusPresentation($state),
-            'overlays' => [$this->statusOverlay($state)],
+            'overlays' => [$this->statusOverlay($state), ...($managed ? $this->nodeCheckoutOverlays($tag) : [])],
             'selectable' => $managed, 'navigable' => true, 'hasChildren' => $this->tagHasChildren($id, $tree),
-            'capabilities' => $managed ? $this->tagCapabilities($id, $state) : ['open' => true],
+            'capabilities' => $managed ? [...$this->tagCapabilities($id, $state), 'checkin' => $this->canCheckinNode($tag)] : ['open' => true],
             'metadata' => [
                 'id' => $id, 'alias' => (string) ($tag->alias ?? ''), 'languageKey' => $languageKey,
                 'publicUrl' => $this->selectionTagPublicUrl($id),
@@ -431,6 +442,13 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
         return $tags;
     }
 
+    protected function articleFilterIds(mixed $value): array
+    {
+        return array_values(array_unique(array_filter(array_map('intval', array_filter((array) $value,
+            static fn ($id): bool => (is_string($id) || is_int($id)) && ctype_digit((string) $id)
+        )), static fn (int $id): bool => $id > 0)));
+    }
+
     private function queryArticles(array $options, int|array|null $categoryId = null): array
     {
         $page = $options['pagination'] ?? null;
@@ -444,7 +462,7 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
             default => 'a.modified',
         };
         $filters = $options['filters'] ?? [];
-        $filteredCategoryId = $categoryId ?? (int) ($filters['category'] ?? 0);
+        $filteredCategoryId = $categoryId ?? $this->articleFilterIds($filters['category'] ?? null);
         if ((is_array($filteredCategoryId) && $filteredCategoryId !== []) || (!is_array($filteredCategoryId) && $filteredCategoryId > 0)) {
             $model->setState('filter.category_id', $filteredCategoryId);
             $model->setState('filter.level', 1);
@@ -457,10 +475,29 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
             $model->setState('smartbrowser.states', \SuperSoft\Component\Smartbrowser\Administrator\Support\BrowserDefaults::states());
         }
         $model->setState('filter.featured', (string) ($filters['featured'] ?? ''));
-        $model->setState('filter.access', (string) ($filters['access'] ?? ''));
+        $accessIds = $this->articleFilterIds($filters['access'] ?? null);
+        $model->setState('filter.access', $accessIds ?: '');
         $model->setState('filter.language', (string) ($filters['language'] ?? ''));
-        $model->setState('filter.author_id', (string) ($filters['author'] ?? ''));
-        $model->setState('filter.tag', (string) ($filters['tag'] ?? ''));
+        $authors = (array) ($filters['author'] ?? []);
+        $authorIds = $this->articleFilterIds($authors);
+        if (in_array('0', $authors, true) || in_array(0, $authors, true)) {
+            $authorIds[] = 0;
+        }
+        if (in_array('by_me', $authors, true)) {
+            $authorIds[] = 'by_me';
+        }
+        $model->setState('filter.author_id', $authorIds ?: '');
+        $tagFilter = $filters['tag'] ?? '';
+        $selectedTags = (array) $tagFilter;
+        $includeUntagged = !isset($options['nodeTag'])
+            && (in_array('0', $selectedTags, true) || in_array(0, $selectedTags, true));
+        $model->setState('filter.tag', $includeUntagged
+            ? [0, ...$this->articleFilterIds($selectedTags)]
+            : (string) ($options['nodeTag'] ?? (is_array($tagFilter) ? '' : $tagFilter)));
+        $additionalTags = (array) ($filters['additionalTag'] ?? (is_array($tagFilter) && !$includeUntagged ? $tagFilter : []));
+        $model->setState('smartbrowser.additional_tags', array_values(array_unique(array_filter(
+            array_map('intval', array_filter($additionalTags, 'is_scalar')), static fn (int $id): bool => $id > 0
+        ))));
         $model->setState('filter.checked_out', (string) ($filters['checkedOut'] ?? ''));
         if ($sortBy !== '') {
             $model->setState('list.ordering', $ordering);
@@ -532,9 +569,9 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
             'kind' => 'node', 'type' => 'category', 'icon' => 'fas fa-box', 'image' => $this->imageUrl((string) $category->getParams()->get('image', '')),
             'status' => (int) $category->published,
             'statusPresentation' => $this->statusPresentation((int) $category->published),
-            'overlays' => [$this->statusOverlay((int) $category->published)],
+            'overlays' => [$this->statusOverlay((int) $category->published), ...$this->nodeCheckoutOverlays($category)],
             'selectable' => true, 'navigable' => true, 'hasChildren' => $category->hasChildren(),
-            'capabilities' => $this->categoryCapabilities((int) $category->id, (int) $category->published),
+            'capabilities' => [...$this->categoryCapabilities((int) $category->id, (int) $category->published), 'checkin' => $this->canCheckinNode($category)],
             'metadata' => [
                 'id' => (int) $category->id, 'alias' => $category->alias,
                 'publicUrl' => $this->selectionPublicUrl($category, false),
@@ -783,6 +820,22 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
         return ['updated' => array_values($selection)];
     }
 
+    private function canCheckinNode(object $node): bool
+    {
+        $owner = (int) ($node->checked_out ?? 0);
+        $identity = $this->app->getIdentity();
+        return $owner > 0 && ($owner === (int) $identity->id || $identity->authorise('core.manage', 'com_checkin'));
+    }
+
+    private function nodeCheckoutOverlays(object $node): array
+    {
+        if (empty($node->checked_out)) return [];
+        return [[
+            'id' => 'checkedOut', 'icon' => 'fas fa-lock', 'tone' => 'warning',
+            'label' => Text::_('JLIB_HTML_CHECKED_OUT'), 'actionLabel' => Text::_('JLIB_HTML_CHECKIN'), 'action' => 'checkin',
+        ]];
+    }
+
     protected function checkinArticles(array $selection): array
     {
         if (!$selection) throw new \InvalidArgumentException(Text::_('COM_SMARTBROWSER_ERROR_INVALID_RESOURCE'), 400);
@@ -880,6 +933,25 @@ abstract class ContentAdapter implements ResourceAdapterInterface, BrowseRootAwa
             'value' => (string) $option->value,
             'label' => (string) $option->text,
         ], HTMLHelper::_('tag.tags', ['filter.published' => [1]]));
+    }
+
+    protected function tagParentOptions(): array
+    {
+        return [
+            ['value' => (string) $this->tagRootId(), 'label' => 'COM_SMARTBROWSER_TAGS_ROOT'],
+            ...$this->batchTagOptions(),
+        ];
+    }
+
+    protected function tagFilterOptions(): array
+    {
+        return [
+            ['value' => '', 'label' => 'COM_SMARTBROWSER_SELECT_TAG'],
+            ...array_map(static fn ($option): array => [
+                'value' => (string) $option->value,
+                'label' => (string) $option->text,
+            ], HTMLHelper::_('tag.tags')),
+        ];
     }
 
     protected function articleCategoryState(object $article): int

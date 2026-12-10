@@ -217,7 +217,15 @@ async function action(command, resource) {
   }
   if (!resource || !available(command, [resource])) return;
   if (command.id === 'collectionRemove') return props.model.remove(selectionIds.value.includes(resourceKey(resource)) ? selectionIds.value : [resourceKey(resource)]);
-  try { await (command.id === 'collectionReplace' ? props.config.onReplace(resource) : hostAction(command) ? props.config.onResourceAction?.(command, resource) : driverFor(resource).execute(itemAction(command, resource), [resource])); }
+  try {
+    if (command.id === 'collectionReplace') return await props.config.onReplace(resource);
+    if (hostAction(command)) return await props.config.onResourceAction?.(command, resource);
+    const previewEntries = command.id === 'preview' ? resources.value.flatMap(item => {
+      const preview = item.collectionActions?.find(candidate => candidate.id === 'preview') || resourcePreview(item);
+      return driverFor(item).previewEntry(preview, item);
+    }) : undefined;
+    await driverFor(resource).execute(itemAction(command, resource), [resource], previewEntries);
+  }
   catch (error) { props.config.onError?.(error); }
 }
 const sortFields = computed(() => props.config.selectedResources ? availableColumns.value.filter(column => column.id !== 'status').map(({ id, label }) => ({ id, label })) : (state.presentation.sortFields || [{ id: 'title', label: 'COM_SMARTBROWSER_NAME' }]).filter(field => !['ordering', 'collectionOrder'].includes(field.id)));

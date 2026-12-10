@@ -1,6 +1,6 @@
 <template>
   <joomla-field-fancy-select ref="field" :key="choicesKey" :class="{ 'resource-batch-single-select': !multiple }" :placeholder="t(placeholder)">
-    <select class="form-select" :multiple="multiple" @change="onChange">
+    <select class="form-select" :multiple="multiple" :data-placeholder="multiple ? t(placeholder) : undefined" @change="onChange">
       <option v-if="!multiple" value="" :selected="!modelValue">{{ t(placeholder) }}</option>
       <option v-for="option in choices" :key="option.value" :value="String(option.value)" :selected="isSelected(option.value)">{{ t(option.label) }}</option>
     </select>
@@ -14,6 +14,7 @@ const props = defineProps({
   modelValue: { type: [Array, String], required: true },
   options: { type: Array, default: () => [] },
   multiple: Boolean,
+  dropdownBelow: Boolean,
   placeholder: { type: String, required: true },
   t: { type: Function, required: true },
 });
@@ -43,7 +44,7 @@ const positionDropdown = () => {
   }
   const below = window.innerHeight - rect.bottom - 8;
   const above = rect.top - 8;
-  const openAbove = below < 240 && above > below;
+  const openAbove = !props.dropdownBelow && below < 240 && above > below;
   const available = Math.max(0, openAbove ? above : below);
   dropdown.style.left = `${rect.left}px`;
   dropdown.style.top = `${openAbove ? rect.top : rect.bottom}px`;
@@ -54,7 +55,7 @@ const positionDropdown = () => {
 };
 const syncDropdown = () => {
   if (!dropdown) return;
-  if (dropdown.classList.contains('is-active') && field.value?.closest('dialog')?.open) {
+  if (dropdown.classList.contains('is-active') && (props.dropdownBelow || parentDialog?.open)) {
     if (!dropdown.matches(':popover-open')) dropdown.showPopover();
     positionDropdown();
   } else if (dropdown.matches(':popover-open')) {
@@ -68,6 +69,7 @@ onMounted(async () => {
   parentDialog = field.value.closest('dialog');
   dropdown.setAttribute('popover', 'manual');
   dropdown.classList.add('resource-batch-choices-dropdown');
+  if (props.dropdownBelow) dropdown.classList.add('resource-filter-choices-dropdown');
   dropdownObserver = new MutationObserver(syncDropdown);
   dropdownObserver.observe(dropdown, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('scroll', positionDropdown, true);

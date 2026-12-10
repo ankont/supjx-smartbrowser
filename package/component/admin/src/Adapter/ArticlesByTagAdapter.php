@@ -32,6 +32,9 @@ final class ArticlesByTagAdapter extends ArticleCollectionAdapter
             if (!$tagId) $page->count(0);
         }
         $items = $tagId && empty($options['navigationOnly']) ? $this->getArticlesByTag($tagId, $options + ['stateFilter' => $stateFilter]) : [];
+        $presentation = $this->articlePresentation(true, true, false, false);
+        $presentation['filters'][] = $this->additionalTagFilter($tagId);
+        $presentation['batchOptions']['tagParent'] = $this->tagParentOptions();
         return [
             ...($page ? ['pagination' => $page->descriptor(), 'navigationNodes' => $navigationNodes] : []),
             'nodeId' => $nodeId,
@@ -39,7 +42,7 @@ final class ArticlesByTagAdapter extends ArticleCollectionAdapter
             'items' => $items,
             'breadcrumb' => $this->getBreadcrumb($nodeId),
             'actions' => $this->getActions([]),
-            'presentation' => $this->articlePresentation(true, true, false, false),
+            'presentation' => $presentation,
             'currentResource' => $tagId ? $this->normalizeTag($this->getTag($tagId), $tree) : $this->getRoots()[0],
         ];
     }
@@ -74,7 +77,12 @@ final class ArticlesByTagAdapter extends ArticleCollectionAdapter
 
     public function executeAction(string $action, array $selection, array $payload = []): mixed
     {
-        if ($action === 'batch') return $this->executeArticleBatch($selection, $payload);
+        if ($action === 'batch') {
+            if ($selection && count(array_filter($selection, static fn ($id) => str_starts_with((string) $id, 'tag:'))) === count($selection)) {
+                return $this->tagAdapter()->executeAction($action, $selection, $payload);
+            }
+            return $this->executeArticleBatch($selection, $payload);
+        }
         if (in_array($action, ['createChild', 'newArticle'], true)) {
             if (($payload['nodeId'] ?? '') === static::ROOT_ID) $payload['nodeId'] = 'tags:root';
             return $this->tagAdapter()->executeAction($action, [], $payload);

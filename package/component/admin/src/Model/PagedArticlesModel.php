@@ -11,7 +11,8 @@ final class PagedArticlesModel extends ArticlesModel
 {
     protected function getStoreId($id = '')
     {
-        return parent::getStoreId($id . ':' . serialize($this->getState('smartbrowser.states')));
+        return parent::getStoreId($id . ':' . serialize($this->getState('smartbrowser.states'))
+            . ':' . serialize($this->getState('smartbrowser.additional_tags')));
     }
 
     public function getStart()
@@ -24,6 +25,16 @@ final class PagedArticlesModel extends ArticlesModel
     protected function getListQuery()
     {
         $query = parent::getListQuery();
+        foreach ((array) $this->getState('smartbrowser.additional_tags', []) as $additionalTag) {
+            $db = $this->getDatabase();
+            $matches = $db->getQuery(true)
+                ->select('1')
+                ->from($db->quoteName('#__contentitem_tag_map', 'sb_tag'))
+                ->where($db->quoteName('sb_tag.content_item_id') . ' = ' . $db->quoteName('a.id'))
+                ->where($db->quoteName('sb_tag.type_alias') . ' = ' . $db->quote('com_content.article'))
+                ->where($db->quoteName('sb_tag.tag_id') . ' = ' . (int) $additionalTag);
+            $query->where('EXISTS (' . $matches . ')');
+        }
         $states = $this->getState('smartbrowser.states');
         if (is_array($states)) {
             $query->whereIn($this->getDatabase()->quoteName('a.state'), array_map('intval', $states));

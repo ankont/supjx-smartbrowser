@@ -293,14 +293,17 @@ const actionAvailable = (action, targets) => {
 };
 const executeAction = async (action, targets) => {
   if (!actionAvailable(action, targets)) return;
-  if (!collectionMode || action.currentNode || !targets.length) return driver.execute(action, targets);
+  const previewEntries = action.id === 'preview' ? addressResources.value.flatMap(item =>
+    (collectionMode ? driverFor(item) : driver).previewEntry(resourcePreview(item), item)
+  ) : undefined;
+  if (!collectionMode || action.currentNode || !targets.length) return driver.execute(action, targets, previewEntries);
   const groups = new Map();
   for (const resource of targets) {
     const scopedDriver = driverFor(resource);
     if (!groups.has(scopedDriver)) groups.set(scopedDriver, []);
     groups.get(scopedDriver).push(resource);
   }
-  for (const [scopedDriver, resources] of groups) await scopedDriver.execute(scopedAction(action, resources[0]), resources);
+  for (const [scopedDriver, resources] of groups) await scopedDriver.execute(scopedAction(action, resources[0]), resources, previewEntries);
 };
 onBeforeUnmount(() => itemDrivers.forEach(({ api, driver }) => { driver.destroy(); api.destroy(); }));
 let pickerCollection, updatingProjection = false;

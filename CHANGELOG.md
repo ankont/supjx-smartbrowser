@@ -1,5 +1,44 @@
 # Changelog
 
+## 6.3.0 - 2026-12-10
+
+- Add a maximizable preview popup with previous and next controls for items in the current list.
+- Add article filters for the current author, missing author accounts and untagged articles.
+
+## 6.2.2 - 2026-12-10
+
+- Give browser filters wider columns and constrain controls to their grid cells.
+
+## 6.2.1 - 2026-12-10
+
+- Use searchable multiple selection for article category, access and author filters.
+- Restore filter placeholders and fit more filters per row.
+
+## 6.2.0 - 2026-12-10
+
+- Add check-in controls for tags and categories.
+- Add batch tag reparenting and copying and align parent placement labels.
+
+## 6.1.17 - 2026-12-06
+
+- Use Joomla's hierarchical tag options in browser filters.
+
+## 6.1.16 - 2026-12-06
+
+- Open the tag filter dropdown below its control and above the page navigation.
+
+## 6.1.15 - 2026-12-06
+
+- Use searchable multiple selection for article tag filters, requiring all selected tags.
+
+## 6.1.14 - 2026-12-06
+
+- Filter articles in tag views by an additional tag.
+
+## 6.1.13 - 2026-12-06
+
+- Fit the sticky information panel above the item count bar throughout page scrolling.
+
 ## 6.1.12 - 2026-11-30
 
 - Restore the popup size when switching to the native frontend editor and remove the extra toolbar.

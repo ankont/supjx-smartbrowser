@@ -1,13 +1,13 @@
-import { B as e, C as t, D as n, E as r, I as i, M as a, O as o, R as s, S as c, T as l, V as u, c as d, d as f, f as p, g as m, h, j as g, l as _, m as v, p as y, s as b, t as x, u as S, v as C, w, x as T, z as E } from "./visual-runtime-CJIQlqNK.js?v=6.1.12";
-import { t as D } from "./visual-runtime-9kQymmoE.js?v=6.1.12";
-import { a as O, i as k, n as ee, r as A } from "./visual-runtime-BFbs26-l.js?v=6.1.12";
-import { t as te } from "./visual-runtime-D1meGhth.js?v=6.1.12";
-import { C as ne, S as re, T as ie, _ as ae, a as oe, b as se, c as ce, d as le, f as ue, g as de, h as fe, i as pe, l as me, m as he, n as ge, p as _e, r as ve, t as ye, u as be, v as xe, x as Se, y as j } from "./visual-runtime-DQch3m49.js?v=6.1.12";
-import { a as M, i as Ce, o as we } from "./visual-runtime-BqqHSLNm.js?v=6.1.12";
-import { t as Te } from "./visual-runtime-BjhHuehX.js?v=6.1.12";
-import { t as Ee } from "./visual-runtime-NujClJsB.js?v=6.1.12";
+import { B as e, C as t, D as n, E as r, I as i, M as a, O as o, R as s, S as c, T as l, V as u, c as d, d as f, f as p, g as m, h, j as g, l as _, m as v, p as y, s as b, t as x, u as S, v as C, w, x as T, z as E } from "./visual-runtime-CJIQlqNK.js?v=6.3.0";
+import { t as D } from "./visual-runtime-9kQymmoE.js?v=6.3.0";
+import { a as O, i as k, n as A, r as j } from "./visual-runtime-C9Dw1i-v.js?v=6.3.0";
+import { t as ee } from "./visual-runtime-D6jOr0o-.js?v=6.3.0";
+import { C as te, E as ne, S as re, T as ie, _ as ae, a as oe, b as se, c as ce, d as le, f as ue, g as de, h as fe, i as pe, l as me, m as he, n as ge, p as _e, r as ve, t as ye, u as be, v as xe, x as Se, y as Ce } from "./visual-runtime-DnUh7mCN.js?v=6.3.0";
+import { a as M, i as we, o as Te } from "./visual-runtime-MAvyf_Ch.js?v=6.3.0";
+import { t as Ee } from "./visual-runtime-CKJcTUta.js?v=6.3.0";
+import { t as De } from "./visual-runtime-BfvdFuMt.js?v=6.3.0";
 //#region resources/js/core/pickerViewport.js
-function De(e) {
+function Oe(e) {
 	let t = e.ownerDocument.defaultView, n = t.innerHeight, r = 0, i = !1;
 	for (let a = e.parentElement; a; a = a.parentElement) {
 		let o = t.getComputedStyle(a), s = (parseFloat(o.paddingBottom) || 0) + (parseFloat(o.borderBottomWidth) || 0);
@@ -19,7 +19,7 @@ function De(e) {
 	}
 	return Math.max(0, n - e.getBoundingClientRect().top - (i ? 0 : t.scrollY));
 }
-function Oe(e, t) {
+function ke(e, t) {
 	let n = e.querySelector(".resource-main > .resource-browser");
 	if (!n || !t.length) return;
 	let r = n.querySelector(":scope > .resource-browser-grid, :scope > .resource-details-view") || n, i = new Set(t), a = [...r.querySelectorAll("[data-sb-resource-key]")].filter((e) => i.has(e.dataset.sbResourceKey) && e.getClientRects().length);
@@ -34,12 +34,12 @@ function Oe(e, t) {
 }
 //#endregion
 //#region resources/js/core/displayMode.js
-var N = [
+var Ae = [
 	"normal",
 	"wide",
 	"focus"
-], ke = "smartbrowser.displayMode";
-function Ae(e) {
+], je = "smartbrowser.displayMode";
+function Me(e) {
 	let t = e.ownerDocument.defaultView;
 	if (!t.getComputedStyle) return null;
 	let n = "", r = null;
@@ -56,7 +56,7 @@ function Ae(e) {
 		attachment: r?.backgroundAttachment || "scroll"
 	};
 }
-function je(e, t = () => {}) {
+function Ne(e, t = () => {}) {
 	let n = "normal", r = [], i = null, a = null, o = e.ownerDocument, s;
 	try {
 		s = D(o.defaultView);
@@ -67,10 +67,10 @@ function je(e, t = () => {}) {
 	}, l = () => {
 		a = null, i &&= (i.replaceWith(e), null), r.reverse().forEach((e) => e()), r = [];
 	}, u = (u, d = !0) => {
-		if (!N.includes(u)) return;
+		if (!Ae.includes(u)) return;
 		let f = n;
 		if (l(), n = u, t(n), d) try {
-			s?.setItem(ke, n);
+			s?.setItem(je, n);
 		} catch {}
 		let p = new CustomEvent("smartbrowser:display-mode", {
 			bubbles: !0,
@@ -103,7 +103,7 @@ function je(e, t = () => {}) {
 			}, a();
 		}
 		if (n === "focus") {
-			let t = Ae(e);
+			let t = Me(e);
 			if (t) {
 				let n = e.getAttribute("style");
 				for (let [n, r] of Object.entries(t)) e.style.setProperty(`--sb-focus-background-${n}`, r);
@@ -120,15 +120,15 @@ function je(e, t = () => {}) {
 	let f = () => a?.();
 	o.defaultView.addEventListener?.("resize", f);
 	try {
-		let e = s?.getItem(ke);
-		N.includes(e) && e !== "normal" && u(e, !1);
+		let e = s?.getItem(je);
+		Ae.includes(e) && e !== "normal" && u(e, !1);
 	} catch {}
 	return {
 		get mode() {
 			return n;
 		},
 		set: u,
-		cycle: () => u(N[(N.indexOf(n) + 1) % 3]),
+		cycle: () => u(Ae[(Ae.indexOf(n) + 1) % 3]),
 		destroy() {
 			u("normal", !1), o.removeEventListener("keydown", d), o.defaultView.removeEventListener?.("resize", f);
 		}
@@ -136,7 +136,7 @@ function je(e, t = () => {}) {
 }
 //#endregion
 //#region resources/js/core/browserLayout.js
-function Me(e, t, n) {
+function Pe(e, t, n) {
 	let r = e.ownerDocument, i = r.defaultView, a = 0, o = !1, s = null, c = n ? r.querySelector(n)?.closest(".subhead") : null, l = c && parseFloat(i.getComputedStyle(c).top) || 0, u = c ? ["--sb-native-top", "--sb-native-heading-offset"].map((e) => [
 		e,
 		c.style.getPropertyValue(e),
@@ -175,7 +175,7 @@ function Me(e, t, n) {
 		let a = t(), o = e.classList.contains("is-picker") || e.parentElement.hasAttribute("data-sb-focus");
 		if (e.classList.contains("is-site") && s !== e.parentElement.parentElement) {
 			s = e.parentElement.parentElement;
-			let t = Ae(e);
+			let t = Me(e);
 			if (t) for (let [n, r] of Object.entries(t)) e.style.setProperty(`--sb-page-background-${n}`, r);
 		}
 		h(o);
@@ -189,9 +189,9 @@ function Me(e, t, n) {
 		let p = o ? 0 : c ? Math.max(0, r.querySelector(n).getBoundingClientRect().top - c.getBoundingClientRect().top) : e.classList.contains("is-site") && a?.querySelector(".sb-browser-heading")?.getBoundingClientRect().height || 0;
 		g("--sb-heading-height", p), c && (c.style.setProperty("--sb-native-top", `${l}px`), c.style.setProperty("--sb-native-heading-offset", `${p}px`));
 		let m = o ? 0 : c ? (parseFloat(i.getComputedStyle(c).top) || 0) + c.getBoundingClientRect().height : u + (a?.getBoundingClientRect().height || 0) - p;
-		g("--sb-page-inset", u), g("--sb-content-top", m), g("--sb-results-top", m + (e.querySelector(".resource-main > .resource-toolbar")?.getBoundingClientRect().height || 0));
+		g("--sb-page-inset", u), g("--sb-content-top", m);
 		let _ = m + (e.querySelector(".resource-main > .resource-toolbar")?.getBoundingClientRect().height || 0);
-		g("--sb-tree-height", Math.max(0, i.innerHeight - m));
+		g("--sb-results-top", _), g("--sb-tree-height", Math.max(0, i.innerHeight - m));
 		let v = e.querySelector(".resource-pagination"), b = v?.getBoundingClientRect().height || 0;
 		g("--sb-pagination-height", b);
 		let x = e.querySelector(".resource-picker-collection")?.getBoundingClientRect().height || 0;
@@ -201,9 +201,10 @@ function Me(e, t, n) {
 			let e = S.getBoundingClientRect(), t = Math.max(m, e.top), n = Math.min(i.innerHeight, e.bottom);
 			g("--sb-pagination-tree-height", Math.max(0, n - t - b)), g("--sb-pagination-top", Math.max(t, n - b));
 		}
-		g("--sb-info-height", o && e.querySelector(".resource-main > .resource-browser")?.clientHeight || Math.max(0, i.innerHeight - _));
-		let C = e.querySelector(".sb-tree-handle-rail")?.getBoundingClientRect(), w = Math.max(m, C?.top ?? m), T = Math.min(i.innerHeight, C?.bottom ?? i.innerHeight);
-		g("--sb-tree-handle-top", w + Math.max(0, (T - w - 54) / 2));
+		let C = !o && i.matchMedia("(min-width: 768px)").matches, w = C ? e.querySelector(".sb-browser-info-rail") : null, T = Math.max(_, w?.getBoundingClientRect().top ?? _), E = C && b && !S ? Math.min(i.innerHeight, v.getBoundingClientRect().top) : i.innerHeight, D = o ? e.querySelector(".resource-main > .resource-browser")?.clientHeight || Math.max(0, i.innerHeight - _) : Math.max(0, E - T);
+		g("--sb-info-height", D);
+		let O = e.querySelector(".sb-tree-handle-rail")?.getBoundingClientRect(), k = Math.max(m, O?.top ?? m), A = Math.min(i.innerHeight, O?.bottom ?? i.innerHeight);
+		g("--sb-tree-handle-top", k + Math.max(0, (A - k - 54) / 2));
 	}, v = () => {
 		o || (i.cancelAnimationFrame(a), a = i.requestAnimationFrame(_));
 	}, y = new i.ResizeObserver(v);
@@ -213,7 +214,8 @@ function Me(e, t, n) {
 		c,
 		e.querySelector(".resource-main > .resource-toolbar"),
 		e.querySelector(".resource-main > .resource-browser"),
-		e.querySelector(".smartbrowser-layout")
+		e.querySelector(".smartbrowser-layout"),
+		e.querySelector(".resource-pagination")
 	].filter(Boolean).forEach((e) => y.observe(e)), i.addEventListener("resize", v), i.addEventListener("scroll", v, { passive: !0 }), r.addEventListener("smartbrowser:display-mode", v), r.fonts?.ready.then(v), _(), () => {
 		o = !0;
 		for (let [e, t, n] of u) t ? c.style.setProperty(e, t, n) : c.style.removeProperty(e);
@@ -223,67 +225,67 @@ function Me(e, t, n) {
 }
 //#endregion
 //#region resources/js/components/ResourceActions.vue
-var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-leading" }, Fe = [
+var Fe = { class: "sb-browser-heading" }, Ie = { class: "sb-browser-heading-leading" }, N = [
 	"disabled",
 	"title",
 	"aria-label"
-], Ie = [
+], P = [
 	"href",
 	"title",
 	"aria-label"
-], P = { class: "sb-browser-heading-copy" }, Le = {
+], Le = { class: "sb-browser-heading-copy" }, F = {
 	key: 1,
 	class: "sb-browser-description"
-}, F = { class: "sb-heading-controls" }, I = ["title", "aria-label"], Re = [
+}, I = { class: "sb-heading-controls" }, Re = ["title", "aria-label"], L = [
 	"href",
 	"target",
 	"rel",
 	"title",
 	"aria-label"
-], L = ["title", "aria-label"], R = { class: "resource-action-label" }, z = [
+], R = ["title", "aria-label"], z = { class: "resource-action-label" }, ze = [
 	"title",
 	"aria-label",
 	"disabled",
 	"onClick"
-], ze = {
+], Be = {
 	key: 0,
 	class: "resource-action-label"
-}, Be = [
+}, Ve = [
 	"aria-expanded",
 	"title",
 	"aria-label"
-], Ve = { class: "resource-action-label" }, He = {
+], He = { class: "resource-action-label" }, B = {
 	key: 0,
 	class: "resource-action-menu",
 	role: "menu"
-}, B = ["disabled", "onClick"], V = [
+}, V = ["disabled", "onClick"], Ue = [
 	"disabled",
 	"title",
 	"aria-label"
-], Ue = { class: "resource-action-label" }, H = {
+], H = { class: "resource-action-label" }, We = {
 	key: 3,
 	class: "resource-filter-buttons"
-}, We = [
+}, Ge = [
 	"aria-expanded",
 	"title",
 	"aria-label"
-], Ge = { class: "resource-action-label" }, Ke = {
+], Ke = { class: "resource-action-label" }, qe = {
 	key: 0,
 	class: "badge bg-primary"
-}, qe = ["disabled", "title"], Je = [
+}, Je = ["disabled", "title"], Ye = [
 	"title",
 	"aria-label",
 	"aria-pressed",
 	"aria-busy",
 	"disabled"
-], Ye = ["aria-label"], Xe = {
+], Xe = ["aria-label"], Ze = {
 	key: 1,
 	class: "fas fa-layer-group",
 	"aria-hidden": "true"
-}, Ze = { class: "resource-action-label" }, U = {
+}, U = { class: "resource-action-label" }, Qe = {
 	key: 0,
 	class: "resource-action-filters"
-}, Qe = ["value", "onChange"], $e = ["value"], et = {
+}, $e = ["value", "onChange"], et = ["value"], tt = {
 	__name: "ResourceActions",
 	props: {
 		headingTitle: String,
@@ -325,8 +327,8 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 	setup(e, { expose: m }) {
 		let g = e, b = g.nativeToolbarTarget ? document.querySelector(g.nativeToolbarTarget) : null, x = b?.parentElement.querySelector("#sb-native-intro"), C = b?.parentElement.querySelector("#sb-native-manager"), T = b?.parentElement.querySelector("#sb-native-preferences"), D = i(null);
 		m({ element: D });
-		let O = i(!1), k = i(null), ee = i(null), A, te = 0, ne = 0, re = () => {
-			let e = ee.value;
+		let O = i(!1), k = i(null), A = i(null), j, ee = 0, te = 0, re = () => {
+			let e = A.value;
 			if (!e) return;
 			e.classList.remove("is-compact-1", "is-compact-2", "is-compact-3", "is-compact-4");
 			let t = () => {
@@ -335,7 +337,7 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 			};
 			for (let n = 1; n <= 4 && !t(); n += 1) e.classList.add(`is-compact-${n}`);
 		}, ie = () => {
-			cancelAnimationFrame(te), te = requestAnimationFrame(() => {
+			cancelAnimationFrame(ee), ee = requestAnimationFrame(() => {
 				re(), ae();
 			});
 		}, ae = () => {
@@ -373,11 +375,11 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 			e.key === "Escape" && (O.value = !1);
 		};
 		return t(() => {
-			document.addEventListener("click", fe), document.addEventListener("keydown", pe), A = new ResizeObserver(([e]) => {
-				e.contentRect.width !== ne && (ne = e.contentRect.width, ie());
-			}), A.observe(ee.value), b && (A.observe(b), A.observe(b.parentElement)), document.fonts?.ready.then(ie), ie();
+			document.addEventListener("click", fe), document.addEventListener("keydown", pe), j = new ResizeObserver(([e]) => {
+				e.contentRect.width !== te && (te = e.contentRect.width, ie());
+			}), j.observe(A.value), b && (j.observe(b), j.observe(b.parentElement)), document.fonts?.ready.then(ie), ie();
 		}), w(ie), c(() => {
-			document.removeEventListener("click", fe), document.removeEventListener("keydown", pe), A?.disconnect(), cancelAnimationFrame(te);
+			document.removeEventListener("click", fe), document.removeEventListener("keydown", pe), j?.disconnect(), cancelAnimationFrame(ee);
 		}), (t, i) => (l(), p(_, {
 			to: s(b) || "body",
 			disabled: !s(b)
@@ -386,10 +388,10 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 			ref: D,
 			class: E(["resource-actions-area sb-browser-header", { "is-native-header": !!s(b) }])
 		}, [
-			f("header", Ne, [(l(), p(_, {
+			f("header", Fe, [(l(), p(_, {
 				to: s(x) || "body",
 				disabled: !s(x)
-			}, [f("div", Pe, [
+			}, [f("div", Ie, [
 				e.selectionMode ? (l(), v("button", {
 					key: 0,
 					type: "button",
@@ -405,7 +407,7 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 					}, null, -1),
 					i[9] ||= h(),
 					f("span", null, u(e.confirmLabel || e.t("COM_SMARTBROWSER_SELECT")), 1)
-				], 8, Fe)) : y("", !0),
+				], 8, N)) : y("", !0),
 				e.dashboardUrl ? (l(), v("a", {
 					key: 1,
 					class: "btn resource-dashboard-link",
@@ -419,8 +421,8 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 					}, null, -1),
 					i[11] ||= h(),
 					f("span", null, u(e.t(e.integrated ? "COM_SMARTBROWSER_DASHBOARD" : "COM_SMARTBROWSER_BACK_TO_DASHBOARD")), 1)
-				], 8, Ie)) : y("", !0),
-				f("div", P, [s(b) ? y("", !0) : (l(), p(o(e.selectionMode ? "h2" : "h1"), {
+				], 8, P)) : y("", !0),
+				f("div", Le, [s(b) ? y("", !0) : (l(), p(o(e.selectionMode ? "h2" : "h1"), {
 					key: 0,
 					class: "sb-browser-title"
 				}, {
@@ -429,11 +431,11 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 						"aria-hidden": "true"
 					}, null, 2), h(" " + u(e.headingTitle), 1)]),
 					_: 1
-				})), e.headingSubtitle ? (l(), v("p", Le, u(e.headingSubtitle), 1)) : y("", !0)])
+				})), e.headingSubtitle ? (l(), v("p", F, u(e.headingSubtitle), 1)) : y("", !0)])
 			])], 8, ["to", "disabled"])), (l(), p(_, {
 				to: s(C) || "body",
 				disabled: !s(C)
-			}, [f("div", F, [
+			}, [f("div", I, [
 				e.canCancel ? (l(), v("button", {
 					key: 0,
 					type: "button",
@@ -448,7 +450,7 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 					}, null, -1),
 					i[13] ||= h(),
 					f("span", null, u(e.t("JCANCEL")), 1)
-				], 8, I)) : y("", !0),
+				], 8, Re)) : y("", !0),
 				(l(), p(_, {
 					to: s(T) || "body",
 					disabled: !s(T)
@@ -464,12 +466,12 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 				}, [...i[14] ||= [f("span", {
 					class: "fab fa-joomla",
 					"aria-hidden": "true"
-				}, null, -1)]], 8, Re)) : y("", !0),
+				}, null, -1)]], 8, L)) : y("", !0),
 				n(t.$slots, "display-controls")
 			])], 8, ["to", "disabled"]))]),
 			f("div", {
 				ref_key: "actionRow",
-				ref: ee,
+				ref: A,
 				class: E(["resource-actions", { "has-native-toolbar": !!s(b) }])
 			}, [
 				e.allowNoUser ? (l(), v("button", {
@@ -485,8 +487,8 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 						"aria-hidden": "true"
 					}, null, -1),
 					i[16] ||= h(),
-					f("span", R, u(e.t("JOPTION_NO_USER")), 1)
-				], 8, L)) : y("", !0),
+					f("span", z, u(e.t("JOPTION_NO_USER")), 1)
+				], 8, R)) : y("", !0),
 				(l(!0), v(d, null, r(ue.value, (n) => (l(), v("button", {
 					key: n.id,
 					type: "button",
@@ -512,7 +514,7 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 				}, [f("span", {
 					class: E(n.icon),
 					"aria-hidden": "true"
-				}, null, 2), n.creationRole === "contextual" ? y("", !0) : (l(), v("span", ze, u(e.t(n.label)), 1))], 10, z))), 128)),
+				}, null, 2), n.creationRole === "contextual" ? y("", !0) : (l(), v("span", Be, u(e.t(n.label)), 1))], 10, ze))), 128)),
 				de.value.length ? (l(), v("div", {
 					key: 1,
 					ref_key: "actionMenu",
@@ -531,13 +533,13 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 						"aria-hidden": "true"
 					}, null, -1),
 					i[18] ||= h(),
-					f("span", Ve, u(e.t("COM_SMARTBROWSER_ACTIONS")), 1),
+					f("span", He, u(e.t("COM_SMARTBROWSER_ACTIONS")), 1),
 					i[19] ||= h(),
 					i[20] ||= f("span", {
 						class: "fas fa-angle-down",
 						"aria-hidden": "true"
 					}, null, -1)
-				], 8, Be), O.value ? (l(), v("div", He, [(l(!0), v(d, null, r(de.value, (n) => (l(), v("div", {
+				], 8, Ve), O.value ? (l(), v("div", B, [(l(!0), v(d, null, r(de.value, (n) => (l(), v("div", {
 					key: n.id,
 					class: "resource-action-menu-item",
 					role: "none"
@@ -556,7 +558,7 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 				}, [f("span", {
 					class: E(n.icon),
 					"aria-hidden": "true"
-				}, null, 2), h(" " + u(e.t(n.label)), 1)], 10, B)]))), 128))])) : y("", !0)], 512)) : y("", !0),
+				}, null, 2), h(" " + u(e.t(n.label)), 1)], 10, V)]))), 128))])) : y("", !0)], 512)) : y("", !0),
 				e.batchAvailable ? (l(), v("button", {
 					key: 2,
 					type: "button",
@@ -571,9 +573,9 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 						"aria-hidden": "true"
 					}, null, -1),
 					i[22] ||= h(),
-					f("span", Ue, u(e.t("COM_SMARTBROWSER_BATCH")), 1)
-				], 8, V)) : y("", !0),
-				e.filters?.length ? (l(), v("div", H, [f("button", {
+					f("span", H, u(e.t("COM_SMARTBROWSER_BATCH")), 1)
+				], 8, Ue)) : y("", !0),
+				e.filters?.length ? (l(), v("div", We, [f("button", {
 					type: "button",
 					class: E(["btn resource-filter-toggle", { active: e.filtersOpen }]),
 					"aria-expanded": e.filtersOpen,
@@ -586,19 +588,19 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 						"aria-hidden": "true"
 					}, null, -1),
 					i[24] ||= h(),
-					f("span", Ge, u(e.t("COM_SMARTBROWSER_FILTER_OPTIONS")), 1),
-					oe.value ? (l(), v("span", Ke, u(oe.value), 1)) : y("", !0),
+					f("span", Ke, u(e.t("COM_SMARTBROWSER_FILTER_OPTIONS")), 1),
+					oe.value ? (l(), v("span", qe, u(oe.value), 1)) : y("", !0),
 					f("span", {
 						class: E(["fas fa-angle-down resource-filter-caret", { open: e.filtersOpen }]),
 						"aria-hidden": "true"
 					}, null, 2)
-				], 10, We), f("button", {
+				], 10, Ge), f("button", {
 					type: "button",
 					class: "btn resource-filter-clear",
 					disabled: !oe.value,
 					title: e.t("JCLEAR"),
 					onClick: i[6] ||= (e) => t.$emit("clear-filters")
-				}, u(e.t("JCLEAR")), 9, qe)])) : y("", !0),
+				}, u(e.t("JCLEAR")), 9, Je)])) : y("", !0),
 				e.flatAvailable ? (l(), v("button", {
 					key: 4,
 					type: "button",
@@ -614,10 +616,28 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 					class: "spinner-border spinner-border-sm",
 					role: "status",
 					"aria-label": e.t("COM_SMARTBROWSER_WORKING")
-				}, null, 8, Ye)) : (l(), v("span", Xe)), f("span", Ze, u(e.t("COM_SMARTBROWSER_FLAT_VIEW")), 1)], 10, Je)) : y("", !0)
+				}, null, 8, Xe)) : (l(), v("span", Ze)), f("span", U, u(e.t("COM_SMARTBROWSER_FLAT_VIEW")), 1)], 10, Ye)) : y("", !0)
 			], 2),
-			e.filters?.length && e.filtersOpen ? (l(), v("div", U, [(l(!0), v(d, null, r(e.filters, (n) => (l(), v("label", { key: n.id }, [f("span", null, u(e.t(n.label)), 1), n.type === "select" ? (l(), v("select", {
-				key: 0,
+			e.filters?.length && e.filtersOpen ? (l(), v("div", Qe, [(l(!0), v(d, null, r(e.filters, (n) => (l(), v("label", { key: n.id }, [f("span", null, u(e.t(n.label)), 1), n.multiple ? (l(), p(ne, {
+				key: n.options.map((e) => e.value).join("|"),
+				"model-value": [e.filterValues[n.id] ?? []].flat().filter(Boolean).map(String),
+				options: n.options,
+				placeholder: n.placeholder,
+				t: e.t,
+				"dropdown-below": "",
+				multiple: "",
+				"onUpdate:modelValue": (e) => t.$emit("filter", {
+					id: n.id,
+					value: e
+				})
+			}, null, 8, [
+				"model-value",
+				"options",
+				"placeholder",
+				"t",
+				"onUpdate:modelValue"
+			])) : n.type === "select" ? (l(), v("select", {
+				key: 1,
 				class: "form-select",
 				value: e.filterValues[n.id] ?? n.default,
 				onChange: (e) => t.$emit("filter", {
@@ -627,13 +647,13 @@ var Ne = { class: "sb-browser-heading" }, Pe = { class: "sb-browser-heading-lead
 			}, [(l(!0), v(d, null, r(n.options, (e) => (l(), v("option", {
 				key: e.value,
 				value: e.value
-			}, u(se(n, e)), 9, $e))), 128))], 40, Qe)) : y("", !0)]))), 128)), n(t.$slots, "filters")])) : y("", !0)
+			}, u(se(n, e)), 9, et))), 128))], 40, $e)) : y("", !0)]))), 128)), n(t.$slots, "filters")])) : y("", !0)
 		], 2)], 8, ["to", "disabled"]));
 	}
 };
 //#endregion
 //#region resources/js/core/nodeHistory.js
-function tt(e, t, n = "") {
+function nt(e, t, n = "") {
 	let r;
 	try {
 		r = JSON.parse(e.getItem(t) || "{}");
@@ -690,17 +710,17 @@ function tt(e, t, n = "") {
 }
 //#endregion
 //#region resources/js/components/ResourceBreadcrumb.vue
-var nt = {
+var rt = {
 	class: "resource-breadcrumb",
 	"aria-label": "Breadcrumb"
-}, rt = [
+}, it = [
 	"title",
 	"aria-label",
 	"onClick"
-], it = {
+], W = {
 	key: 1,
 	class: "resource-breadcrumb-title"
-}, W = {
+}, at = {
 	__name: "ResourceBreadcrumb",
 	props: {
 		breadcrumb: Array,
@@ -714,7 +734,7 @@ var nt = {
 			let e = t.breadcrumb || [], n = e[0] || t.root;
 			return n ? [n, ...e.slice(1).filter((e) => e.visible !== !1)] : [];
 		});
-		return (t, i) => (l(), v("nav", nt, [(l(!0), v(d, null, r(n.value, (n, r) => (l(), v("button", {
+		return (t, i) => (l(), v("nav", rt, [(l(!0), v(d, null, r(n.value, (n, r) => (l(), v("button", {
 			key: n.id,
 			type: "button",
 			class: E({ "root-crumb": r === 0 && e.iconOnlyRoot }),
@@ -725,27 +745,27 @@ var nt = {
 			key: 0,
 			class: E(n.useResourceIcon ? n.openIcon || n.icon : e.rootIcon),
 			"aria-hidden": "true"
-		}, null, 2)) : y("", !0), r !== 0 || !e.iconOnlyRoot ? (l(), v("span", it, u(n.title), 1)) : y("", !0)], 10, rt))), 128))]));
+		}, null, 2)) : y("", !0), r !== 0 || !e.iconOnlyRoot ? (l(), v("span", W, u(n.title), 1)) : y("", !0)], 10, it))), 128))]));
 	}
-}, at = {
+}, G = {
 	class: "resource-toolbar",
 	role: "toolbar"
-}, G = { class: "resource-toolbar-primary" }, ot = { class: "resource-view-controls" }, K = ["aria-label"], st = [
+}, ot = { class: "resource-toolbar-primary" }, K = { class: "resource-view-controls" }, st = ["aria-label"], ct = [
 	"disabled",
 	"title",
 	"aria-label"
-], ct = {
+], lt = {
 	key: 0,
 	class: "resource-history-empty"
-}, lt = ["title", "onClick"], ut = [
+}, ut = ["title", "onClick"], dt = [
 	"disabled",
 	"title",
 	"aria-label"
-], dt = [
+], ft = [
 	"value",
 	"aria-label",
 	"placeholder"
-], ft = ["title", "aria-label"], pt = ["disabled"], mt = ["disabled"], ht = ["title"], gt = { "aria-hidden": "true" }, _t = { class: "resource-mode-controls" }, vt = ["title", "onClick"], yt = ["title"], bt = {
+], pt = ["title", "aria-label"], mt = ["disabled"], ht = ["disabled"], gt = ["title"], _t = { "aria-hidden": "true" }, vt = { class: "resource-mode-controls" }, yt = ["title", "onClick"], bt = ["title"], xt = {
 	__name: "ResourceToolbar",
 	props: {
 		historyEntries: Array,
@@ -828,7 +848,7 @@ var nt = {
 			modified: "M",
 			both: "M&C"
 		})[t.detailsDateMode] || "M"), _ = S(() => `${t.t("COM_SMARTBROWSER_DATE")}: ${g.value}`), x = (e) => o.value.controls?.includes(e);
-		return (t, i) => (l(), v("div", at, [f("div", G, [m(W, {
+		return (t, i) => (l(), v("div", G, [f("div", ot, [m(at, {
 			breadcrumb: e.breadcrumb,
 			root: e.root,
 			"root-icon": e.rootIcon,
@@ -839,7 +859,7 @@ var nt = {
 			"root",
 			"root-icon",
 			"icon-only-root"
-		]), f("div", ot, [
+		]), f("div", K, [
 			f("div", {
 				class: "resource-history-controls",
 				role: "group",
@@ -854,7 +874,7 @@ var nt = {
 			}, [...i[15] ||= [f("span", {
 				class: "fas fa-history",
 				"aria-hidden": "true"
-			}, null, -1)]], 8, st), m(j, {
+			}, null, -1)]], 8, ct), m(Ce, {
 				ref_key: "historyPopup",
 				ref: n,
 				label: e.t("COM_SMARTBROWSER_HISTORY_TITLE"),
@@ -863,7 +883,7 @@ var nt = {
 				"panel-class": "resource-history-menu"
 			}, {
 				default: a(() => [
-					e.historyEntries?.length ? y("", !0) : (l(), v("p", ct, u(e.t("COM_SMARTBROWSER_HISTORY_EMPTY")), 1)),
+					e.historyEntries?.length ? y("", !0) : (l(), v("p", lt, u(e.t("COM_SMARTBROWSER_HISTORY_EMPTY")), 1)),
 					(l(!0), v(d, null, r(e.historyEntries, (e) => (l(), v("button", {
 						key: e.id,
 						type: "button",
@@ -872,7 +892,7 @@ var nt = {
 						onClick: (r) => {
 							n.value?.close(), t.$emit("history-open", e.id);
 						}
-					}, u(e.title), 9, lt))), 128)),
+					}, u(e.title), 9, ut))), 128)),
 					e.historyEntries?.length ? (l(), v("button", {
 						key: 1,
 						type: "button",
@@ -886,7 +906,7 @@ var nt = {
 					}, null, -1), h(" " + u(e.t("COM_SMARTBROWSER_HISTORY_CLEAR")), 1)])) : y("", !0)
 				]),
 				_: 1
-			}, 8, ["label"])], 8, K),
+			}, 8, ["label"])], 8, st),
 			e.reorderVisible ? (l(), p(se, {
 				key: 0,
 				enabled: e.reorderEnabled,
@@ -904,8 +924,8 @@ var nt = {
 			}, [...i[17] ||= [f("span", {
 				class: "fas fa-retweet",
 				"aria-hidden": "true"
-			}, null, -1)]], 8, ut)) : y("", !0),
-			m(j, {
+			}, null, -1)]], 8, dt)) : y("", !0),
+			m(Ce, {
 				label: e.t("COM_SMARTBROWSER_SEARCH"),
 				icon: "fas fa-search",
 				"panel-class": "resource-search-row",
@@ -922,7 +942,7 @@ var nt = {
 					"aria-label": e.t("COM_SMARTBROWSER_SEARCH"),
 					placeholder: e.t("COM_SMARTBROWSER_SEARCH"),
 					onInput: i[5] ||= (e) => t.$emit("search", e.target.value)
-				}, null, 40, dt), f("button", {
+				}, null, 40, ft), f("button", {
 					type: "submit",
 					class: "btn btn-primary",
 					title: e.t("COM_SMARTBROWSER_SEARCH"),
@@ -930,7 +950,7 @@ var nt = {
 				}, [...i[18] ||= [f("span", {
 					class: "fas fa-search",
 					"aria-hidden": "true"
-				}, null, -1)]], 8, ft)], 32)]),
+				}, null, -1)]], 8, pt)], 32)]),
 				_: 1
 			}, 8, ["label"]),
 			x("sort") ? (l(), p(ae, {
@@ -957,7 +977,7 @@ var nt = {
 			}, [...i[19] ||= [f("span", {
 				class: "fas fa-search-minus",
 				"aria-hidden": "true"
-			}, null, -1)]], 8, pt)) : y("", !0),
+			}, null, -1)]], 8, mt)) : y("", !0),
 			x("zoom") ? (l(), v("button", {
 				key: 4,
 				type: "button",
@@ -968,7 +988,7 @@ var nt = {
 			}, [...i[20] ||= [f("span", {
 				class: "fas fa-search-plus",
 				"aria-hidden": "true"
-			}, null, -1)]], 8, mt)) : y("", !0),
+			}, null, -1)]], 8, ht)) : y("", !0),
 			x("thumbnails") ? (l(), v("button", {
 				key: 5,
 				type: "button",
@@ -988,7 +1008,7 @@ var nt = {
 			}, [i[22] ||= f("span", {
 				class: "fas fa-calendar",
 				"aria-hidden": "true"
-			}, null, -1), f("small", gt, u(g.value), 1)], 8, ht)) : y("", !0),
+			}, null, -1), f("small", _t, u(g.value), 1)], 8, gt)) : y("", !0),
 			x("dateField") && e.columns?.length ? (l(), p(xe, {
 				key: 7,
 				columns: e.columns,
@@ -1002,7 +1022,7 @@ var nt = {
 				"shown-columns",
 				"t"
 			])) : y("", !0),
-			f("div", _t, [(l(!0), v(d, null, r(e.views, (n) => (l(), v("button", {
+			f("div", vt, [(l(!0), v(d, null, r(e.views, (n) => (l(), v("button", {
 				key: n.id,
 				type: "button",
 				class: E(["resource-icon-button", { active: e.activeView === n.id }]),
@@ -1011,7 +1031,7 @@ var nt = {
 			}, [f("span", {
 				class: E(n.icon),
 				"aria-hidden": "true"
-			}, null, 2)], 10, vt))), 128))]),
+			}, null, 2)], 10, yt))), 128))]),
 			f("button", {
 				type: "button",
 				class: E(["resource-icon-button", { active: e.showInfo }]),
@@ -1020,17 +1040,17 @@ var nt = {
 			}, [...i[23] ||= [f("span", {
 				class: "fas fa-info",
 				"aria-hidden": "true"
-			}, null, -1)]], 10, yt)
+			}, null, -1)]], 10, bt)
 		])])]));
 	}
-}, xt = {
+}, St = {
 	__name: "ResourceNodeVisual",
 	props: {
 		resource: Object,
 		open: Boolean
 	},
 	setup(e) {
-		return (t, n) => (l(), p(Te, {
+		return (t, n) => (l(), p(Ee, {
 			resource: e.resource,
 			variant: "compact",
 			"allow-image": !1,
@@ -1038,13 +1058,13 @@ var nt = {
 			"align-base-start": ""
 		}, null, 8, ["resource", "open"]));
 	}
-}, St = ["aria-label"], Ct = { class: "resource-tree-content" }, wt = ["open", "onToggle"], Tt = ["onClick"], q = {
+}, Ct = ["aria-label"], wt = { class: "resource-tree-content" }, Tt = ["open", "onToggle"], q = ["onClick"], Et = {
 	key: 0,
 	class: "resource-adapter-roots"
-}, Et = ["onClick"], Dt = {
+}, Dt = ["onClick"], Ot = {
 	key: 1,
 	class: "resource-tree-branch"
-}, Ot = ["onClick"], kt = ["onClick"], At = {
+}, kt = ["onClick"], At = ["onClick"], jt = {
 	__name: "ResourceTree",
 	props: {
 		adapters: Array,
@@ -1065,7 +1085,7 @@ var nt = {
 		return (i, a) => (l(), v("nav", {
 			class: "resource-sidebar",
 			"aria-label": t.t("COM_SMARTBROWSER_VIEW")
-		}, [f("div", Ct, [(l(!0), v(d, null, r(t.adapters, (n) => (l(), v("details", {
+		}, [f("div", wt, [(l(!0), v(d, null, r(t.adapters, (n) => (l(), v("details", {
 			key: n.id,
 			class: "resource-adapter",
 			open: n.id === t.activeAdapter,
@@ -1073,7 +1093,7 @@ var nt = {
 		}, [f("summary", { onClick: b((e) => c(n.id), ["prevent"]) }, [f("span", {
 			class: E(n.icon),
 			"aria-hidden": "true"
-		}, null, 2), h(" " + u(n.title), 1)], 8, Tt), n.id !== t.activeAdapter || _.value ? (l(), v("div", q, [(l(!0), v(d, null, r(n.id === t.activeAdapter ? t.roots : [], (a) => (l(), v("section", {
+		}, null, 2), h(" " + u(n.title), 1)], 8, q), n.id !== t.activeAdapter || _.value ? (l(), v("div", Et, [(l(!0), v(d, null, r(n.id === t.activeAdapter ? t.roots : [], (a) => (l(), v("section", {
 			key: a.id,
 			class: E(["resource-tree-root", { "root-hidden": a.visible === !1 }])
 		}, [a.visible === !1 ? y("", !0) : (l(), v("button", {
@@ -1084,60 +1104,60 @@ var nt = {
 		}, [f("span", {
 			class: E(["resource-tree-root-icon", a.useResourceIcon ? a.icon : n.icon]),
 			"aria-hidden": "true"
-		}, null, 2), f("span", null, u(a.title), 1)], 10, Et)), p(a) ? (l(), v("div", Dt, [(l(!0), v(d, null, r(g(a), (n) => (l(), v("button", {
+		}, null, 2), f("span", null, u(a.title), 1)], 10, Dt)), p(a) ? (l(), v("div", Ot, [(l(!0), v(d, null, r(g(a), (n) => (l(), v("button", {
 			key: n.id,
 			type: "button",
 			class: E({ active: t.selectedNode === n.id }),
 			style: e(x(a, g(a).indexOf(n))),
 			onClick: (e) => i.$emit("open", n.id)
-		}, [m(xt, {
+		}, [m(St, {
 			resource: n,
 			open: !0
-		}, null, 8, ["resource"]), f("span", null, u(n.title), 1)], 14, Ot))), 128)), (l(!0), v(d, null, r(t.nodes, (t) => (l(), v(d, { key: t.id }, [t.navigable === !1 ? (l(), v("div", {
+		}, null, 8, ["resource"]), f("span", null, u(n.title), 1)], 14, kt))), 128)), (l(!0), v(d, null, r(t.nodes, (t) => (l(), v(d, { key: t.id }, [t.navigable === !1 ? (l(), v("div", {
 			key: 1,
 			class: "resource-tree-entry resource-tree-static",
 			style: e(x(a, g(a).length))
-		}, [m(xt, { resource: t }, null, 8, ["resource"]), f("span", null, u(t.title), 1)], 4)) : (l(), v("button", {
+		}, [m(St, { resource: t }, null, 8, ["resource"]), f("span", null, u(t.title), 1)], 4)) : (l(), v("button", {
 			key: 0,
 			type: "button",
 			class: "resource-tree-entry",
 			style: e(x(a, g(a).length)),
 			onClick: (e) => i.$emit("open", t.id)
-		}, [m(xt, { resource: t }, null, 8, ["resource"]), f("span", null, u(t.title), 1)], 12, kt))], 64))), 128))])) : y("", !0)], 2))), 128))])) : y("", !0)], 40, wt))), 128))]), n(i.$slots, "footer")], 8, St));
+		}, [m(St, { resource: t }, null, 8, ["resource"]), f("span", null, u(t.title), 1)], 12, At))], 64))), 128))])) : y("", !0)], 2))), 128))])) : y("", !0)], 40, Tt))), 128))]), n(i.$slots, "footer")], 8, Ct));
 	}
-}, jt = ["aria-label", "aria-busy"], Mt = [
+}, Mt = ["aria-label", "aria-busy"], Nt = [
 	"disabled",
 	"title",
 	"aria-label"
-], Nt = {
+], Pt = {
 	key: 1,
 	role: "status",
 	"aria-live": "polite"
-}, Pt = {
+}, Ft = {
 	key: 2,
 	role: "status",
 	"aria-live": "polite"
-}, Ft = [
+}, It = [
 	"disabled",
 	"title",
 	"aria-label"
-], It = [
+], Lt = [
 	"disabled",
 	"title",
 	"aria-label"
-], Lt = {
+], Rt = {
 	key: 0,
 	class: "spinner-border spinner-border-sm",
 	"aria-hidden": "true"
-}, Rt = {
+}, zt = {
 	key: 1,
 	class: "fas fa-angle-down",
 	"aria-hidden": "true"
-}, zt = { class: "resource-load-label" }, J = [
+}, J = { class: "resource-load-label" }, Y = [
 	"disabled",
 	"title",
 	"aria-label"
-], Y = { class: "resource-load-label" }, Bt = {
+], Bt = { class: "resource-load-label" }, Vt = {
 	__name: "ResourcePagination",
 	props: {
 		page: Object,
@@ -1173,9 +1193,9 @@ var nt = {
 			}, [...r[4] ||= [f("span", {
 				class: "fas fa-chevron-left",
 				"aria-hidden": "true"
-			}, null, -1)]], 8, Mt)) : y("", !0),
-			n.value ? (l(), v("span", Nt, u(e.t("COM_SMARTBROWSER_PAGE_RANGE").replace("%1$s", String(e.page.total ? e.smart ? 1 : e.page.offset + 1 : 0)).replace("%2$s", String(e.smart ? e.loaded : Math.min(e.page.offset + e.page.limit, e.page.total))).replace("%3$s", String(e.page.total))), 1)) : y("", !0),
-			n.value ? y("", !0) : (l(), v("span", Pt, u(e.t("COM_SMARTBROWSER_ITEM_COUNT").replace("%s", String(e.page?.total ?? e.total))), 1)),
+			}, null, -1)]], 8, Nt)) : y("", !0),
+			n.value ? (l(), v("span", Pt, u(e.t("COM_SMARTBROWSER_PAGE_RANGE").replace("%1$s", String(e.page.total ? e.smart ? 1 : e.page.offset + 1 : 0)).replace("%2$s", String(e.smart ? e.loaded : Math.min(e.page.offset + e.page.limit, e.page.total))).replace("%3$s", String(e.page.total))), 1)) : y("", !0),
+			n.value ? y("", !0) : (l(), v("span", Ft, u(e.t("COM_SMARTBROWSER_ITEM_COUNT").replace("%s", String(e.page?.total ?? e.total))), 1)),
 			n.value && !e.smart ? (l(), v("button", {
 				key: 3,
 				type: "button",
@@ -1187,7 +1207,7 @@ var nt = {
 			}, [...r[5] ||= [f("span", {
 				class: "fas fa-chevron-right",
 				"aria-hidden": "true"
-			}, null, -1)]], 8, Ft)) : e.smart && e.page?.hasMore ? (l(), v("button", {
+			}, null, -1)]], 8, It)) : e.smart && e.page?.hasMore ? (l(), v("button", {
 				key: 4,
 				type: "button",
 				class: "btn btn-outline-secondary resource-load-more",
@@ -1195,7 +1215,7 @@ var nt = {
 				title: e.t("COM_SMARTBROWSER_LOAD_MORE"),
 				"aria-label": e.t("COM_SMARTBROWSER_LOAD_MORE"),
 				onClick: r[2] ||= (e) => t.$emit("more")
-			}, [e.busy ? (l(), v("span", Lt)) : (l(), v("span", Rt)), f("span", zt, u(e.t(e.busy ? "COM_SMARTBROWSER_LOADING" : "COM_SMARTBROWSER_LOAD_MORE")), 1)], 8, It)) : y("", !0),
+			}, [e.busy ? (l(), v("span", Rt)) : (l(), v("span", zt)), f("span", J, u(e.t(e.busy ? "COM_SMARTBROWSER_LOADING" : "COM_SMARTBROWSER_LOAD_MORE")), 1)], 8, Lt)) : y("", !0),
 			e.smart && e.page?.hasMore ? (l(), v("button", {
 				key: 5,
 				type: "button",
@@ -1207,10 +1227,10 @@ var nt = {
 			}, [r[6] ||= f("span", {
 				class: "fas fa-angle-double-down",
 				"aria-hidden": "true"
-			}, null, -1), f("span", Y, u(e.t("COM_SMARTBROWSER_LOAD_ALL")), 1)], 8, J)) : y("", !0)
-		], 10, jt));
+			}, null, -1), f("span", Bt, u(e.t("COM_SMARTBROWSER_LOAD_ALL")), 1)], 8, Y)) : y("", !0)
+		], 10, Mt));
 	}
-}, Vt = {
+}, Ht = {
 	__name: "ResourceLoadSentinel",
 	props: {
 		enabled: Boolean,
@@ -1255,7 +1275,7 @@ var nt = {
 			"aria-hidden": "true"
 		}, null, 512));
 	}
-}, Ht = /* @__PURE__ */ new Set([
+}, Ut = /* @__PURE__ */ new Set([
 	"articles",
 	"categories",
 	"tags",
@@ -1263,12 +1283,12 @@ var nt = {
 	"menus",
 	"users",
 	"media"
-]), Ut = (e, t, n, r = !1) => {
+]), Wt = (e, t, n, r = !1) => {
 	let i = r ? "" : e.startsWith("flat-") ? new URL(n).searchParams.get("flatFromBrowseRoot") || "" : t || "";
 	return `supjx.smartbrowser.ui.${e.replace(/^flat-/, "")}.${i}`;
-}, Wt = (e, t, n, r) => {
+}, Gt = (e, t, n, r) => {
 	let i = new URL(e);
-	if (!Ht.has(t)) return i.toString();
+	if (!Ut.has(t)) return i.toString();
 	i.searchParams.set("flatFromAdapter", t), i.searchParams.set("flatFromNode", n), r ? i.searchParams.set("flatFromBrowseRoot", r) : i.searchParams.delete("flatFromBrowseRoot");
 	let a = `flat-${t}`;
 	if (i.searchParams.set("adapter", a), i.searchParams.set("node", `${a}:root`), t === "articles" || t === "categories") {
@@ -1276,8 +1296,8 @@ var nt = {
 		e?.startsWith("category:") ? i.searchParams.set("browseRoot", e) : i.searchParams.delete("browseRoot"), i.searchParams.delete("flatScope");
 	} else r ? i.searchParams.set("browseRoot", r) : i.searchParams.delete("browseRoot"), i.searchParams.set("flatScope", n);
 	return i.toString();
-}, Gt = (e, t) => {
-	let n = new URL(e), r = n.searchParams.get("flatFromAdapter"), i = Ht.has(r) ? r : "articles", a = n.searchParams.get("flatFromBrowseRoot") || (r ? null : t), o = n.searchParams.get("flatFromNode") || a || "content:root";
+}, Kt = (e, t) => {
+	let n = new URL(e), r = n.searchParams.get("flatFromAdapter"), i = Ut.has(r) ? r : "articles", a = n.searchParams.get("flatFromBrowseRoot") || (r ? null : t), o = n.searchParams.get("flatFromNode") || a || "content:root";
 	n.searchParams.set("adapter", i), n.searchParams.set("node", o), a ? n.searchParams.set("browseRoot", a) : n.searchParams.delete("browseRoot");
 	for (let e of [
 		"flatFromAdapter",
@@ -1286,7 +1306,7 @@ var nt = {
 		"flatScope"
 	]) n.searchParams.delete(e);
 	return n.toString();
-}, Kt = (e, t) => {
+}, qt = (e, t) => {
 	let n = new URL(e);
 	if (!n.searchParams.get("adapter")?.startsWith("flat-") || !t) return n.toString();
 	let r = n.searchParams.get("adapter");
@@ -1295,9 +1315,9 @@ var nt = {
 		e ? n.searchParams.set("browseRoot", e) : n.searchParams.delete("browseRoot"), n.searchParams.delete("flatScope");
 	} else n.searchParams.set("flatScope", t);
 	return n.toString();
-}, qt = (e) => e.mode === "manage" && !e.pickerInstance && !e.pickerContext, Jt = (e, t = D()) => qt(e) ? `supjx.smartbrowser.${e.adapter.replace(/^flat-/, "")}` : `supjx.smartbrowser.picker.${O(e, k(t))}.${e.adapter.replace(/^flat-/, "")}`, Yt = class {
+}, Jt = (e) => e.mode === "manage" && !e.pickerInstance && !e.pickerContext, Yt = (e, t = D()) => Jt(e) ? `supjx.smartbrowser.${e.adapter.replace(/^flat-/, "")}` : `supjx.smartbrowser.picker.${O(e, k(t))}.${e.adapter.replace(/^flat-/, "")}`, Xt = class {
 	constructor(e = D(), t = "supjx.smartbrowser.media", n = null) {
-		this.storage = e, this.key = t, this.options = n, this.nodeKey = n ? ee(n, e) : null;
+		this.storage = e, this.key = t, this.options = n, this.nodeKey = n ? A(n, e) : null;
 	}
 	load(e) {
 		try {
@@ -1333,7 +1353,7 @@ var nt = {
 			}));
 		}
 	}
-}, Xt = {
+}, Zt = {
 	articles: [
 		["tagPaths", "COM_SMARTBROWSER_TAGS"],
 		["access", "JFIELD_ACCESS_LABEL"],
@@ -1366,12 +1386,12 @@ var nt = {
 			"size"
 		]
 	]
-}, Zt = (e) => ({
+}, Qt = (e) => ({
 	stateLabel: "status",
 	width: "dimension",
 	link: "url"
 })[e.split(".").pop()] || e.split(".").pop();
-function Qt(e, t) {
+function $t(e, t) {
 	let n = e?.columns || [], r = n.map((e) => ({
 		...e,
 		defaultVisible: !0
@@ -1382,8 +1402,8 @@ function Qt(e, t) {
 			label: "COM_SMARTBROWSER_LOCATION",
 			source: "metadata.location"
 		},
-		...(Xt[o] || []).map(([e, t, n]) => ({
-			id: Zt(e),
+		...(Zt[o] || []).map(([e, t, n]) => ({
+			id: Qt(e),
 			label: t,
 			source: `metadata.${e}`,
 			format: n
@@ -1391,7 +1411,7 @@ function Qt(e, t) {
 	], c = i.has("dates");
 	for (let e of s) {
 		if (!e.source || !e.label || e.source === "metadata.locationPath" || o === "articles" && e.source === "metadata.categoryPath") continue;
-		let t = e.id || Zt(e.source);
+		let t = e.id || Qt(e.source);
 		i.has(t) || a.has(e.source) || c && ["created", "modified"].includes(t) || (i.add(t), a.add(e.source), r.push({
 			id: t,
 			label: o === "articles" && t === "tagPaths" ? "COM_SMARTBROWSER_TAGS" : e.label,
@@ -1405,72 +1425,72 @@ function Qt(e, t) {
 }
 //#endregion
 //#region resources/js/components/SmartBrowserApp.vue
-var $t = {
+var en = {
 	key: 0,
 	class: "smartbrowser-busy",
 	role: "status",
 	"aria-live": "polite"
-}, en = [
+}, tn = [
 	"aria-pressed",
 	"title",
 	"aria-label"
-], tn = [
+], nn = [
 	"aria-pressed",
 	"title",
 	"aria-label"
-], nn = { class: "sb-tree-handle-rail" }, rn = [
+], rn = { class: "sb-tree-handle-rail" }, an = [
 	"title",
 	"aria-label",
 	"aria-expanded",
 	"aria-busy"
-], an = {
+], on = {
 	key: 0,
 	class: "spinner-border spinner-border-sm",
 	"aria-hidden": "true"
-}, on = { class: "resource-main" }, sn = ["aria-busy"], cn = {
+}, sn = { class: "resource-main" }, cn = ["aria-busy"], ln = {
 	key: 0,
 	class: "resource-loader",
 	role: "status",
 	"aria-live": "polite"
-}, ln = {
+}, un = {
 	key: 1,
 	class: "resource-empty"
-}, un = {
+}, dn = {
 	key: 3,
 	class: "resource-drop-overlay"
-}, dn = {
+}, fn = {
 	key: 4,
 	class: "sb-browser-info-rail"
-}, fn = { class: "resource-picker-collection-body" }, pn = {
+}, pn = { class: "resource-picker-collection-body" }, mn = {
 	__name: "SmartBrowserApp",
 	setup(n) {
-		let r = C("browser"), d = C("smartBrowserOptions"), _ = C("persistence"), x = d.application === "site" && window.self === window.top, w = i("normal"), k = i(null), A = i("620px"), ae = i(window.innerWidth);
-		async function se(e) {
+		let r = C("browser"), d = C("smartBrowserOptions"), _ = C("persistence"), x = d.application === "site" && window.self === window.top, w = i("normal"), k = i(null), j = i("620px"), ne = i(window.innerWidth);
+		async function ae(e) {
 			if (await z(F.selectedNode, { offset: e }), F.error) return;
 			let t = k.value?.querySelector(".resource-browser");
 			t && getComputedStyle(t).overflowY !== "visible" && (t.scrollTop = 0);
 		}
-		let me = i(null), ge = i(null), ve = i(null), be = i("0px"), xe = i("0px"), j, Te, N, ke, Ae = () => {
-			ae.value = window.innerWidth;
+		let se = i(null), me = i(null), ge = i(null), ve = i("0px"), be = i("0px"), xe, Ce, Ee, Ae, je = () => {
+			ne.value = window.innerWidth;
 			let e = k.value;
-			e && (A.value = `${De(e)}px`, be.value = `${ve.value?.getBoundingClientRect().height || 0}px`, xe.value = `${ge.value?.getBoundingClientRect().height || 0}px`);
-		}, Ne, Pe = S(() => ({
+			e && (j.value = `${Oe(e)}px`, ve.value = `${ge.value?.getBoundingClientRect().height || 0}px`, be.value = `${me.value?.getBoundingClientRect().height || 0}px`);
+		}, Me, Fe = S(() => ({
 			normal: "COM_SMARTBROWSER_DISPLAY_WIDE",
 			wide: "COM_SMARTBROWSER_DISPLAY_FOCUS",
 			focus: "COM_SMARTBROWSER_DISPLAY_NORMAL"
-		})[w.value]), Fe = () => {
-			w.value = Ne.cycle();
+		})[w.value]), Ie = () => {
+			w.value = Me.cycle();
 		};
 		t(() => {
-			j = document.getElementById("system-message-container"), ge.value && j && !j.contains(k.value) && (Te = document.createComment("SmartBrowser message position"), j.before(Te), ge.value.append(j)), x && (Ne = je(document.getElementById("smartbrowser-app"), (e) => {
+			xe = document.getElementById("system-message-container"), me.value && xe && !xe.contains(k.value) && (Ce = document.createComment("SmartBrowser message position"), xe.before(Ce), me.value.append(xe)), x && (Me = Ne(document.getElementById("smartbrowser-app"), (e) => {
 				w.value = e;
-			})), Ae(), N = new ResizeObserver(Ae), N.observe(k.value.parentElement), ve.value && N.observe(ve.value), ge.value && N.observe(ge.value);
+			})), je(), Ee = new ResizeObserver(je), Ee.observe(k.value.parentElement), ge.value && Ee.observe(ge.value), me.value && Ee.observe(me.value);
 			let e = k.value.closest("dialog");
-			e && N.observe(e), ke = Me(k.value, () => me.value?.element, d.nativeToolbarTarget), window.addEventListener("resize", Ae);
-		}), g(w, () => T(Ae)), c(() => {
-			Te?.parentNode && Te.replaceWith(j), N?.disconnect(), ke?.(), window.removeEventListener("resize", Ae), Ne?.destroy();
+			e && Ee.observe(e), Ae = Pe(k.value, () => se.value?.element, d.nativeToolbarTarget), window.addEventListener("resize", je);
+		}), g(w, () => T(je)), c(() => {
+			Ce?.parentNode && Ce.replaceWith(xe), Ee?.disconnect(), Ae?.(), window.removeEventListener("resize", je), Me?.destroy();
 		});
-		let Ie = C("actionDriver"), P = C("resourceApi"), Le = C("viewRegistry"), { state: F, resources: I, bulkSelectableResources: Re, selection: L, focusedResource: R, load: z, focus: ze, toggle: Be, selectAll: Ve, invertSelection: He } = r;
+		let N = C("actionDriver"), P = C("resourceApi"), Le = C("viewRegistry"), { state: F, resources: I, bulkSelectableResources: Re, selection: L, focusedResource: R, load: z, focus: ze, toggle: Be, selectAll: Ve, invertSelection: He } = r;
 		g(() => [
 			F.revealIds,
 			F.busy,
@@ -1479,11 +1499,11 @@ var $t = {
 		], async () => {
 			if (!F.revealIds?.length || F.busy || F.loading) return;
 			let e = F.revealIds;
-			await T(), await new Promise((e) => requestAnimationFrame(() => requestAnimationFrame(e))), !q && k.value && e === F.revealIds && (Oe(k.value, e), F.revealIds = []);
+			await T(), await new Promise((e) => requestAnimationFrame(() => requestAnimationFrame(e))), !q && k.value && e === F.revealIds && (ke(k.value, e), F.revealIds = []);
 		});
 		let B = d.mode === "select" ? d.pickerContext || d.selectionHost : d.selectionHost || null, V = !!B?.collectionMode, Ue = d.mode === "select" || !!B, H = (e) => Joomla.Text?._(e, e) || e, We = (e) => H(F.pagination && ["COM_SMARTBROWSER_SELECT_ALL", "COM_SMARTBROWSER_INVERT_SELECTION"].includes(e) ? e + (F.loadingMode === "smart" ? "_LOADED" : "_PAGE") : e), Ge = S(() => H(d.adapters?.find((e) => e.id === d.adapter)?.title || d.adapters?.find((e) => e.id === d.adapter.replace(/^flat-/, ""))?.title || "COM_SMARTBROWSER_RESOURCE")), Ke = /* @__PURE__ */ new Map(), qe = (e) => {
 			let t = e?.selection?.adapter || e?.adapter;
-			if (!t || t === d.adapter.replace(/^flat-/, "")) return Ie;
+			if (!t || t === d.adapter.replace(/^flat-/, "")) return N;
 			if (!Ke.has(t)) {
 				let e = new ce({
 					...d,
@@ -1493,7 +1513,7 @@ var $t = {
 				});
 				Ke.set(t, {
 					api: e,
-					driver: new Ee(e, F, async () => {
+					driver: new De(e, F, async () => {
 						await U?.refresh();
 						for (let e of U?.browser.state.items || []) F.selectedResources[M(e)] = fe(e);
 						await z();
@@ -1502,19 +1522,20 @@ var $t = {
 			}
 			return Ke.get(t).driver.selectionHost = ot, Ke.get(t).driver;
 		}, Je = (e) => e?.collectionActions || F.actions, Ye = (e, t) => Je(t).find((t) => t.id === e.id) || e, Xe = (e, t) => {
-			if (!V || e.currentNode || !t.length) return Ie.available(e, t);
+			if (!V || e.currentNode || !t.length) return N.available(e, t);
 			if (e.single && t.length !== 1) return !1;
 			let n = (t) => (!t.collectionActions || t.collectionActions.some((t) => t.id === e.id)) && qe(t).available(Ye(e, t), [t]);
 			return e.exclusiveGroup ? t.some(n) : t.every(n);
 		}, Ze = async (e, t) => {
 			if (!Xe(e, t)) return;
-			if (!V || e.currentNode || !t.length) return Ie.execute(e, t);
-			let n = /* @__PURE__ */ new Map();
+			let n = e.id === "preview" ? Ft.value.flatMap((e) => (V ? qe(e) : N).previewEntry(Un(e), e)) : void 0;
+			if (!V || e.currentNode || !t.length) return N.execute(e, t, n);
+			let r = /* @__PURE__ */ new Map();
 			for (let e of t) {
 				let t = qe(e);
-				n.has(t) || n.set(t, []), n.get(t).push(e);
+				r.has(t) || r.set(t, []), r.get(t).push(e);
 			}
-			for (let [t, r] of n) await t.execute(Ye(e, r[0]), r);
+			for (let [t, i] of r) await t.execute(Ye(e, i[0]), i, n);
 		};
 		c(() => Ke.forEach(({ api: e, driver: t }) => {
 			t.destroy(), e.destroy();
@@ -1522,7 +1543,7 @@ var $t = {
 		let U, Qe = !1, $e = (e) => V ? e : {
 			...e,
 			selectionKey: void 0
-		}, nt = {
+		}, et = {
 			referenceItems: !0,
 			homogeneous: B?.homogeneous === !0,
 			readOnly: !1,
@@ -1566,7 +1587,7 @@ var $t = {
 				flatScope: null
 			})), (await rt.get(n).collection([e.id])).resources[0];
 		}
-		let W = ne({
+		let W = te({
 			consumer: B?.consumer,
 			usageCapabilities: B?.usageCapabilities,
 			profile: B?.selectionProfile || {},
@@ -1576,10 +1597,10 @@ var $t = {
 		}), at = () => F.selectedIds.flatMap((e) => {
 			let t = L.value.find((t) => M(t) === e);
 			if (t) return [{
-				selection: we(t, d.adapter.replace(/^flat-/, "")),
+				selection: Te(t, d.adapter.replace(/^flat-/, "")),
 				usage: W.get(t)
 			}];
-			let n = B?.getCollectionSnapshot?.().items.find((t) => Ce(t.selection) === e);
+			let n = B?.getCollectionSnapshot?.().items.find((t) => we(t.selection) === e);
 			return n ? [n] : [];
 		}), G = () => {
 			V && B.commitCollection?.({
@@ -1600,22 +1621,22 @@ var $t = {
 				return K.value++, G(), d.selectionHost?.onChange?.({ items: at() }), t && M(t) !== M(i) && W.forget(t), i;
 			}
 		} : null;
-		Ie.selectionHost = ot, g(() => [F.selectedIds, F.selectedResources], G, {
+		N.selectionHost = ot, g(() => [F.selectedIds, F.selectedResources], G, {
 			deep: !0,
 			flush: "sync"
 		}), c(G);
 		let K = i(0);
 		Ue && (U = ye({
-			config: nt,
+			config: et,
 			api: P,
 			translate: H,
 			notify: (e) => {
 				Qe = !0;
 				for (let t of e.items) {
-					let n = e.resources.find((e) => M(e) === Ce(t.selection));
+					let n = e.resources.find((e) => M(e) === we(t.selection));
 					if (n) for (let [e, r] of Object.entries(t.usage)) W.set($e(n), e, r);
 				}
-				F.selectedResources = Object.fromEntries(e.resources.map($e).map((e) => [M(e), fe(e)])), F.selectedIds = e.items.map((e) => V ? Ce(e.selection) : e.selection.id), K.value++, Qe = !1, G();
+				F.selectedResources = Object.fromEntries(e.resources.map($e).map((e) => [M(e), fe(e)])), F.selectedIds = e.items.map((e) => V ? we(e.selection) : e.selection.id), K.value++, Qe = !1, G();
 			}
 		}), U.refresh().catch((e) => Joomla.renderMessages({ error: [e.message] })), g(() => [F.selectedIds, K.value], () => {
 			Qe || U.setItems(at()).catch((e) => Joomla.renderMessages({ error: [e.message] }));
@@ -1634,7 +1655,7 @@ var $t = {
 				...ut.value,
 				[M(e)]: {}
 			}, K.value++, G());
-		}, xt = (e, t) => yt(R.value, e, t), St = S(() => {
+		}, bt = (e, t) => yt(R.value, e, t), St = S(() => {
 			let e = R.value;
 			return le({
 				resource: e,
@@ -1667,7 +1688,7 @@ var $t = {
 		c(() => {
 			q = !0, rt.forEach((e) => e.destroy());
 		});
-		let Et = Le.all(), Dt = S(() => Le.get(F.activeView)), Ot = i(!1), kt = S(() => F.loading || Ot.value), jt = async (e) => {
+		let Et = Le.all(), Dt = S(() => Le.get(F.activeView)), Ot = i(!1), kt = S(() => F.loading || Ot.value), At = async (e) => {
 			if (!(F.activeView === e || F.loading || F.busy || Ot.value)) {
 				Ot.value = !0;
 				try {
@@ -1689,7 +1710,7 @@ var $t = {
 			let e = ++Pt, t = {};
 			for (let e of I.value) try {
 				t[M(e)] = await Nt.serialize({
-					selection: we(e, d.adapter.replace(/^flat-/, "")),
+					selection: Te(e, d.adapter.replace(/^flat-/, "")),
 					usage: W.get(e)
 				}, e);
 			} catch {
@@ -1703,7 +1724,7 @@ var $t = {
 			...e,
 			selectionAddress: Mt.value[M(e)] || ""
 		})) : I.value), It = S(() => {
-			let e = Qt(F.presentation, d.adapter);
+			let e = $t(F.presentation, d.adapter);
 			return B && !e.some((e) => e.id === "selectionAddress") && e.push({
 				id: "selectionAddress",
 				source: "selectionAddress",
@@ -1716,8 +1737,8 @@ var $t = {
 			if (!t || ["title", "name"].includes(e)) return;
 			let n = t.defaultVisible ? "hiddenColumns" : "shownColumns";
 			F[n] = F[n].includes(e) ? F[n].filter((t) => t !== e) : [...F[n], e];
-		}, zt = i(!1), J = i(d.adapter.startsWith("flat-")), Y = i(null), Ht = i(!1), Yt = i(null), Xt = S(() => d.adapter === "media"), Zt = S(() => d.mode === "manage" && ["details", "grid"].includes(F.activeView) && F.presentation.orderingField && F.sortBy === F.presentation.orderingField && ["asc", "desc"].includes(F.sortDirection) && (d.adapter === "featured-articles" || String(F.filters.featured ?? "") !== "1")), pn = S(() => Zt.value && !F.busy && L.value.length > 0 && L.value.every((e) => e.capabilities?.reorder === !0)), mn = async (e) => {
-			if (!pn.value || !["up", "down"].includes(e)) return;
+		}, zt = i(!1), J = i(d.adapter.startsWith("flat-")), Y = i(null), Bt = i(!1), Ut = i(null), Xt = S(() => d.adapter === "media"), Zt = S(() => d.mode === "manage" && ["details", "grid"].includes(F.activeView) && F.presentation.orderingField && F.sortBy === F.presentation.orderingField && ["asc", "desc"].includes(F.sortDirection) && (d.adapter === "featured-articles" || String(F.filters.featured ?? "") !== "1")), Qt = S(() => Zt.value && !F.busy && L.value.length > 0 && L.value.every((e) => e.capabilities?.reorder === !0)), mn = async (e) => {
+			if (!Qt.value || !["up", "down"].includes(e)) return;
 			let t = L.value.map((e) => e.id), n = F.focusedId;
 			F.busy = !0;
 			try {
@@ -1744,8 +1765,8 @@ var $t = {
 			navigationOnly: !0
 		}) : null, gn = S(() => (d.adapters || []).filter((e) => (!Z || e.id !== d.adapter.slice(5)) && (!B?.allowedAdapters?.length || B.allowedAdapters.includes(e.id.replace(/^flat-/, "")))));
 		g(J, async (e) => {
-			if (!(e || !Z || Y.value || Ht.value)) {
-				Ht.value = !0;
+			if (!(e || !Z || Y.value || Bt.value)) {
+				Bt.value = !0;
 				try {
 					let e = (await Z.getResources("")).roots || [], t = d.flatTreeNode || e[0]?.id;
 					Y.value = {
@@ -1755,32 +1776,32 @@ var $t = {
 				} catch (e) {
 					q || Joomla.renderMessages({ error: [e.message] });
 				} finally {
-					Ht.value = !1;
+					Bt.value = !1;
 				}
 			}
 		}), c(() => Z?.destroy());
-		let Q = async (e) => {
+		let _n = async (e) => {
 			if (!Z) return z(e);
-			G(), await Pn(Wt(window.location.href, d.adapter.slice(5), e, d.flatTreeRoot || null));
-		}, _n = S(() => !X || !d.flatBreadcrumb?.length || d.flatBreadcrumb.length === 1 ? F.breadcrumb : d.flatBreadcrumb), vn = i([]), yn = i(null), $, bn = () => {
+			G(), await Pn(Gt(window.location.href, d.adapter.slice(5), e, d.flatTreeRoot || null));
+		}, Q = S(() => !X || !d.flatBreadcrumb?.length || d.flatBreadcrumb.length === 1 ? F.breadcrumb : d.flatBreadcrumb), vn = i([]), yn = i(null), $, bn = () => {
 			vn.value = $.entries(), yn.value = $.previous();
 		}, xn = () => {
-			$ = tt(D(), ee(d), d.browseRoot || ""), bn();
+			$ = nt(D(), A(d), d.browseRoot || ""), bn();
 		};
 		xn(), g(() => F.navigationRevision, () => {
-			$.visit(d.flatTreeNode || F.selectedNode, _n.value), bn();
+			$.visit(d.flatTreeNode || F.selectedNode, Q.value), bn();
 		});
 		let Sn = async (e) => {
-			await Q(e), !Z && (F.error || F.selectedNode !== e) && ($.remove(e), bn());
+			await _n(e), !Z && (F.error || F.selectedNode !== e) && ($.remove(e), bn());
 		}, Cn = () => {
-			$.clear(), $.visit(d.flatTreeNode || F.selectedNode, _n.value), bn();
+			$.clear(), $.visit(d.flatTreeNode || F.selectedNode, Q.value), bn();
 		}, wn = () => {
 			let e = $.back();
 			bn(), e && Sn(e.id);
 		};
 		function Tn() {
 			let e = D();
-			_ && (_.storage = e, _.key = Jt(d, e), _.nodeKey = ee(d, e)), e.removeItem(Jt(d, e)), e.removeItem(kn), e.removeItem(ee(d, e)), F.activeView = d.defaultView || "grid", F.showInfo = !1, F.search = "", F.hiddenColumns = [], F.shownColumns = [], F.sortBy = d.defaultSortBy || "", F.sortDirection = d.defaultSortDirection || "", F.viewOptions = {
+			_ && (_.storage = e, _.key = Yt(d, e), _.nodeKey = A(d, e)), e.removeItem(Yt(d, e)), e.removeItem(kn), e.removeItem(A(d, e)), F.activeView = d.defaultView || "grid", F.showInfo = !1, F.search = "", F.hiddenColumns = [], F.shownColumns = [], F.sortBy = d.defaultSortBy || "", F.sortDirection = d.defaultSortDirection || "", F.viewOptions = {
 				gridSize: "md",
 				detailsThumbnails: !1,
 				detailsDateMode: "modified"
@@ -1790,9 +1811,9 @@ var $t = {
 		}
 		function En(e) {
 			let t = Joomla.getOptions?.("com_smartbrowser.preferences", {}) || {};
-			d.editorMode = e.editorMode === "inherit" ? t.editorDefault || "modal" : e.editorMode, Ie.editorMode = d.editorMode, xn(), r.applyLoadingPreferences(e);
+			d.editorMode = e.editorMode === "inherit" ? t.editorDefault || "modal" : e.editorMode, N.editorMode = d.editorMode, xn(), r.applyLoadingPreferences(e);
 		}
-		let Dn = i(!1), On = Object.fromEntries(Object.entries(d.gridWidths || {}).map(([e, t]) => [`--sb-grid-${e}`, `${t}px`])), kn = qt(d) ? Ut(d.adapter, d.browseRoot, window.location.href, !0) : `supjx.smartbrowser.ui.picker.${O(d)}.${d.adapter.replace(/^flat-/, "")}`, An = (() => {
+		let Dn = i(!1), On = Object.fromEntries(Object.entries(d.gridWidths || {}).map(([e, t]) => [`--sb-grid-${e}`, `${t}px`])), kn = Jt(d) ? Wt(d.adapter, d.browseRoot, window.location.href, !0) : `supjx.smartbrowser.ui.picker.${O(d)}.${d.adapter.replace(/^flat-/, "")}`, An = (() => {
 			try {
 				return JSON.parse(D().getItem(kn) || "{}");
 			} catch {
@@ -1809,7 +1830,7 @@ var $t = {
 		}, Pn = async (e) => {
 			Dn.value || (Dn.value = !0, F.loading = !0, await T(), await new Promise((e) => requestAnimationFrame(() => requestAnimationFrame(e))), window.location.assign(e));
 		}, Fn = () => {
-			Mn({ flat: !X }), Pn(X ? Gt(window.location.href, d.browseRoot) : Wt(window.location.href, d.adapter, F.selectedNode, d.browseRoot));
+			Mn({ flat: !X }), Pn(X ? Kt(window.location.href, d.browseRoot) : Gt(window.location.href, d.adapter, F.selectedNode, d.browseRoot));
 		}, In = S(() => d.adapters?.find((e) => e.id === d.adapter)?.icon || d.adapters?.find((e) => e.id === d.adapter.replace(/^flat-/, ""))?.icon || "fas fa-list"), Ln = S(() => d.adapters?.find((e) => e.id === d.adapter)?.nodeOpenIcon || {
 			media: "fas fa-folder-open",
 			articles: "fas fa-box-open",
@@ -1858,7 +1879,7 @@ var $t = {
 				resources: [...e]
 			};
 			V && (r.collectionItems = e.map((e) => ({
-				selection: we(e, d.adapter.replace(/^flat-/, "")),
+				selection: Te(e, d.adapter.replace(/^flat-/, "")),
 				usage: n.usage[M(e)] || {}
 			}))), B && (r.pickerInstance = d.pickerInstance, r.usage = n.usage), document.dispatchEvent(new CustomEvent("smartbrowser:select", { detail: r })), window.parent !== window && window.parent.document.dispatchEvent(new CustomEvent("smartbrowser:select", { detail: r }));
 		}, Vn = (e) => {
@@ -1893,12 +1914,12 @@ var $t = {
 			if (X && d.flatBreadcrumb?.some((t) => t.id === e)) {
 				if (e === d.flatBreadcrumb.at(-1)?.id) return;
 				let t = new URL(window.location.href), n = t.searchParams.get("flatFromBrowseRoot") || (t.searchParams.has("flatFromAdapter") ? null : d.browseRoot);
-				await Pn(Wt(window.location.href, d.adapter.replace(/^flat-/, ""), e, n));
+				await Pn(Gt(window.location.href, d.adapter.replace(/^flat-/, ""), e, n));
 				return;
 			}
 			if (d.adapter.startsWith("flat-") && e === F.selectedNode && e === F.roots[0]?.id) {
 				F.search = "", F.sortBy = d.defaultSortBy || "", F.sortDirection = d.defaultSortDirection || "";
-				let e = Kt(window.location.href, d.flatRootNode);
+				let e = qt(window.location.href, d.flatRootNode);
 				if (e !== window.location.href) {
 					(F.presentation.filters || []).forEach((e) => {
 						F.filters[e.id] = e.default ?? "";
@@ -1921,11 +1942,11 @@ var $t = {
 			], t = e.indexOf(F.viewOptions.detailsDateMode);
 			F.viewOptions.detailsDateMode = e[(t + 1) % e.length];
 		}, tr = async (e) => {
-			zt.value = !1, Xt.value && await Ie.uploadFiles(e.dataTransfer?.files);
+			zt.value = !1, Xt.value && await N.uploadFiles(e.dataTransfer?.files);
 		};
 		return t(() => {
 			if (X && Mn({ flat: !0 }), !X && hn && An.flat === !0) {
-				window.location.replace(Wt(window.location.href, d.adapter, F.selectedNode, d.browseRoot));
+				window.location.replace(Gt(window.location.href, d.adapter, F.selectedNode, d.browseRoot));
 				return;
 			}
 			z(F.selectedNode).then(async () => {
@@ -1937,8 +1958,8 @@ var $t = {
 							homogeneous: B.homogeneous
 						});
 						if (q) return;
-						if (F.selectedResources = Object.fromEntries(t.resources.map((e) => [M(e), fe(e)])), F.selectedIds = t.items.map((e) => Ce(e.selection)), F.focusedId = F.selectedIds.find((e) => I.value.some((t) => M(t) === e)) || F.selectedIds[0] || null, B.initialFocus) {
-							let e = Ce(B.initialFocus);
+						if (F.selectedResources = Object.fromEntries(t.resources.map((e) => [M(e), fe(e)])), F.selectedIds = t.items.map((e) => we(e.selection)), F.focusedId = F.selectedIds.find((e) => I.value.some((t) => M(t) === e)) || F.selectedIds[0] || null, B.initialFocus) {
+							let e = we(B.initialFocus);
 							F.selectedIds.includes(e) && (F.focusedId = e);
 						}
 					} catch (e) {
@@ -1968,18 +1989,18 @@ var $t = {
 			}]),
 			style: e({
 				...s(On),
-				"--sb-browser-available-height": A.value,
-				"--sb-picker-footer-height": be.value,
-				"--sb-picker-message-height": xe.value
+				"--sb-browser-available-height": j.value,
+				"--sb-picker-footer-height": ve.value,
+				"--sb-picker-message-height": be.value
 			})
 		}, [
-			s(F).busy ? (l(), v("div", $t, [n[17] ||= f("span", {
+			s(F).busy ? (l(), v("div", en, [n[17] ||= f("span", {
 				class: "spinner-border",
 				"aria-hidden": "true"
 			}, null, -1), f("span", null, u(H("COM_SMARTBROWSER_WORKING")), 1)])) : y("", !0),
-			m(et, {
+			m(tt, {
 				ref_key: "browserHeader",
-				ref: me,
+				ref: se,
 				"native-toolbar-target": s(d).nativeToolbarTarget,
 				"heading-title": s(B) || s(d).mode === "select" ? ct.value : Ge.value,
 				"heading-subtitle": s(B) || s(d).mode === "select" ? s(B)?.subtitle : s(d).browserDescription,
@@ -2005,7 +2026,7 @@ var $t = {
 				"confirm-label": s(B)?.confirmLabel,
 				t: H,
 				onAction: n[1] ||= (e) => Ze(e, s(L)),
-				onBatch: n[2] ||= (e) => Yt.value?.open(),
+				onBatch: n[2] ||= (e) => Ut.value?.open(),
 				onCancel: n[3] ||= (e) => s(B)?.cancel(),
 				onToggleFlat: Fn,
 				onToggleFilters: Nn,
@@ -2018,7 +2039,7 @@ var $t = {
 					title: ""
 				}])
 			}, {
-				preferences: a(() => [m(te, {
+				preferences: a(() => [m(ee, {
 					t: H,
 					adapter: s(d).adapter,
 					"current-view": "",
@@ -2036,18 +2057,18 @@ var $t = {
 				}, [f("span", {
 					class: E(st.value ? "fas fa-compress" : "fas fa-expand"),
 					"aria-hidden": "true"
-				}, null, 2)], 10, en)) : y("", !0), s(x) ? (l(), v("button", {
+				}, null, 2)], 10, tn)) : y("", !0), s(x) ? (l(), v("button", {
 					key: 1,
 					type: "button",
 					class: E(["resource-icon-button resource-display-toggle", { active: w.value !== "normal" }]),
 					"aria-pressed": w.value !== "normal",
-					title: H(Pe.value),
-					"aria-label": H(Pe.value),
-					onClick: Fe
+					title: H(Fe.value),
+					"aria-label": H(Fe.value),
+					onClick: Ie
 				}, [f("span", {
 					class: E(w.value === "normal" ? "fas fa-arrows-alt-h" : w.value === "wide" ? "fas fa-expand" : "fas fa-compress"),
 					"aria-hidden": "true"
-				}, null, 2)], 10, tn)) : y("", !0)]),
+				}, null, 2)], 10, nn)) : y("", !0)]),
 				_: 1
 			}, 8, [
 				"native-toolbar-target",
@@ -2076,7 +2097,7 @@ var $t = {
 			]),
 			m(ie, {
 				ref_key: "batchDialog",
-				ref: Yt,
+				ref: Ut,
 				selection: s(L),
 				adapter: s(d).adapter,
 				filters: s(F).presentation.filters,
@@ -2094,7 +2115,7 @@ var $t = {
 				"ordering-available"
 			]),
 			f("div", { class: E(["smartbrowser-layout", { "tree-collapsed": J.value }]) }, [
-				!J.value && (!s(Z) || Y.value) ? (l(), p(At, {
+				!J.value && (!s(Z) || Y.value) ? (l(), p(jt, {
 					key: 0,
 					adapters: gn.value,
 					"active-adapter": s(d).adapter,
@@ -2103,7 +2124,7 @@ var $t = {
 					breadcrumb: Y.value?.breadcrumb || s(F).breadcrumb,
 					"selected-node": Y.value?.nodeId || s(F).selectedNode,
 					t: H,
-					onOpen: Q,
+					onOpen: _n,
 					onAdapter: Jn
 				}, null, 8, [
 					"adapters",
@@ -2113,29 +2134,29 @@ var $t = {
 					"breadcrumb",
 					"selected-node"
 				])) : y("", !0),
-				f("div", nn, [f("button", {
+				f("div", rn, [f("button", {
 					type: "button",
 					class: "resource-sidebar-handle",
 					title: H(J.value ? "COM_SMARTBROWSER_SHOW_TREE" : "COM_SMARTBROWSER_HIDE_TREE"),
 					"aria-label": H(J.value ? "COM_SMARTBROWSER_SHOW_TREE" : "COM_SMARTBROWSER_HIDE_TREE"),
 					"aria-expanded": !J.value,
-					"aria-busy": Ht.value,
+					"aria-busy": Bt.value,
 					onClick: n[6] ||= (e) => J.value = !J.value
-				}, [Ht.value ? (l(), v("span", an)) : (l(), v("span", {
+				}, [Bt.value ? (l(), v("span", on)) : (l(), v("span", {
 					key: 1,
 					class: E(J.value ? "fas fa-chevron-right" : "fas fa-chevron-left"),
 					"aria-hidden": "true"
-				}, null, 2))], 8, rn)]),
-				f("main", on, [m(bt, {
+				}, null, 2))], 8, an)]),
+				f("main", sn, [m(xt, {
 					"history-entries": vn.value,
 					"history-previous": yn.value,
 					onHistoryBack: wn,
 					onHistoryOpen: Sn,
 					onHistoryClear: Cn,
-					breadcrumb: _n.value,
+					breadcrumb: Q.value,
 					root: s(F).roots[0],
 					"root-icon": Ln.value,
-					"icon-only-root": _n.value.length > 1,
+					"icon-only-root": Q.value.length > 1,
 					search: s(F).search,
 					"sort-by": s(F).sortBy,
 					"sort-direction": s(F).sortDirection,
@@ -2153,7 +2174,7 @@ var $t = {
 					multiple: s(d).multiple,
 					"can-invert": s(d).multiple && s(Re).length > 0,
 					"reorder-visible": Zt.value,
-					"reorder-enabled": pn.value,
+					"reorder-enabled": Qt.value,
 					t: We,
 					onOpen: Zn,
 					onInvertSelection: s(He),
@@ -2165,7 +2186,7 @@ var $t = {
 					onToggleThumbnails: n[9] ||= (e) => s(F).viewOptions.detailsThumbnails = !s(F).viewOptions.detailsThumbnails,
 					onToggleDateField: er,
 					onToggleColumn: Rt,
-					onView: jt,
+					onView: At,
 					onInfo: vt
 				}, null, 8, [
 					"history-entries",
@@ -2206,7 +2227,7 @@ var $t = {
 					onDragleave: n[14] ||= b((e) => zt.value = !1, ["self"]),
 					onDrop: b(tr, ["prevent"])
 				}, [
-					kt.value ? (l(), v("div", cn, [n[18] ||= f("span", {
+					kt.value ? (l(), v("div", ln, [n[18] ||= f("span", {
 						class: "spinner-border",
 						"aria-hidden": "true"
 					}, null, -1), f("span", null, u(H("COM_SMARTBROWSER_LOADING")), 1)])) : s(I).length ? (l(), p(o(Dt.value.component), {
@@ -2237,7 +2258,7 @@ var $t = {
 						onAction: qn,
 						onSort: Qn
 					}, {
-						end: a(() => [s(F).loadingMode === "smart" ? (l(), p(Vt, {
+						end: a(() => [s(F).loadingMode === "smart" ? (l(), p(Ht, {
 							key: 0,
 							enabled: !!s(F).pagination?.hasMore && !s(F).loading && !s(F).loadingMore && !s(F).loadingAll && !s(F).error,
 							"request-key": `${s(F).navigationRevision}:${s(F).pagination?.nextOffset}`,
@@ -2262,12 +2283,12 @@ var $t = {
 						"onFocus",
 						"onSelectAll",
 						"onOpen"
-					])) : (l(), v("div", ln, [f("span", {
+					])) : (l(), v("div", un, [f("span", {
 						class: E(s(F).search ? "fas fa-search" : Xt.value ? "fas fa-cloud-upload-alt" : In.value),
 						"aria-hidden": "true"
 					}, null, 2), f("p", null, u(s(F).search ? H("COM_SMARTBROWSER_NO_RESULTS") : Xt.value ? H("COM_SMARTBROWSER_DROP_UPLOAD") : H("COM_SMARTBROWSER_EMPTY_STATE")), 1)])),
-					Xt.value && zt.value ? (l(), v("div", un, [n[19] ||= f("span", { class: "fas fa-cloud-upload-alt" }, null, -1), h(u(H("COM_SMARTBROWSER_DROP_UPLOAD")), 1)])) : y("", !0),
-					_t.value ? (l(), v("div", dn, [m(Se, {
+					Xt.value && zt.value ? (l(), v("div", dn, [n[19] ||= f("span", { class: "fas fa-cloud-upload-alt" }, null, -1), h(u(H("COM_SMARTBROWSER_DROP_UPLOAD")), 1)])) : y("", !0),
+					_t.value ? (l(), v("div", fn, [m(Se, {
 						resource: s(R),
 						fields: s(R)?.collectionPresentation?.infoFields || s(F).presentation.infoFields,
 						t: H,
@@ -2281,7 +2302,7 @@ var $t = {
 						"preview-context": St.value,
 						"can-preview": !!Un(s(R)) && qe(s(R)).canPreview(s(R)) && !s(F).busy,
 						onPreview: n[11] ||= (e) => qn(Un(s(R)), s(R)),
-						onUsageChange: xt
+						onUsageChange: bt
 					}, null, 8, [
 						"resource",
 						"fields",
@@ -2294,16 +2315,16 @@ var $t = {
 						"preview-context",
 						"can-preview"
 					])])) : y("", !0)
-				], 42, sn)])
+				], 42, cn)])
 			], 2),
-			m(Bt, {
+			m(Vt, {
 				page: s(F).pagination,
 				total: s(I).length,
 				smart: s(F).loadingMode === "smart",
 				loaded: s(F).loadedCount,
 				busy: s(F).loading || s(F).loadingMore || s(F).loadingAll,
 				t: H,
-				onPage: se,
+				onPage: ae,
 				onMore: n[15] ||= (e) => s(r).loadMore(),
 				onAll: n[16] ||= (e) => s(r).loadAll()
 			}, null, 8, [
@@ -2316,13 +2337,13 @@ var $t = {
 			s(Ue) ? (l(), v("div", {
 				key: 1,
 				ref_key: "messagesElement",
-				ref: ge,
+				ref: me,
 				class: "sb-browser-messages"
 			}, null, 512)) : y("", !0),
 			s(Ue) ? (l(), v("details", {
 				key: 2,
 				ref_key: "pickerFooter",
-				ref: ve,
+				ref: ge,
 				class: "resource-picker-collection"
 			}, [f("summary", null, [
 				n[20] ||= f("span", {
@@ -2331,35 +2352,35 @@ var $t = {
 				}, null, -1),
 				h(u(H("COM_SMARTBROWSER_COLLECTION_TITLE")) + ": ", 1),
 				f("span", null, u(s(F).selectedIds.length), 1)
-			]), f("div", fn, [s(U) ? (l(), p(pe, {
+			]), f("div", pn, [s(U) ? (l(), p(pe, {
 				key: 0,
 				model: s(U),
 				api: s(P),
-				config: nt,
+				config: et,
 				t: H
 			}, null, 8, ["model", "api"])) : y("", !0)])], 512)) : y("", !0)
 		], 6));
 	}
-}, mn = "supjx.smartbrowser.preferencesResetToken";
-function hn(e, t) {
-	if (!t || e.getItem(mn) === t) return !1;
+}, hn = "supjx.smartbrowser.preferencesResetToken";
+function X(e, t) {
+	if (!t || e.getItem(hn) === t) return !1;
 	let n = [];
 	for (let t = 0; t < e.length; t++) {
 		let r = e.key(t);
-		r?.startsWith("supjx.smartbrowser.") && r !== mn && r !== "supjx.smartbrowser.editorReturn" && n.push(r);
+		r?.startsWith("supjx.smartbrowser.") && r !== hn && r !== "supjx.smartbrowser.editorReturn" && n.push(r);
 	}
-	return n.forEach((t) => e.removeItem(t)), e.setItem(mn, t), !0;
+	return n.forEach((t) => e.removeItem(t)), e.setItem(hn, t), !0;
 }
 //#endregion
 //#region resources/js/core/resetSessionNavigation.js
-var X = "supjx.smartbrowser.";
-function Z(e, t, n) {
+var Z = "supjx.smartbrowser.";
+function gn(e, t, n) {
 	if (!n) return !1;
-	let r = `${X}session.${t}`, i = e.getItem(r);
+	let r = `${Z}session.${t}`, i = e.getItem(r);
 	if (e.setItem(r, n), !i || i === n) return !1;
 	for (let t = 0; t < e.length; t++) {
 		let n = e.key(t);
-		if (!(!n?.startsWith(X) || n.startsWith(`${X}ui.`) || n.startsWith(`${X}session.`))) try {
+		if (!(!n?.startsWith(Z) || n.startsWith(`${Z}ui.`) || n.startsWith(`${Z}session.`))) try {
 			let t = JSON.parse(e.getItem(n));
 			if (!t || typeof t != "object" || Array.isArray(t) || !("selectedNode" in t) && !("filters" in t)) continue;
 			delete t.selectedNode, delete t.filters, e.setItem(n, JSON.stringify(t));
@@ -2367,7 +2388,7 @@ function Z(e, t, n) {
 	}
 	return !0;
 }
-function gn(e) {
+function _n(e) {
 	let t = new URL(e);
 	if (t.searchParams.delete("node"), t.searchParams.has("flatFromAdapter")) {
 		let e = t.searchParams.get("flatFromBrowseRoot");
@@ -2377,18 +2398,18 @@ function gn(e) {
 }
 //#endregion
 //#region resources/js/main.js
-var Q = Joomla.getOptions("com_smartbrowser", {}), _n = k(), vn = A(_n, Q.adapter);
-vn !== "inherit" && (Q.showContextResources = vn === "show"), _n.editorMode !== "inherit" && (Q.editorMode = _n.editorMode);
-var yn = null;
+var Q = Joomla.getOptions("com_smartbrowser", {}), vn = k(), yn = j(vn, Q.adapter);
+yn !== "inherit" && (Q.showContextResources = yn === "show"), vn.editorMode !== "inherit" && (Q.editorMode = vn.editorMode);
+var $ = null;
 try {
-	yn = window.parent !== window && Q.pickerInstance ? window.parent.SmartBrowserPicker?.context(Q.pickerInstance, window) : null;
+	$ = window.parent !== window && Q.pickerInstance ? window.parent.SmartBrowserPicker?.context(Q.pickerInstance, window) : null;
 } catch {}
-Q.pickerContext = yn, hn(window.sessionStorage, Q.preferencesResetToken);
-var $ = Z(window.sessionStorage, Q.application, Q.csrfToken) ? gn(window.location.href) : window.location.href;
-if ($ !== window.location.href) window.location.replace($);
+Q.pickerContext = $, X(window.sessionStorage, Q.preferencesResetToken);
+var bn = gn(window.sessionStorage, Q.application, Q.csrfToken) ? _n(window.location.href) : window.location.href;
+if (bn !== window.location.href) window.location.replace(bn);
 else {
-	let e = new ce(Q), t = Jt(Q), n = new Yt(D(), t, Q);
-	yn && (Q.pickerRememberedInfo = n.load({}).showInfo);
+	let e = new ce(Q), t = Yt(Q), n = new Xt(D(), t, Q);
+	$ && (Q.pickerRememberedInfo = n.load({}).showInfo);
 	let r = ge().register({
 		id: "grid",
 		label: "COM_SMARTBROWSER_GRID",
@@ -2413,7 +2434,7 @@ else {
 		api: e,
 		persistence: n,
 		viewRegistry: r
-	}), a = new Ee(e, i.state, () => (Q.mode === "manage" && i.state.pagination && !Q.selectionState && (i.state.selectedIds = [], i.state.selectedResources = {}), i.load()), (e) => Joomla.Text?._(e, e) || e, Q.editorMode, Q.application);
+	}), a = new De(e, i.state, () => (Q.mode === "manage" && i.state.pagination && !Q.selectionState && (i.state.selectedIds = [], i.state.selectedResources = {}), i.load()), (e) => Joomla.Text?._(e, e) || e, Q.editorMode, Q.application);
 	window.SmartBrowser = {
 		...window.SmartBrowser,
 		open(e = {}) {
@@ -2421,6 +2442,6 @@ else {
 			window.location.href = `${Q.returnUrl}&adapter=${encodeURIComponent(e.adapter || Q.adapter)}&mode=${encodeURIComponent(e.mode || "select")}&multiple=${+!!e.multiple}&selectionTarget=${encodeURIComponent(e.selectionTarget || "item")}&showContextResources=${+!!t}${n}${r}${i}${a}`;
 		},
 		registerView: (e) => r.register(e)
-	}, x(pn).provide("browser", i).provide("persistence", n).provide("resourceApi", e).provide("smartBrowserOptions", Q).provide("viewRegistry", r).provide("actionDriver", a).mount("#smartbrowser-app");
+	}, x(mn).provide("browser", i).provide("persistence", n).provide("resourceApi", e).provide("smartBrowserOptions", Q).provide("viewRegistry", r).provide("actionDriver", a).mount("#smartbrowser-app");
 }
 //#endregion

@@ -44,10 +44,6 @@ class FlatArticleAdapter extends ArticleCollectionAdapter
         $stateFilter = (string) ($options['filters']['state'] ?? 'active');
         $categoryIds = $this->articleCategoryScope($nodeId, $options);
         $presentation = $this->getCollectionPresentation();
-        $presentation['filters'] = array_values(array_filter($presentation['filters'], static fn (array $filter): bool => $filter['id'] !== 'category'));
-        $presentation['filters'][] = [
-            'id' => 'category', 'label' => 'COM_SMARTBROWSER_CATEGORY', 'type' => 'select', 'default' => '', 'options' => $this->categoryOptions(),
-        ];
         $presentation['filters'][] = FlatLevels::filter();
 
         $presentation['columns'] = array_values(array_filter($presentation['columns'], static fn (array $column): bool => $column['id'] !== 'category'));
@@ -85,25 +81,23 @@ class FlatArticleAdapter extends ArticleCollectionAdapter
             throw new \InvalidArgumentException(Text::_('COM_SMARTBROWSER_ERROR_INVALID_RESOURCE'), 400);
         }
         $maxLevels = FlatLevels::limit($options);
-        $selectedCategory = (int) ($options['filters']['category'] ?? 0);
-        $categoryIds = null;
-        if ($maxLevels || $selectedCategory > 0) {
-            $scope = $this->browseRoot ? $this->getCategory($this->browseRootNumericId()) : $this->categoryRoot();
-            if ($selectedCategory > 0 && $this->browseRoot && !$this->categoryWithinBrowseRoot($selectedCategory)) {
-                $categoryIds = [];
-            } else {
-                $root = $selectedCategory > 0 ? $this->getCategory($selectedCategory) : $scope;
-                $rootLevel = (int) $root->level;
-                $firstLevel = (int) $root->id > 1 ? 1 : 0;
-                $categoryIds = [(int) $root->id];
-                foreach ($root->getChildren(true) as $category) {
-                    if ($this->canViewCategory($category) && (!$maxLevels || (int) $category->level - $rootLevel + $firstLevel <= $maxLevels)) {
-                        $categoryIds[] = (int) $category->id;
-                    }
+        $selectedCategories = $this->articleFilterIds($options['filters']['category'] ?? null);
+        if (!$maxLevels && !$selectedCategories) return null;
+
+        $categoryIds = [];
+        foreach ($selectedCategories ?: [$this->browseRootNumericId()] as $selectedCategory) {
+            if ($selectedCategory && $this->browseRoot && !$this->categoryWithinBrowseRoot($selectedCategory)) continue;
+            $root = $selectedCategory ? $this->getCategory($selectedCategory) : $this->categoryRoot();
+            $rootLevel = (int) $root->level;
+            $firstLevel = (int) $root->id > 1 ? 1 : 0;
+            $categoryIds[] = (int) $root->id;
+            foreach ($root->getChildren(true) as $category) {
+                if ($this->canViewCategory($category) && (!$maxLevels || (int) $category->level - $rootLevel + $firstLevel <= $maxLevels)) {
+                    $categoryIds[] = (int) $category->id;
                 }
             }
         }
-        return $categoryIds;
+        return array_values(array_unique($categoryIds));
     }
 
     public function getBreadcrumb(string $nodeId): array

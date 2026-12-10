@@ -27,6 +27,11 @@ final class TagAdapter extends ContentAdapter implements ContextResourceProvider
         $tagId = $this->tagId($nodeId);
         $tags = $this->tagTree();
         $nodes = $this->getTagChildren($nodeId, $options);
+        $presentation = $this->presentation();
+        $presentation['batchOptions']['tagParent'] = $this->tagParentOptions();
+        if ($tagId && !empty($options['showContextResources'])) {
+            $presentation['filters'][] = $this->additionalTagFilter($tagId);
+        }
 
         return [
             'nodeId' => $nodeId,
@@ -34,7 +39,7 @@ final class TagAdapter extends ContentAdapter implements ContextResourceProvider
             'items' => [],
             'breadcrumb' => $this->getBreadcrumb($nodeId),
             'actions' => $this->getActions([]),
-            'presentation' => $this->presentation(),
+            'presentation' => $presentation,
             'currentResource' => !$tagId ? $this->getRoots()[0] : $this->normalizeTag($this->getTag($tagId), $tags),
         ];
     }
@@ -55,7 +60,9 @@ final class TagAdapter extends ContentAdapter implements ContextResourceProvider
             'stateFilter' => isset($options['pagination']) ? ($options['filters']['state'] ?? 'active') : 'active',
             'sortBy' => 'title',
             'sortDirection' => 'asc',
-            'filters' => isset($options['pagination']) ? ($options['filters'] ?? []) : [],
+            'filters' => isset($options['pagination']) ? ($options['filters'] ?? []) : [
+                'additionalTag' => $options['filters']['additionalTag'] ?? '',
+            ],
         ]));
     }
 
@@ -81,6 +88,7 @@ final class TagAdapter extends ContentAdapter implements ContextResourceProvider
             $this->canCreateArticle() ? [...$this->action('newArticle', 'COM_SMARTBROWSER_NEW_ARTICLE', 'fas fa-file-alt', 'node', false, false, false, false, true), 'creationRole' => 'contextual'] : null,
             [...$this->action('edit', 'JACTION_EDIT', 'fas fa-edit', 'resource', false, true, true), 'defaultOnLeaf' => true],
             $this->action('preview', 'COM_SMARTBROWSER_ACTION_PREVIEW', 'fas fa-eye', 'resource', false, true, true),
+            $this->action('checkin', 'COM_SMARTBROWSER_ACTION_CHECKIN', 'fas fa-unlock', 'node', false, true),
             $this->action('publish', 'JTOOLBAR_PUBLISH', 'fas fa-check', 'node', false, true, false, false, false, 'publication'),
             $this->action('unpublish', 'COM_SMARTBROWSER_ACTION_UNPUBLISH', 'fas fa-times', 'node', false, true, false, false, false, 'publication'),
             $this->action('archive', 'COM_SMARTBROWSER_ACTION_ARCHIVE', 'fas fa-archive', 'node', false, true, false, false, false, 'archiveState'),
@@ -111,7 +119,7 @@ final class TagAdapter extends ContentAdapter implements ContextResourceProvider
             return $this->editorResponse('index.php?option=com_tags&task=tag.add&parent_id=' . ($tagId ?: $this->tagRootId()));
         }
 
-        if (!in_array($action, ['edit', 'preview', 'publish', 'unpublish', 'archive', 'unarchive', 'trash', 'restore', 'delete'], true)) {
+        if (!in_array($action, ['edit', 'preview', 'checkin', 'publish', 'unpublish', 'archive', 'unarchive', 'trash', 'restore', 'delete'], true)) {
             throw new \InvalidArgumentException(Text::_('COM_SMARTBROWSER_ERROR_UNKNOWN_ACTION'), 400);
         }
         $this->assertBrowseScope($selection);
@@ -144,6 +152,10 @@ final class TagAdapter extends ContentAdapter implements ContextResourceProvider
             throw new \InvalidArgumentException(Text::_('COM_SMARTBROWSER_ERROR_INVALID_RESOURCE'), 400);
         }
 
+        if ($action === 'checkin') {
+            $this->assertModelResult($this->tagModel(), 'checkin', [$ids]);
+            return ['updated' => array_values($selection)];
+        }
         if ($action === 'delete') return $this->deleteTrashed($selection);
         $this->assertModelResult($this->tagModel(), 'publish', [$ids, match ($action) {
             'publish' => 1, 'unpublish', 'restore' => 0, 'archive' => 2, 'unarchive' => 0, 'trash' => -2,

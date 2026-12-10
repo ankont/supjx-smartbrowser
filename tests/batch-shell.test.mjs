@@ -44,7 +44,8 @@ test('advanced action shell is manage-only and requires a selection', async () =
   assert.match(dialog, /filterOptions\(field\.id\)/);
   assert.match(dialog, /v-model="article\.placement"/);
   assert.match(dialog, /<ResourceBatchModeToggle v-model="article\.placement"/);
-  assert.equal((dialog.match(/<ResourceBatchModeToggle/g) || []).length, 4);
+  assert.match(dialog, /COM_SMARTBROWSER_BATCH_TAG_PLACEMENT[\s\S]*?ResourceBatchModeToggle v-model="shared\.placement"/);
+  assert.equal((dialog.match(/<ResourceBatchModeToggle/g) || []).length, 5);
   assert.match(modeToggle, /class="btn-group resource-batch-mode-toggle" role="group"/);
   assert.match(modeToggle, /:aria-pressed="modelValue === mode\.value"/);
   assert.match(dialog, /:model-value="article\.tagAdd"[^>]* multiple /);
@@ -94,7 +95,7 @@ test('advanced action shell is manage-only and requires a selection', async () =
   assert.match(dialog, /<div class="resource-batch-bottom">\s*<div class="resource-batch-preview">/);
   assert.match(css, /\.resource-batch-choices-dropdown:popover-open \{[^}]*overflow: hidden;/);
   assert.match(css, /\.resource-batch-choices-dropdown:popover-open \.choices__list \{ max-height: min\(300px, var\(--resource-batch-dropdown-list-height, 300px\)\);/);
-  assert.match(fancySelect, /const openAbove = below < 240 && above > below;/);
+  assert.match(fancySelect, /const openAbove = !props\.dropdownBelow && below < 240 && above > below;/);
   assert.doesNotMatch(dialog, /resource-batch-header/);
   assert.match(dialog, /SmartBrowserDialogDismiss\.install\(dialog\.value, \(\) => dirty\.value\)/);
   assert.match(dialog, /COM_SMARTBROWSER_BATCH_APPLY/);

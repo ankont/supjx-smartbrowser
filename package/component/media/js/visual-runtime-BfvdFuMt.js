@@ -1,4 +1,4 @@
-import { i as e, t } from "./visual-runtime-BqqHSLNm.js?v=6.1.12";
+import { i as e, t } from "./visual-runtime-MAvyf_Ch.js?v=6.3.0";
 //#region resources/js/adapters/MediaActionDriver.js
 var n = (e) => {
 	if (!e.metadata?.url) return null;
@@ -25,11 +25,11 @@ var n = (e) => {
 	available(e, t) {
 		return this.destroyed || e.selectionScoped && (!this.selectionHost || e.currentNode && !(this.selectionHost.canCreate ? this.selectionHost.canCreate(e.resourceType || "uri") : this.selectionHost.canAdd(this.api.options.adapter, e.resourceType || "uri"))) || e.currentNode && this.state.currentResource?.capabilities?.[e.id] === !1 || e.requiresSelection && t.length === 0 || e.single && t.length !== 1 || e.itemsOnly && t.some((e) => e.kind !== "item") || e.nodesOnly && t.some((e) => e.kind !== "node") ? !1 : e.exclusiveGroup && t.length ? t.some((t) => t.capabilities?.[e.id] === !0) : e.requiresSelection && t.length ? t.every((t) => t.capabilities?.[e.id] === !0) : !0;
 	}
-	async execute(e, t) {
+	async execute(e, t, n) {
 		if (!this.state.busy) {
 			this.state.busy = !0;
 			try {
-				return await this.executeUnchecked(e, t);
+				return await this.executeUnchecked(e, t, n);
 			} catch (e) {
 				Joomla.renderMessages({ error: [e.message] });
 			} finally {
@@ -37,9 +37,9 @@ var n = (e) => {
 			}
 		}
 	}
-	async executeUnchecked(e, t) {
+	async executeUnchecked(e, t, n) {
 		if (!this.available(e, t)) return;
-		let n = e.exclusiveGroup ? t.filter((t) => t.capabilities?.[e.id] === !0) : t, r = n.map((e) => e.id);
+		let r = e.exclusiveGroup ? t.filter((t) => t.capabilities?.[e.id] === !0) : t, i = r.map((e) => e.id);
 		if (e.id === "upload") return this.pickUpload();
 		if (e.id === "createNode") {
 			let t = await this.actionDialog({
@@ -63,7 +63,7 @@ var n = (e) => {
 				title: "COM_SMARTBROWSER_RENAME_TO",
 				value: t[0].title
 			});
-			n && n !== t[0].title && await this.mutate(e.id, r, { name: n });
+			n && n !== t[0].title && await this.mutate(e.id, i, { name: n });
 			return;
 		}
 		if (e.id === "delete") {
@@ -72,45 +72,45 @@ var n = (e) => {
 				message: this.translate("COM_SMARTBROWSER_CONFIRM_DELETE"),
 				accept: "COM_SMARTBROWSER_DELETE",
 				destructive: !0
-			})) && (e.localState ? this.selectionHost.remove(n) : await this.mutate(e.id, r));
+			})) && (e.localState ? this.selectionHost.remove(r) : await this.mutate(e.id, i));
 			return;
 		}
 		if (e.id === "removeFromGroup") {
-			let t = Object.fromEntries(n.map((e) => [e.id, e.metadata?.sourceGroupId]));
-			if (r.some((e) => !t[e])) return;
+			let t = Object.fromEntries(r.map((e) => [e.id, e.metadata?.sourceGroupId]));
+			if (i.some((e) => !t[e])) return;
 			await this.actionDialog({
 				title: "COM_SMARTBROWSER_REMOVE_FROM_GROUP",
 				message: this.translate("COM_SMARTBROWSER_CONFIRM_REMOVE_FROM_GROUP"),
 				accept: "COM_SMARTBROWSER_REMOVE_FROM_GROUP"
-			}) && await this.mutate(e.id, r, { groups: t });
+			}) && await this.mutate(e.id, i, { groups: t });
 			return;
 		}
-		let i = await this.api.execute(e.id, r);
-		if (i?.command === "selectionEditor") return this.selectionEditor(i, n[0]);
-		if (i?.command === "previewUrl") {
-			this.previewUrl(i.url, i.title);
+		let a = await this.api.execute(e.id, i);
+		if (a?.command === "selectionEditor") return this.selectionEditor(a, r[0]);
+		if (a?.command === "previewUrl") {
+			this.previewUrl(a.url, a.title, n, r[0]);
 			return;
 		}
-		if (i?.command === "openEditor") {
-			this.openEditor(i.url);
+		if (a?.command === "openEditor") {
+			this.openEditor(a.url);
 			return;
 		}
-		if (i?.command === "openUrl" && i.url) {
-			if (i.target === "_self") {
-				let e = new URL(i.url, window.location.href);
-				if (i.returnToCurrent) {
+		if (a?.command === "openUrl" && a.url) {
+			if (a.target === "_self") {
+				let e = new URL(a.url, window.location.href);
+				if (a.returnToCurrent) {
 					let t = window.location.href;
 					e.searchParams.set("return", window.btoa(t));
 				}
-				i.replace ? window.location.replace(e.toString()) : window.location.href = e.toString();
-			} else window.open(i.url, "_blank", "noopener,noreferrer");
+				a.replace ? window.location.replace(e.toString()) : window.location.href = e.toString();
+			} else window.open(a.url, "_blank", "noopener,noreferrer");
 			return;
 		}
-		if (i?.command === "copyText" && i.text) {
-			await navigator.clipboard.writeText(i.text), Joomla.renderMessages({ success: [i.text] });
+		if (a?.command === "copyText" && a.text) {
+			await navigator.clipboard.writeText(a.text), Joomla.renderMessages({ success: [a.text] });
 			return;
 		}
-		e.id === "preview" && this.preview(i), e.id === "edit" && i?.metadata?.mimeType && await this.editMedia(i), e.id === "share" && this.share(i), e.id === "download" && this.download(i), (i?.updated || i?.deleted) && await this.reload();
+		e.id === "preview" && this.preview(a, n, r[0]), e.id === "edit" && a?.metadata?.mimeType && await this.editMedia(a), e.id === "share" && this.share(a), e.id === "download" && this.download(a), (a?.updated || a?.deleted) && await this.reload();
 	}
 	actionDialog({ title: e, message: t, value: n, accept: r = "JSAVE", destructive: i = !1 }) {
 		if (this.destroyed) return Promise.resolve(null);
@@ -400,16 +400,62 @@ var n = (e) => {
 		let t = e.metadata?.url, r = n(e);
 		return r === "image" ? `<img data-preview-media src="${this.escapeAttribute(t)}" alt="${this.escapeAttribute(e.title)}">` : r === "video" ? `<video data-preview-media src="${this.escapeAttribute(t)}" controls preload="metadata"></video>` : r === "audio" ? `<audio data-preview-media src="${this.escapeAttribute(t)}" controls preload="metadata"></audio>` : r === "pdf" ? `<iframe data-preview-media src="${this.escapeAttribute(t)}" title="${this.escapeAttribute(e.title)}"></iframe>` : `<div class="smartbrowser-preview-unavailable"><span class="${this.escapeAttribute(e.icon || "fas fa-file")}" aria-hidden="true"></span><span>${this.escape(this.translate("COM_SMARTBROWSER_PREVIEW_UNAVAILABLE"))}</span></div>`;
 	}
-	previewUrl(e, t) {
-		let n = document.createElement("dialog");
-		n.className = "smartbrowser-preview smartbrowser-content-preview", n.setAttribute("aria-label", t || this.translate("COM_SMARTBROWSER_ACTION_PREVIEW")), n.innerHTML = `<button type="button" class="btn-close" aria-label="${this.escapeAttribute(this.translate("JCLOSE"))}"></button><div class="smartbrowser-preview-media"><iframe src="${this.escapeAttribute(e)}" title="${this.escapeAttribute(t || "")}"></iframe></div>`, this.showContentPreview(n);
+	previewEntry(e, t) {
+		return !e || t.unavailable || !this.canPreview(t) || !this.available(e, [t]) ? [] : [{
+			key: this.previewKey(t),
+			title: t.title,
+			load: () => this.api.execute(e.id, [t.id])
+		}];
 	}
-	preview(e) {
-		let t = document.createElement("dialog");
-		t.className = "smartbrowser-preview smartbrowser-content-preview", t.setAttribute("aria-label", e.title), t.innerHTML = `<button type="button" class="btn-close" aria-label="${this.escapeAttribute(this.translate("JCLOSE"))}"></button><div class="smartbrowser-preview-media">${this.previewMedia(e)}</div>`, this.showContentPreview(t);
+	previewKey(t) {
+		return t?.selectionKey || (t?.selection ? e(t.selection) : t?.id);
 	}
-	showContentPreview(e) {
-		this.destroyed || (e.querySelector(".btn-close").addEventListener("click", () => e.close()), window.SmartBrowserDialogDismiss.install(e), e.addEventListener("close", () => e.remove()), this.ownDialog(e), e.showModal());
+	previewUrl(e, t, n, r) {
+		this.showContentPreview({
+			url: e,
+			title: t,
+			command: "previewUrl"
+		}, n, r);
+	}
+	preview(e, t, n) {
+		this.showContentPreview(e, t, n);
+	}
+	showContentPreview(e, n = [], r) {
+		if (this.destroyed) return;
+		let i = n.findIndex((e) => e.key === this.previewKey(r)), a = document.createElement("dialog");
+		a.className = "smartbrowser-preview smartbrowser-content-preview", a.innerHTML = "\n      <header class=\"smartbrowser-content-preview-header\">\n        <h2></h2>\n        <div class=\"smartbrowser-content-preview-controls\">\n          <button type=\"button\" class=\"btn btn-outline-secondary\" data-preview-size><span class=\"fas fa-expand\" aria-hidden=\"true\"></span></button>\n          <button type=\"button\" class=\"btn btn-danger\" data-preview-close autofocus><span class=\"fas fa-times\" aria-hidden=\"true\"></span></button>\n        </div>\n      </header>\n      <div class=\"smartbrowser-content-preview-stage\">\n        <button type=\"button\" class=\"smartbrowser-content-preview-arrow\" data-preview-prev><span class=\"fas fa-chevron-left\" aria-hidden=\"true\"></span></button>\n        <div class=\"smartbrowser-preview-media\"></div>\n        <button type=\"button\" class=\"smartbrowser-content-preview-arrow\" data-preview-next><span class=\"fas fa-chevron-right\" aria-hidden=\"true\"></span></button>\n      </div>";
+		let o = a.querySelector("h2"), s = a.querySelector(".smartbrowser-preview-media"), c = a.querySelector("[data-preview-close]"), l = a.querySelector("[data-preview-prev]"), u = a.querySelector("[data-preview-next]");
+		for (let [e, t] of [
+			[c, "JCLOSE"],
+			[l, "COM_SMARTBROWSER_PREVIEW_PREVIOUS"],
+			[u, "COM_SMARTBROWSER_PREVIEW_NEXT"]
+		]) e.title = this.translate(t), e.setAttribute("aria-label", e.title);
+		let d = t(a, a.querySelector("[data-preview-size]"), this.translate, "smartbrowser.contentPreviewMaximized"), f = (e) => {
+			o.textContent = e || this.translate("COM_SMARTBROWSER_ACTION_PREVIEW"), a.setAttribute("aria-label", o.textContent);
+		}, p = (e) => {
+			f(e.title), s.innerHTML = e.command === "previewUrl" && e.url ? `<iframe src="${this.escapeAttribute(e.url)}" title="${this.escapeAttribute(o.textContent)}"></iframe>` : this.previewMedia(e);
+		}, m = () => {
+			l.hidden = u.hidden = i < 0 || n.length < 2, l.setAttribute("aria-disabled", String(i <= 0)), u.setAttribute("aria-disabled", String(i >= n.length - 1));
+		}, h = 0, g = async (e) => {
+			let t = i + e;
+			if (i < 0 || !n[t]) return;
+			i = t;
+			let r = ++h, o = n[t];
+			m(), f(o.title), s.replaceChildren(), s.setAttribute("aria-busy", "true");
+			try {
+				let e = await o.load();
+				a.open && h === r && p(e || { title: o.title });
+			} catch {
+				a.open && h === r && p({ title: o.title });
+			} finally {
+				h === r && s.removeAttribute("aria-busy");
+			}
+		};
+		l.addEventListener("click", () => g(-1)), u.addEventListener("click", () => g(1)), a.addEventListener("keydown", (e) => {
+			e.defaultPrevented || !["ArrowLeft", "ArrowRight"].includes(e.key) || e.target.closest("video, audio") || (e.preventDefault(), g(e.key === "ArrowLeft" ? -1 : 1));
+		}), c.addEventListener("click", () => a.close()), window.SmartBrowserDialogDismiss.install(a), a.addEventListener("close", () => a.remove()), this.ownDialog(a, () => {
+			h++, d.destroy();
+		}), m(), p(e), a.showModal();
 	}
 	async editMedia(e) {
 		let n = e, r = (e.metadata?.extension || e.title.split(".").pop()).toLowerCase(), i = e.metadata?.mimeType || "", a = e.capabilities?.rename && (/^(jpg|jpeg|png)$/.test(r) && /^image\/(jpeg|png)$/.test(i) || /^(txt|md|csv|log)$/.test(r) && /^text\/(plain|markdown|csv)$/.test(i)), o = null;

@@ -74,8 +74,8 @@ export function observeBrowserLayout(shell, getHeader, nativeTarget) {
       : inset + (header?.getBoundingClientRect().height || 0) - headingHeight;
     set('--sb-page-inset', inset);
     set('--sb-content-top', contentTop);
-    set('--sb-results-top', contentTop + (shell.querySelector('.resource-main > .resource-toolbar')?.getBoundingClientRect().height || 0));
     const resultsTop = contentTop + (shell.querySelector('.resource-main > .resource-toolbar')?.getBoundingClientRect().height || 0);
+    set('--sb-results-top', resultsTop);
     set('--sb-tree-height', Math.max(0, win.innerHeight - contentTop));
     const pager = shell.querySelector('.resource-pagination');
     const pagerHeight = pager?.getBoundingClientRect().height || 0;
@@ -92,7 +92,16 @@ export function observeBrowserLayout(shell, getHeader, nativeTarget) {
       set('--sb-pagination-tree-height', Math.max(0, bottom - top - pagerHeight));
       set('--sb-pagination-top', Math.max(top, bottom - pagerHeight));
     }
-    set('--sb-info-height', isolated ? shell.querySelector('.resource-main > .resource-browser')?.clientHeight || Math.max(0, win.innerHeight - resultsTop) : Math.max(0, win.innerHeight - resultsTop));
+    const sidePanel = !isolated && win.matchMedia('(min-width: 768px)').matches;
+    const infoRail = sidePanel ? shell.querySelector('.sb-browser-info-rail') : null;
+    const infoTop = Math.max(resultsTop, infoRail?.getBoundingClientRect().top ?? resultsTop);
+    const infoBottom = sidePanel && pagerHeight && !sidebar
+      ? Math.min(win.innerHeight, pager.getBoundingClientRect().top)
+      : win.innerHeight;
+    const infoHeight = isolated
+      ? shell.querySelector('.resource-main > .resource-browser')?.clientHeight || Math.max(0, win.innerHeight - resultsTop)
+      : Math.max(0, infoBottom - infoTop);
+    set('--sb-info-height', infoHeight);
     const rail = shell.querySelector('.sb-tree-handle-rail')?.getBoundingClientRect();
     const visibleTop = Math.max(contentTop, rail?.top ?? contentTop);
     const visibleBottom = Math.min(win.innerHeight, rail?.bottom ?? win.innerHeight);
@@ -100,7 +109,7 @@ export function observeBrowserLayout(shell, getHeader, nativeTarget) {
   };
   const schedule = () => { if (disposed) return; win.cancelAnimationFrame(frame); frame = win.requestAnimationFrame(measure); };
   const observer = new win.ResizeObserver(schedule);
-  [doc.body, getHeader(), nativeBar, shell.querySelector('.resource-main > .resource-toolbar'), shell.querySelector('.resource-main > .resource-browser'), shell.querySelector('.smartbrowser-layout')].filter(Boolean).forEach(element => observer.observe(element));
+  [doc.body, getHeader(), nativeBar, shell.querySelector('.resource-main > .resource-toolbar'), shell.querySelector('.resource-main > .resource-browser'), shell.querySelector('.smartbrowser-layout'), shell.querySelector('.resource-pagination')].filter(Boolean).forEach(element => observer.observe(element));
   win.addEventListener('resize', schedule);
   win.addEventListener('scroll', schedule, { passive: true });
   doc.addEventListener('smartbrowser:display-mode', schedule);

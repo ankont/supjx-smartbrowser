@@ -38,9 +38,9 @@ test('flat content levels start at the selected node and constrain exact categor
     source('package/component/admin/src/Adapter/FlatCategoryAdapter.php'),
     source('package/component/admin/src/Adapter/ContentAdapter.php'),
   ]);
-  assert.match(articles, /\$root = \$selectedCategory > 0 \? \$this->getCategory\(\$selectedCategory\) : \$scope/);
+  assert.match(articles, /\$root = \$selectedCategory \? \$this->getCategory\(\$selectedCategory\) : \$this->categoryRoot\(\)/);
   assert.match(categories, /\$root = \$inScope && \$selectedCategory > 0 \? \$this->getCategory\(\$selectedCategory\) : \$scope/);
   assert.match(content, /setState\('filter\.level', 1\)/);
-  assert.ok(articles.indexOf("'id' => 'category'") < articles.indexOf("$presentation['filters'][] = FlatLevels::filter()"));
+  assert.match(articles, /\$presentation = \$this->getCollectionPresentation\(\);[\s\S]*FlatLevels::filter\(\)/);
   assert.ok(categories.indexOf("'id' => 'category'", categories.indexOf("$presentation = $this->presentation()")) < categories.indexOf("$presentation['filters'][] = FlatLevels::filter()"));
 });

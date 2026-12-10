@@ -75,8 +75,19 @@
     <div v-if="filters?.length && filtersOpen" class="resource-action-filters">
       <label v-for="filter in filters" :key="filter.id">
         <span>{{ t(filter.label) }}</span>
+        <ResourceFancySelect
+          v-if="filter.multiple"
+          :key="filter.options.map(option => option.value).join('|')"
+          :model-value="[filterValues[filter.id] ?? []].flat().filter(Boolean).map(String)"
+          :options="filter.options"
+          :placeholder="filter.placeholder"
+          :t="t"
+          dropdown-below
+          multiple
+          @update:model-value="$emit('filter', { id: filter.id, value: $event })"
+        />
         <select
-          v-if="filter.type === 'select'"
+          v-else-if="filter.type === 'select'"
           class="form-select"
           :value="filterValues[filter.id] ?? filter.default"
           @change="$emit('filter', { id: filter.id, value: $event.target.value })"
@@ -92,6 +103,7 @@
 
 <script setup>
 import { computed, onBeforeUnmount, onMounted, onUpdated, ref } from 'vue';
+import ResourceFancySelect from './ResourceFancySelect.vue';
 
 const props = defineProps({ headingTitle: String, headingSubtitle: String, headingIcon: String, nativeToolbarTarget: String, actions: Array, available: Function, selection: Array, batchAvailable: Boolean, canCancel: Boolean, flatAvailable: Boolean, flatActive: Boolean, flatBusy: Boolean, filtersOpen: Boolean, filters: Array, filterValues: Object, managerUrl: String, managerNewTab: Boolean, dashboardUrl: String, integrated: Boolean, selectionMode: Boolean, allowNoUser: Boolean, canComplete: Boolean, confirmLabel: String, t: Function });
 const nativeToolbar = props.nativeToolbarTarget ? document.querySelector(props.nativeToolbarTarget) : null;

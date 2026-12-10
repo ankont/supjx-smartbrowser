@@ -54,7 +54,13 @@ final class BatchRunner
             if (!in_array($placement, ['none', 'move', 'copy'], true)) throw new \InvalidArgumentException(Text::_('COM_SMARTBROWSER_ERROR_INVALID_RESOURCE'), 400);
             if ($placement !== 'none') {
                 $destination = $this->destination($kind, $payload);
-                if ($placement === 'copy') {
+                if ($kind === 'tags') {
+                    $created = $this->placeTags($model, $ids, (int) $destination, $placement === 'copy');
+                    if ($created) {
+                        $ids = $created;
+                        $contexts = $this->contexts($kind, $ids);
+                    }
+                } elseif ($placement === 'copy') {
                     $mapping = $this->copyWithIds($model, $destination, $ids, $contexts);
                     if ($mapping === false) $this->fail($model);
                     $created = array_values($mapping);
@@ -170,6 +176,41 @@ final class BatchRunner
         return $copy($model, $destination, $ids, $contexts);
     }
 
+    private function placeTags(object $model, array $ids, int $parent, bool $copy): array
+    {
+        if ($copy && !$this->app->getIdentity()->authorise('core.create', 'com_tags')) {
+            throw new \RuntimeException(Text::_('JERROR_ALERTNOAUTHOR'), 403);
+        }
+        $parentPath = array_map(static fn ($node) => (int) $node->id, $model->getTable()->getPath($parent));
+        if (!$copy && array_intersect($ids, $parentPath)) {
+            throw new \InvalidArgumentException(Text::_('COM_SMARTBROWSER_ERROR_INVALID_RESOURCE'), 400);
+        }
+        $input = $this->app->getInput();
+        $previousTask = $input->get('task');
+        $previousId = $input->get('id');
+        $stateKey = $model->getName() . '.id';
+        $created = [];
+        try {
+            foreach ($ids as $id) {
+                $data = ['id' => $id, 'parent_id' => $parent];
+                if ($copy) {
+                    $data += (array) $model->getItem($id);
+                    $input->set('task', 'save2copy');
+                    $input->set('id', $id);
+                    foreach (['lft', 'rgt', 'level', 'path', 'asset_id', 'checked_out', 'checked_out_time', 'created_time', 'created_user_id', 'modified_time', 'modified_user_id', 'hits'] as $field) unset($data[$field]);
+                    $data['id'] = 0;
+                    $model->setState($stateKey, 0);
+                }
+                if (!$model->save($data)) $this->fail($model);
+                if ($copy) $created[] = (int) $model->getState($stateKey);
+            }
+        } finally {
+            $input->set('task', $previousTask);
+            $input->set('id', $previousId);
+        }
+        return $created;
+    }
+
     private function destination(string $kind, array $payload): int|string
     {
         if (in_array($kind, ['articles', 'categories'], true)) {
@@ -177,6 +218,11 @@ final class BatchRunner
             if ($id < 1) throw new \InvalidArgumentException(Text::_('COM_SMARTBROWSER_ERROR_INVALID_RESOURCE'), 400);
             if ($kind === 'articles' || $id !== 1) $this->assertRecord('#__categories', 'id', $id, ['extension' => 'com_content', 'published' => [0, 1]]);
             return $kind === 'categories' && (string) ($payload['placement'] ?? '') === 'copy' ? $id . '.com_content' : $id;
+        }
+        if ($kind === 'tags') {
+            $id = (int) ($payload['tagParent'] ?? 0);
+            $this->assertRecord('#__tags', 'id', $id, ['published' => [0, 1]]);
+            return $id;
         }
         if ($kind === 'menus') {
             $menu = (string) ($payload['menu'] ?? '');

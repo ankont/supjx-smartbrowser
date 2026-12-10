@@ -56,11 +56,11 @@ export default class MediaActionDriver {
     return true;
   }
 
-  async execute(action, selection) {
+  async execute(action, selection, previewEntries) {
     if (this.state.busy) return;
     this.state.busy = true;
     try {
-      return await this.executeUnchecked(action, selection);
+      return await this.executeUnchecked(action, selection, previewEntries);
     } catch (error) {
       Joomla.renderMessages({ error: [error.message] });
     } finally {
@@ -68,7 +68,7 @@ export default class MediaActionDriver {
     }
   }
 
-  async executeUnchecked(action, selection) {
+  async executeUnchecked(action, selection, previewEntries) {
     if (!this.available(action, selection)) return;
     const targets = action.exclusiveGroup
       ? selection.filter((resource) => resource.capabilities?.[action.id] === true)
@@ -112,7 +112,7 @@ export default class MediaActionDriver {
     const resource = await this.api.execute(action.id, ids);
     if (resource?.command === 'selectionEditor') return this.selectionEditor(resource, targets[0]);
     if (resource?.command === 'previewUrl') {
-      this.previewUrl(resource.url, resource.title);
+      this.previewUrl(resource.url, resource.title, previewEntries, targets[0]);
       return;
     }
     if (resource?.command === 'openEditor') {
@@ -136,7 +136,7 @@ export default class MediaActionDriver {
       Joomla.renderMessages({ success: [resource.text] });
       return;
     }
-    if (action.id === 'preview') this.preview(resource);
+    if (action.id === 'preview') this.preview(resource, previewEntries, targets[0]);
     if (action.id === 'edit' && resource?.metadata?.mimeType) await this.editMedia(resource);
     if (action.id === 'share') this.share(resource);
     if (action.id === 'download') this.download(resource);
@@ -473,28 +473,102 @@ export default class MediaActionDriver {
             : `<div class="smartbrowser-preview-unavailable"><span class="${this.escapeAttribute(resource.icon || 'fas fa-file')}" aria-hidden="true"></span><span>${this.escape(this.translate('COM_SMARTBROWSER_PREVIEW_UNAVAILABLE'))}</span></div>`;
   }
 
-  previewUrl(url, title) {
-    const dialog = document.createElement('dialog');
-    dialog.className = 'smartbrowser-preview smartbrowser-content-preview';
-    dialog.setAttribute('aria-label', title || this.translate('COM_SMARTBROWSER_ACTION_PREVIEW'));
-    dialog.innerHTML = `<button type="button" class="btn-close" aria-label="${this.escapeAttribute(this.translate('JCLOSE'))}"></button><div class="smartbrowser-preview-media"><iframe src="${this.escapeAttribute(url)}" title="${this.escapeAttribute(title || '')}"></iframe></div>`;
-    this.showContentPreview(dialog);
+  previewEntry(action, resource) {
+    if (!action || resource.unavailable || !this.canPreview(resource) || !this.available(action, [resource])) return [];
+    return [{
+      key: this.previewKey(resource), title: resource.title,
+      load: () => this.api.execute(action.id, [resource.id]),
+    }];
   }
 
-  preview(resource) {
-    const dialog = document.createElement('dialog');
-    dialog.className = 'smartbrowser-preview smartbrowser-content-preview';
-    dialog.setAttribute('aria-label', resource.title);
-    dialog.innerHTML = `<button type="button" class="btn-close" aria-label="${this.escapeAttribute(this.translate('JCLOSE'))}"></button><div class="smartbrowser-preview-media">${this.previewMedia(resource)}</div>`;
-    this.showContentPreview(dialog);
+  previewKey(resource) {
+    return resource?.selectionKey || (resource?.selection ? referenceKey(resource.selection) : resource?.id);
   }
 
-  showContentPreview(dialog) {
+  previewUrl(url, title, entries, target) {
+    this.showContentPreview({ url, title, command: 'previewUrl' }, entries, target);
+  }
+
+  preview(resource, entries, target) {
+    this.showContentPreview(resource, entries, target);
+  }
+
+  showContentPreview(resource, entries = [], target) {
     if (this.destroyed) return;
-    dialog.querySelector('.btn-close').addEventListener('click', () => dialog.close());
+    let active = entries.findIndex(entry => entry.key === this.previewKey(target));
+    const dialog = document.createElement('dialog');
+    dialog.className = 'smartbrowser-preview smartbrowser-content-preview';
+    dialog.innerHTML = `
+      <header class="smartbrowser-content-preview-header">
+        <h2></h2>
+        <div class="smartbrowser-content-preview-controls">
+          <button type="button" class="btn btn-outline-secondary" data-preview-size><span class="fas fa-expand" aria-hidden="true"></span></button>
+          <button type="button" class="btn btn-danger" data-preview-close autofocus><span class="fas fa-times" aria-hidden="true"></span></button>
+        </div>
+      </header>
+      <div class="smartbrowser-content-preview-stage">
+        <button type="button" class="smartbrowser-content-preview-arrow" data-preview-prev><span class="fas fa-chevron-left" aria-hidden="true"></span></button>
+        <div class="smartbrowser-preview-media"></div>
+        <button type="button" class="smartbrowser-content-preview-arrow" data-preview-next><span class="fas fa-chevron-right" aria-hidden="true"></span></button>
+      </div>`;
+    const heading = dialog.querySelector('h2');
+    const media = dialog.querySelector('.smartbrowser-preview-media');
+    const close = dialog.querySelector('[data-preview-close]');
+    const previous = dialog.querySelector('[data-preview-prev]');
+    const next = dialog.querySelector('[data-preview-next]');
+    for (const [button, label] of [[close, 'JCLOSE'], [previous, 'COM_SMARTBROWSER_PREVIEW_PREVIOUS'], [next, 'COM_SMARTBROWSER_PREVIEW_NEXT']]) {
+      button.title = this.translate(label);
+      button.setAttribute('aria-label', button.title);
+    }
+    const size = createEditorSize(dialog, dialog.querySelector('[data-preview-size]'), this.translate, 'smartbrowser.contentPreviewMaximized');
+    const setTitle = title => {
+      heading.textContent = title || this.translate('COM_SMARTBROWSER_ACTION_PREVIEW');
+      dialog.setAttribute('aria-label', heading.textContent);
+    };
+    const render = item => {
+      setTitle(item.title);
+      media.innerHTML = item.command === 'previewUrl' && item.url
+        ? `<iframe src="${this.escapeAttribute(item.url)}" title="${this.escapeAttribute(heading.textContent)}"></iframe>`
+        : this.previewMedia(item);
+    };
+    const updateArrows = () => {
+      previous.hidden = next.hidden = active < 0 || entries.length < 2;
+      previous.setAttribute('aria-disabled', String(active <= 0));
+      next.setAttribute('aria-disabled', String(active >= entries.length - 1));
+    };
+    let request = 0;
+    const navigate = async delta => {
+      const index = active + delta;
+      if (active < 0 || !entries[index]) return;
+      active = index;
+      const pending = ++request;
+      const entry = entries[index];
+      updateArrows();
+      setTitle(entry.title);
+      media.replaceChildren();
+      media.setAttribute('aria-busy', 'true');
+      try {
+        const item = await entry.load();
+        if (dialog.open && request === pending) render(item || { title: entry.title });
+      } catch {
+        if (dialog.open && request === pending) render({ title: entry.title });
+      } finally {
+        if (request === pending) media.removeAttribute('aria-busy');
+      }
+    };
+    previous.addEventListener('click', () => navigate(-1));
+    next.addEventListener('click', () => navigate(1));
+    dialog.addEventListener('keydown', event => {
+      if (event.defaultPrevented || !['ArrowLeft', 'ArrowRight'].includes(event.key) || event.target.closest('video, audio')) return;
+      event.preventDefault();
+      navigate(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    close.addEventListener('click', () => dialog.close());
     window.SmartBrowserDialogDismiss.install(dialog);
     dialog.addEventListener('close', () => dialog.remove());
-    this.ownDialog(dialog);
+    this.ownDialog(dialog, () => { request++; size.destroy(); });
+    updateArrows();
+    render(resource);
     dialog.showModal();
   }
 

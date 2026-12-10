@@ -65,6 +65,7 @@ class CategoryAdapter extends ContentAdapter implements ContextResourceProviderI
             [...$this->action('createChild', 'COM_SMARTBROWSER_CREATE_CHILD_CATEGORY', 'fas fa-plus', 'node', true, false, false, false, true), 'creationRole' => 'item'],
             $this->canCreateArticle() ? [...$this->action('newArticle', 'COM_SMARTBROWSER_NEW_ARTICLE', 'fas fa-newspaper', 'node', false, false, false, false, true), 'creationRole' => 'contextual'] : null,
             [...$this->action('edit', 'JACTION_EDIT', 'fas fa-edit', 'resource', false, true, true, false, false), 'defaultOnLeaf' => true],
+            $this->action('checkin', 'COM_SMARTBROWSER_ACTION_CHECKIN', 'fas fa-unlock', 'node', false, true),
             $this->action('publish', 'JTOOLBAR_PUBLISH', 'fas fa-check', 'node', false, true, false, false, false, 'publication'),
             $this->action('unpublish', 'COM_SMARTBROWSER_ACTION_UNPUBLISH', 'fas fa-times', 'node', false, true, false, false, false, 'publication'),
             $this->action('archive', 'COM_SMARTBROWSER_ACTION_ARCHIVE', 'fas fa-archive', 'node', false, true, false, false, false, 'archiveState'),
@@ -94,7 +95,7 @@ class CategoryAdapter extends ContentAdapter implements ContextResourceProviderI
             return $this->editorResponse('index.php?option=com_categories&task=category.add&extension=com_content&parent_id=' . max(1, $categoryId));
         }
 
-        if (!in_array($action, ['edit', 'publish', 'unpublish', 'archive', 'unarchive', 'trash', 'restore', 'delete'], true)) {
+        if (!in_array($action, ['edit', 'checkin', 'publish', 'unpublish', 'archive', 'unarchive', 'trash', 'restore', 'delete'], true)) {
             throw new \InvalidArgumentException(Text::_('COM_SMARTBROWSER_ERROR_UNKNOWN_ACTION'), 400);
         }
 
@@ -107,6 +108,10 @@ class CategoryAdapter extends ContentAdapter implements ContextResourceProviderI
         }
 
         $this->assertCategoryAction($selection, $action);
+        if ($action === 'checkin') {
+            $this->assertModelResult($this->categoryModel(), 'checkin', [array_map(fn ($id) => $this->categoryId($id), $selection)]);
+            return ['updated' => array_values($selection)];
+        }
 
         return match ($action) {
             'publish' => $this->setState($selection, 1),
@@ -232,7 +237,7 @@ class CategoryAdapter extends ContentAdapter implements ContextResourceProviderI
                 'id' => 'language', 'label' => 'JFIELD_LANGUAGE_LABEL', 'type' => 'select', 'default' => '', 'options' => $this->languageOptions(),
             ], [
                 'id' => 'tag', 'label' => 'JTAG', 'type' => 'select', 'default' => '',
-                'options' => $this->modelOptions('com_tags', 'Tags', 'id', 'title', 'COM_SMARTBROWSER_SELECT_TAG'),
+                'options' => $this->tagFilterOptions(),
             ]],
         ];
     }

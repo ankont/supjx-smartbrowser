@@ -1,4 +1,4 @@
-import { t as e } from "./visual-runtime-NujClJsB.js?v=6.1.12";
+import { t as e } from "./visual-runtime-BfvdFuMt.js?v=6.3.0";
 //#region resources/js/article-edit-links.js
 var t = new e(null, {}, () => window.location.reload(), (e) => Joomla.Text._(e), "modal", "site");
 document.addEventListener("click", (e) => {

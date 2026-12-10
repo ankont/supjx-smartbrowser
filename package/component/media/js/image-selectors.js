@@ -1,5 +1,5 @@
-import { t as e } from "./visual-runtime-W5blrh2F.js?v=6.1.12";
-import { mountNativeSelection as t } from "./article-media.js?v=6.1.12";
+import { t as e } from "./visual-runtime-WpUYlwyD.js?v=6.3.0";
+import { mountNativeSelection as t } from "./article-media.js?v=6.3.0";
 //#region resources/js/image-selectors.js
 var n = /* @__PURE__ */ new WeakSet(), r = Joomla.getOptions("com_smartbrowser.image-selectors", {});
 function i(e) {

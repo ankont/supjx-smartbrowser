@@ -22,6 +22,7 @@ namespace SuperSoft\Component\Smartbrowser\Administrator\Adapter {
         protected function canViewCategory($node) { return $node->access === 1; }
         protected function categoryId($id) { if ($id === static::ROOT_ID) return 0; if (!preg_match('/^category:([1-9][0-9]*)$/D', $id, $match)) throw new \InvalidArgumentException('Invalid', 400); return (int) $match[1]; }
         protected function browseRootNumericId() { return (int) substr($this->browseRoot ?? '', 9); }
+        protected function articleFilterIds($value) { return array_values(array_filter(array_map('intval', (array) $value))); }
         protected function categoryWithinBrowseRoot($id) { $root = $this->getCategory($this->browseRootNumericId()); return $id === $root->id || in_array($id, array_column($root->getChildren(true), 'id'), true); }
         public function assertBrowseScope($ids) { foreach ($ids as $id) if ($this->browseRoot && $id !== static::ROOT_ID && !$this->categoryWithinBrowseRoot($this->categoryId($id))) throw new \RuntimeException('Outside scope', 403); }
         protected function normalizeCategory($node) { return ['id' => 'category:' . $node->id, 'title' => $node->title, 'kind' => 'node', 'type' => 'category', 'navigable' => true]; }

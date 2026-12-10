@@ -83,6 +83,13 @@
         <details v-if="isCategories" class="resource-batch-step" :open="shared.flipOrdering">
           <summary @click.prevent="shared.flipOrdering = !shared.flipOrdering">{{ t('COM_SMARTBROWSER_BATCH_FLIP_ORDERING') }}</summary>
         </details>
+        <details v-if="isTags" class="resource-batch-step" :open="shared.placement !== 'none'">
+          <summary @click.prevent="shared.placement = shared.placement === 'none' ? 'move' : 'none'">{{ t('COM_SMARTBROWSER_BATCH_TAG_PLACEMENT') }}</summary>
+          <div v-if="shared.placement !== 'none'" class="resource-batch-fields">
+            <ResourceBatchModeToggle v-model="shared.placement" :t="t" />
+            <div class="resource-batch-field"><span>{{ t('COM_SMARTBROWSER_PARENT') }}</span><ResourceFancySelect v-model="shared.tagParent" :options="filterOptions('tagParent')" placeholder="COM_SMARTBROWSER_SELECT_TAG" :t="t" :aria-label="t('COM_SMARTBROWSER_PARENT')" /></div>
+          </div>
+        </details>
         <details v-if="isMenus" class="resource-batch-step" :open="shared.placement !== 'none'">
           <summary @click.prevent="shared.placement = shared.placement === 'none' ? 'move' : 'none'">{{ t('COM_SMARTBROWSER_BATCH_MENU_PLACEMENT') }}</summary>
           <div v-if="shared.placement !== 'none'" class="resource-batch-fields">
@@ -159,7 +166,10 @@ let folderRequest = 0;
 const dialog = ref(null);
 const previewDialog = ref(null);
 const selectionDialog = ref(null);
-const adapter = computed(() => props.adapter.replace(/^flat-/, ''));
+const adapter = computed(() => {
+  const id = props.adapter.replace(/^flat-/, '');
+  return id === 'articles-by-tag' && props.selection.length && props.selection.every(item => item.id.startsWith('tag:')) ? 'tags' : id;
+});
 const isMedia = computed(() => adapter.value === 'media');
 const isArticles = computed(() => ['articles', 'articles-by-tag'].includes(adapter.value));
 const isCategories = computed(() => adapter.value === 'categories');
@@ -170,7 +180,7 @@ const selectionPrefix = computed(() => ({ articles: 'article:', 'articles-by-tag
 const items = computed(() => !props.collectionOnly && selectionPrefix.value ? props.selection.filter((item) => item.id.startsWith(selectionPrefix.value)) : props.selection);
 const mediaDefaults = { rename: false, find: '', replace: '', prefix: '', suffix: '', number: false, startAt: 1, placement: 'none', destination: '', zip: false, zipName: 'selection', extract: false, deleteArchive: false };
 const articleDefaults = { changeLanguage: false, language: '', changeAccess: false, access: '', tagsOpen: false, tagAdd: [], tagRemove: [], placement: 'none', category: '' };
-const sharedDefaults = { changeLanguage: false, language: '', changeAccess: false, access: '', tagsOpen: false, tagAdd: [], tagRemove: [], placement: 'none', category: '', flipOrdering: false, menuDestination: '' };
+const sharedDefaults = { changeLanguage: false, language: '', changeAccess: false, access: '', tagsOpen: false, tagAdd: [], tagRemove: [], placement: 'none', category: '', tagParent: '', flipOrdering: false, menuDestination: '' };
 const userDefaults = { groupOpen: false, groupAction: 'add', group: '', resetOpen: false, reset: 'yes' };
 const media = reactive({ ...mediaDefaults });
 const article = reactive({ ...articleDefaults });
@@ -225,6 +235,7 @@ const activeSteps = computed(() => {
       if (shared.flipOrdering) steps.push({ id: 'flip', title: props.t('COM_SMARTBROWSER_BATCH_FLIP_ORDERING'), parameters: [] });
     }
     if (isMenus.value && shared.placement !== 'none') steps.unshift({ id: 'placement', title: props.t(shared.placement === 'copy' ? 'COM_SMARTBROWSER_BATCH_COPY' : 'COM_SMARTBROWSER_BATCH_MOVE'), parameters: [menuDestinationOptions.value.find((option) => option.value === shared.menuDestination)?.label || '...'] });
+    if (isTags.value && shared.placement !== 'none') steps.unshift({ id: 'placement', title: props.t(shared.placement === 'copy' ? 'COM_SMARTBROWSER_BATCH_COPY' : 'COM_SMARTBROWSER_BATCH_MOVE'), parameters: [shared.tagParent ? optionTitle('tagParent', shared.tagParent) : '...'] });
   } else if (isUsers.value) {
     if (user.groupOpen && user.group) steps.push({ id: 'group', title: props.t(({ add: 'COM_SMARTBROWSER_BATCH_GROUP_ADD', remove: 'COM_SMARTBROWSER_BATCH_GROUP_REMOVE', set: 'COM_SMARTBROWSER_BATCH_GROUP_SET' })[user.groupAction]), parameters: [optionTitle('group', user.group)] });
     if (user.resetOpen) steps.push({ id: 'reset', title: props.t('COM_SMARTBROWSER_BATCH_PASSWORD_RESET'), parameters: [props.t(user.reset === 'yes' ? 'JYES' : 'JNO')] });
@@ -237,6 +248,7 @@ const canApply = computed(() => {
   if (isMedia.value && media.placement !== 'none' && !folderOptions.value.some((option) => option.value === media.destination)) return false;
   if (isArticles.value && article.placement !== 'none' && !article.category) return false;
   if (isCategories.value && shared.placement !== 'none' && !shared.category) return false;
+  if (isTags.value && shared.placement !== 'none' && !shared.tagParent) return false;
   if (isMenus.value && shared.placement !== 'none' && !menuDestinationOptions.value.some((option) => option.value === shared.menuDestination)) return false;
   if (isMedia.value && media.zip && !bareZipName.value) return false;
   return true;
@@ -246,6 +258,7 @@ const payload = () => {
   if (isMedia.value) return { ...media, zipName: bareZipName.value };
   if (isArticles.value) return { language: article.changeLanguage ? article.language : '', access: article.changeAccess ? article.access : '', tagAdd: article.tagsOpen ? article.tagAdd : [], tagRemove: article.tagsOpen ? article.tagRemove : [], placement: article.placement, category: article.category };
   if (isUsers.value) return { group: user.groupOpen ? user.group : '', groupAction: user.groupAction === 'remove' ? 'del' : user.groupAction, reset: user.resetOpen ? user.reset : '' };
+  if (isTags.value) return { language: shared.changeLanguage ? shared.language : '', access: shared.changeAccess ? shared.access : '', placement: shared.placement, tagParent: shared.tagParent };
   const divider = shared.menuDestination.lastIndexOf('.');
   return { language: shared.changeLanguage ? shared.language : '', access: shared.changeAccess ? shared.access : '', tagAdd: isCategories.value && shared.tagsOpen ? shared.tagAdd : [], tagRemove: isCategories.value && shared.tagsOpen ? shared.tagRemove : [], placement: shared.placement, category: shared.category, flipOrdering: isCategories.value && shared.flipOrdering, menu: isMenus.value && divider >= 0 ? shared.menuDestination.slice(0, divider) : '', menuParent: isMenus.value && divider >= 0 ? shared.menuDestination.slice(divider + 1) : '0' };
 };

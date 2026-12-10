@@ -52,7 +52,8 @@ test('Tag contextual Articles use exact core tag filtering and contextual policy
   assert.match(tag, /empty\(\$options\['showContextResources'\]\)/);
   assert.match(tag, /getArticlesByTag\(\$tagId/);
   assert.doesNotMatch(tag, /includeChildren|contentitem_tag_map|descendant.*Article/i);
-  assert.match(content, /setState\('filter\.tag', \(string\) \(\$filters\['tag'\]/);
+  assert.match(content, /\$includeUntagged = !isset\(\$options\['nodeTag'\]\)/);
+  assert.match(content, /setState\('filter\.tag', \$includeUntagged\s*\? \[0, \.\.\.\$this->articleFilterIds\(\$selectedTags\)\]\s*:\s*\(string\) \(\$options\['nodeTag'\]/);
   assert.match(content, /'role' => 'contextual'/);
   assert.match(content, /'focusable' => true/);
   assert.match(content, /'selectable' => false/);
@@ -100,7 +101,7 @@ test('ArticlesByTagAdapter reuses Tag hierarchy and loads direct-tag Articles as
   assert.match(adapter, /tagAdapter\(\)->executeAction/);
   assert.match(adapter, /\(\$payload\['nodeId'\] \?\? ''\) === static::ROOT_ID\) \$payload\['nodeId'\] = 'tags:root'/);
   assert.doesNotMatch(adapter, /ContextResourceProviderInterface|contextItems|includeChildren|contentitem_tag_map/);
-  assert.match(content, /\$options\['filters'\]\['tag'\] = \(string\) \$tagId/);
+  assert.match(content, /\$options\['nodeTag'\] = \$tagId/);
   assert.match(registry, /'articles-by-tag' => new ArticlesByTagAdapter/);
 });
 
@@ -162,7 +163,7 @@ test('empty synthetic hierarchies do not render an empty tree container', async 
 
 test('category filters use the shared Joomla Article model state', async () => {
   const content = await readFile(new URL('../package/component/admin/src/Adapter/ContentAdapter.php', import.meta.url), 'utf8');
-  assert.match(content, /\$filteredCategoryId = \$categoryId \?\? \(int\) \(\$filters\['category'\]/);
+  assert.match(content, /\$filteredCategoryId = \$categoryId \?\? \$this->articleFilterIds\(\$filters\['category'\]/);
   assert.match(content, /setState\('filter\.category_id', \$filteredCategoryId\)/);
   assert.match(content, /function categoryOptions\(bool \$batchDestination = false\): array/);
 });

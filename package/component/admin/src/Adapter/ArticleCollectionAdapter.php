@@ -51,7 +51,7 @@ abstract class ArticleCollectionAdapter extends ContentAdapter
         return match ($action) {
             'edit' => $this->edit($this->requireOne($selection)),
             'preview' => $this->contentPreview($this->requireOne($selection)),
-            'checkin' => $this->checkinArticles($selection),
+            'checkin' => $this->checkinArticleSelection($selection, !$articlesOnly),
             'publish' => $this->setState($selection, 1),
             'unpublish' => $this->setState($selection, 0),
             'archive' => $this->setState($selection, 2),
@@ -63,6 +63,16 @@ abstract class ArticleCollectionAdapter extends ContentAdapter
             'unfeature' => $this->setFeatured($selection, 0),
             default => throw new \InvalidArgumentException(Text::_('COM_SMARTBROWSER_ERROR_UNKNOWN_ACTION'), 400),
         };
+    }
+
+    private function checkinArticleSelection(array $selection, bool $includeCategories): array
+    {
+        if ($includeCategories && $selection && count(array_filter($selection, static fn ($id) => str_starts_with((string) $id, 'category:'))) === count($selection)) {
+            $adapter = new CategoryAdapter($this->app);
+            $adapter->configureBrowseRoot($this->getBrowseRoot());
+            return $adapter->executeAction('checkin', $selection);
+        }
+        return $this->checkinArticles($selection);
     }
 
     protected function articlePresentation(bool $showCategoryColumn = false, bool $showCategoryGrid = true, bool $includeOrdering = true, bool $includeTagFilter = true): array
@@ -138,20 +148,33 @@ abstract class ArticleCollectionAdapter extends ContentAdapter
             'id' => 'featured', 'label' => 'JFEATURED', 'type' => 'select', 'default' => '',
             'options' => [['value' => '', 'label' => 'COM_SMARTBROWSER_SELECT_FEATURED'], ['value' => '1', 'label' => 'COM_SMARTBROWSER_FILTER_FEATURED'], ['value' => '0', 'label' => 'COM_SMARTBROWSER_FILTER_UNFEATURED']],
         ], [
-            'id' => 'access', 'label' => 'JFIELD_ACCESS_LABEL', 'type' => 'select', 'default' => '', 'options' => $this->accessOptions(),
+            'id' => 'access', 'label' => 'JFIELD_ACCESS_LABEL', 'type' => 'select', 'default' => [],
+            'multiple' => true, 'placeholder' => 'COM_SMARTBROWSER_SELECT_ACCESS', 'options' => $this->accessOptions(),
         ], [
             'id' => 'language', 'label' => 'JFIELD_LANGUAGE_LABEL', 'type' => 'select', 'default' => '', 'options' => $this->languageOptions(),
         ], [
-            'id' => 'author', 'label' => 'JAUTHOR', 'type' => 'select', 'default' => '', 'options' => $this->modelOptions('com_users', 'Users', 'id', 'name', 'COM_SMARTBROWSER_SELECT_AUTHOR'),
+            'id' => 'author', 'label' => 'JAUTHOR', 'type' => 'select', 'default' => [],
+            'multiple' => true, 'placeholder' => 'COM_SMARTBROWSER_SELECT_AUTHOR',
+            'options' => [
+                ['value' => '0', 'label' => 'COM_SMARTBROWSER_FILTER_NO_AUTHOR_ACCOUNT'],
+                ['value' => 'by_me', 'label' => 'COM_SMARTBROWSER_FILTER_CREATED_BY_ME'],
+                ...$this->modelOptions('com_users', 'Users', 'id', 'name', 'COM_SMARTBROWSER_SELECT_AUTHOR'),
+            ],
         ], [
             'id' => 'checkedOut', 'label' => 'COM_SMARTBROWSER_CHECKOUT', 'type' => 'select', 'default' => '',
             'options' => [['value' => '', 'label' => 'COM_SMARTBROWSER_SELECT_CHECKOUT'], ['value' => '-1', 'label' => 'COM_SMARTBROWSER_FILTER_CHECKED_OUT'], ['value' => '0', 'label' => 'COM_SMARTBROWSER_FILTER_NOT_CHECKED_OUT']],
         ]];
         if ($includeCategoryFilter) array_splice($filters, 2, 0, [[
-            'id' => 'category', 'label' => 'COM_SMARTBROWSER_CATEGORY', 'type' => 'select', 'default' => '', 'options' => $this->categoryOptions(),
+            'id' => 'category', 'label' => 'COM_SMARTBROWSER_CATEGORY', 'type' => 'select', 'default' => [],
+            'multiple' => true, 'placeholder' => 'COM_SMARTBROWSER_SELECT_CATEGORY', 'options' => $this->categoryOptions(),
         ]]);
         if ($includeTagFilter) array_splice($filters, -1, 0, [[
-            'id' => 'tag', 'label' => 'JTAG', 'type' => 'select', 'default' => '', 'options' => $this->modelOptions('com_tags', 'Tags', 'id', 'title', 'COM_SMARTBROWSER_SELECT_TAG'),
+            'id' => 'tag', 'label' => 'COM_SMARTBROWSER_TAGS', 'type' => 'select', 'default' => [],
+            'multiple' => true, 'placeholder' => 'COM_SMARTBROWSER_SELECT_TAG',
+            'options' => [
+                ['value' => '0', 'label' => 'COM_SMARTBROWSER_FILTER_NO_TAGS'],
+                ...$this->tagFilterOptions(),
+            ],
         ]]);
 
         return $filters;

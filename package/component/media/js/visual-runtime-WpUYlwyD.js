@@ -1,4 +1,4 @@
-import { n as e, t } from "./visual-runtime-BxRV8GMj.js?v=6.1.12";
+import { n as e, t } from "./visual-runtime-BcgQnJb_.js?v=6.3.0";
 //#region resources/js/core/articleAnchors.js
 function n(e, t = "none") {
 	if (!["anchors", "all"].includes(t)) return [];
